@@ -19,6 +19,16 @@ function Layout() {
     }
     if (!location.hash) {
       window.scrollTo({ top: 0, left: 0, behavior: "instant" })
+      return
+    }
+    const scrollToHash = () => {
+      document.querySelector(location.hash)?.scrollIntoView({ behavior: "smooth", block: "start" })
+    }
+    const raf = window.requestAnimationFrame(scrollToHash)
+    const timer = window.setTimeout(scrollToHash, 120)
+    return () => {
+      window.cancelAnimationFrame(raf)
+      window.clearTimeout(timer)
     }
   }, [location.pathname, location.hash])
 

@@ -1,4 +1,5 @@
-import ReactDOM from "react-dom"; 
+import ReactDOM from "react-dom";
+import { Link } from "react-router-dom"; 
 
 function MobileMenu({isOpen,onClose}) {
 
@@ -14,19 +15,19 @@ function MobileMenu({isOpen,onClose}) {
         </button>
       <ul className="mm-main-menu text-center text-2xl">
         <li className="py-4">
-            <a href="#about" onClick={onClose}>About</a>
+            <Link to="/#about" onClick={onClose}>About</Link>
         </li>
         <li className="py-4">
-            <a href="#skills" onClick={onClose}>Skills</a>
+            <Link to="/#skills" onClick={onClose}>Skills</Link>
         </li>
         <li className="py-4">
-            <a href="#services" onClick={onClose}>Services</a>
+            <Link to="/#services" onClick={onClose}>Services</Link>
         </li>
         <li className="py-4">
-            <a href="#projects" onClick={onClose}>Projects</a>
+            <Link to="/#projects" onClick={onClose}>Projects</Link>
         </li>
         <li className="py-4">
-            <a href="#contact" onClick={onClose}>Contact</a>
+            <Link to="/#contact" onClick={onClose}>Contact</Link>
         </li>
       </ul>
     </div>,

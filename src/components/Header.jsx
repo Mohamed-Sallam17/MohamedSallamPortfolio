@@ -21,19 +21,19 @@ function Header() {
           <div className="navbar-links hidden lg:flex">
             <ul className="flex space-x-4">
               <li className="py-4">
-                <a href="#about">About</a>
+                <Link to="/#about">About</Link>
               </li>
               <li className="py-4">
-                <a href="#skills">Skills</a>
+                <Link to="/#skills">Skills</Link>
               </li>
               <li className="py-4">
-                <a href="#services">Services</a>
+                <Link to="/#services">Services</Link>
               </li>
               <li className="py-4">
-                <a href="#projects">Projects</a>
+                <Link to="/#projects">Projects</Link>
               </li>
               <li className="py-4">
-                <a href="#contact">Contact</a>
+                <Link to="/#contact">Contact</Link>
               </li>
             </ul>
           </div>

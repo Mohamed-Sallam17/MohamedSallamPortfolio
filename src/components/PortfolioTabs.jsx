@@ -91,8 +91,8 @@ function PortfolioTabs() {
                   onClick={() => setActiveTab(tab.id)}
                   className={`px-5 py-2.5 rounded-full font-medium text-sm transition-all duration-300 cursor-pointer ${
                     isActive
-                      ? "bg-gradient-to-r from-red-500 to-red-400 text-white shadow-[0_10px_30px_rgba(185,28,28,0.35)]"
-                      : "bg-white/5 backdrop-blur border border-(--border) hover:border-red-500/50 hover:text-red-300"
+                      ? "bg-gradient-to-r from-red-800 to-red-950 text-white shadow-[0_10px_30px_rgba(69,10,10,0.35)]"
+                      : "bg-white/5 backdrop-blur border border-(--border) hover:border-red-800/50 hover:text-red-400"
                   }`}
                 >
                   {tab.label}
