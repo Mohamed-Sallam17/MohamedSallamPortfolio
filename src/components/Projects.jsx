@@ -207,7 +207,7 @@ function Projects() {
                     key={`${copy}-${project.id}`}
                     className="group relative w-[82vw] max-w-[430px] shrink-0 overflow-hidden rounded-[1.75rem] border border-(--border) bg-(--surface) shadow-[0_24px_60px_rgba(0,0,0,0.35)] sm:w-[430px]"
                   >
-                    <div className="relative h-[52vh] max-h-[520px] min-h-[340px] overflow-hidden">
+                    <div className="relative h-[42vh] max-h-[420px] min-h-[300px] overflow-hidden">
                       <img
                         src={project.screenshot || project.profileImage || project.image}
                         alt={project.imgAlt || project.title}
@@ -216,23 +216,24 @@ function Projects() {
                         draggable="false"
                         className="project-loop-image h-full w-full object-cover object-top transition-[object-position,transform] duration-700 group-hover:scale-[1.03]"
                       />
-                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100" />
 
-                      <h3 className="absolute inset-x-0 bottom-0 p-6 pr-36 text-2xl font-bold leading-tight text-white md:text-3xl">
-                        {project.title}
-                      </h3>
-
-                      {hasLive && (
-                        <a
-                          href={live}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          tabIndex={copy > 0 ? -1 : 0}
-                          className="absolute bottom-6 right-6 translate-y-3 rounded-full bg-gradient-to-r from-violet-400 to-cyan-400 px-5 py-3 text-sm font-extrabold text-slate-950 opacity-0 shadow-[0_14px_35px_rgba(139,92,246,0.45)] transition-all duration-300 hover:scale-105 focus:translate-y-0 focus:opacity-100 group-hover:translate-y-0 group-hover:opacity-100"
-                        >
-                          Visit Site ↗
-                        </a>
-                      )}
+                      <div className="absolute inset-x-0 bottom-0 translate-y-4 p-5 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 md:p-6">
+                        <h3 className="line-clamp-2 max-w-[92%] text-lg font-bold leading-snug text-white md:text-xl">
+                          {project.title}
+                        </h3>
+                        {hasLive && (
+                          <a
+                            href={live}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            tabIndex={copy > 0 ? -1 : 0}
+                            className="mt-3 inline-flex rounded-full bg-gradient-to-r from-violet-400 to-cyan-400 px-4 py-2 text-xs font-extrabold text-slate-950 shadow-[0_14px_35px_rgba(139,92,246,0.45)] transition-transform duration-300 hover:scale-105 md:text-sm"
+                          >
+                            Visit Site
+                          </a>
+                        )}
+                      </div>
                     </div>
                   </article>
                 )
