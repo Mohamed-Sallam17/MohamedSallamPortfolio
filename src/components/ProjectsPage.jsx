@@ -19,7 +19,7 @@ window.scrollTo({ top: 0 })
             Browse featured work, WordPress websites, Salla &amp; Zid stores,
             Shopify projects and custom React / Next.js builds.
           </p>
-          <Link to="/" className="inline-block mt-6 text-violet-300 hover:text-cyan-300 transition-colors">
+          <Link to="/" className="inline-block mt-6 text-red-300 hover:text-amber-300 transition-colors">
             ← Back to home
           </Link>
         </div>

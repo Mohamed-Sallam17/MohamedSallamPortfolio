@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react"
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import projectData from "../projects-data/projectsData.json"
@@ -9,6 +9,7 @@ gsap.registerPlugin(ScrollTrigger)
 const mod = (value, length) => ((value % length) + length) % length
 
 function Projects() {
+  const navigate = useNavigate()
   const sectionRef = useRef(null)
   const viewportRef = useRef(null)
   const trackRef = useRef(null)
@@ -154,8 +155,16 @@ function Projects() {
     }
   }
 
-  const handleViewAll = () => {
+  const handleViewAll = (event) => {
+    event.preventDefault()
+    // Remove the pinned slider cleanly before changing route; leaving its
+    // pin-spacer/scroll position behind made /projects render black.
+    ScrollTrigger.getAll().forEach((trigger) => trigger.kill(true))
     window.scrollTo({ top: 0, left: 0, behavior: "instant" })
+    navigate("/projects")
+    window.requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" })
+    })
   }
 
   return (
@@ -174,7 +183,7 @@ function Projects() {
           <Link
             to="/projects"
             onClick={handleViewAll}
-            className="rounded-full border border-(--border) bg-white/5 px-6 py-3 font-semibold transition-colors hover:border-violet-400/60 hover:text-violet-300"
+            className="rounded-full border border-(--border) bg-white/5 px-6 py-3 font-semibold transition-colors hover:border-red-500/60 hover:text-red-300"
           >
             View All Projects
           </Link>
@@ -228,7 +237,7 @@ function Projects() {
                             target="_blank"
                             rel="noopener noreferrer"
                             tabIndex={copy > 0 ? -1 : 0}
-                            className="mt-3 inline-flex rounded-full bg-gradient-to-r from-violet-400 to-cyan-400 px-4 py-2 text-xs font-extrabold text-slate-950 shadow-[0_14px_35px_rgba(139,92,246,0.45)] transition-transform duration-300 hover:scale-105 md:text-sm"
+                            className="mt-3 inline-flex rounded-full bg-gradient-to-r from-red-500 to-amber-500 px-4 py-2 text-xs font-extrabold text-white shadow-[0_14px_35px_rgba(185,28,28,0.45)] transition-transform duration-300 hover:scale-105 md:text-sm"
                           >
                             Visit Site
                           </a>

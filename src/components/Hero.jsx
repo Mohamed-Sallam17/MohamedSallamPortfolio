@@ -143,15 +143,15 @@ function Hero() {
   return (
     <section ref={sectionRef} className="hero-section relative min-h-dvh overflow-hidden">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(148,163,184,0.055)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,0.055)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:radial-gradient(ellipse_at_center,black_25%,transparent_78%)]" />
-      <div data-depth="26" aria-hidden="true" className="hero-orb pointer-events-none absolute -top-36 left-[8%] h-96 w-96 rounded-full bg-violet-500/25 blur-3xl" />
-      <div data-depth="-20" aria-hidden="true" className="hero-orb pointer-events-none absolute right-[-7rem] top-1/4 h-96 w-96 rounded-full bg-cyan-400/15 blur-3xl" />
-      <div data-depth="14" aria-hidden="true" className="pointer-events-none absolute bottom-[-10rem] left-1/3 h-80 w-80 rounded-full bg-fuchsia-500/10 blur-3xl" />
+      <div data-depth="26" aria-hidden="true" className="hero-orb pointer-events-none absolute -top-36 left-[8%] h-96 w-96 rounded-full bg-red-700/25 blur-3xl" />
+      <div data-depth="-20" aria-hidden="true" className="hero-orb pointer-events-none absolute right-[-7rem] top-1/4 h-96 w-96 rounded-full bg-amber-500/15 blur-3xl" />
+      <div data-depth="14" aria-hidden="true" className="pointer-events-none absolute bottom-[-10rem] left-1/3 h-80 w-80 rounded-full bg-rose-700/10 blur-3xl" />
 
       <div className="container relative z-10 mx-auto min-h-dvh px-4 pb-20 pt-32 lg:pt-36">
         <div className="grid min-h-[calc(100dvh-9rem)] items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
           <div className="text-center lg:text-left">
-            <p className="hero-badge inline-flex items-center gap-2 rounded-full border border-violet-400/30 bg-violet-400/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-violet-300 md:text-sm">
-              <span className="h-2 w-2 rounded-full bg-cyan-300 shadow-[0_0_18px_rgba(34,211,238,0.9)]" />
+            <p className="hero-badge inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-red-300 md:text-sm">
+              <span className="h-2 w-2 rounded-full bg-amber-300 shadow-[0_0_18px_rgba(245,158,11,0.9)]" />
               Mohamed Sallam · Frontend &amp; E-commerce Developer
             </p>
 
@@ -170,12 +170,12 @@ function Hero() {
                 href="https://wa.me/201006830249?text=Hello%20Mohamed%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20discuss%20a%20project%20with%20you."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 rounded-full border border-(--border) bg-gradient-to-r from-violet-400 to-cyan-400 px-6 py-4 text-sm font-bold text-slate-950 shadow-[0_16px_45px_rgba(139,92,246,0.38)] transition hover:-translate-y-0.5 hover:shadow-[0_20px_55px_rgba(139,92,246,0.5)] md:text-base"
+                className="flex items-center gap-2 rounded-full border border-(--border) bg-gradient-to-r from-red-500 to-amber-500 px-6 py-4 text-sm font-bold text-white shadow-[0_16px_45px_rgba(185,28,28,0.38)] transition hover:-translate-y-0.5 hover:shadow-[0_20px_55px_rgba(185,28,28,0.5)] md:text-base"
               >
                 <FaWhatsapp />
                 Hire Me on WhatsApp
               </a>
-              <a href="/#projects" className="flex items-center gap-2 rounded-full border border-(--border) bg-white/5 px-6 py-4 text-sm backdrop-blur transition hover:-translate-y-0.5 hover:border-violet-400/60 md:text-base">
+              <a href="/#projects" className="flex items-center gap-2 rounded-full border border-(--border) bg-white/5 px-6 py-4 text-sm backdrop-blur transition hover:-translate-y-0.5 hover:border-red-500/60 md:text-base">
                 View My Work
                 <FaArrowRight className="text-(--primary)" />
               </a>
@@ -184,7 +184,7 @@ function Hero() {
                 download="Mohamed Sallam-Frontend Developer-CV.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 rounded-full border border-(--border) bg-white/5 px-6 py-4 text-sm backdrop-blur transition hover:-translate-y-0.5 hover:border-violet-400/60 md:text-base"
+                className="flex items-center gap-2 rounded-full border border-(--border) bg-white/5 px-6 py-4 text-sm backdrop-blur transition hover:-translate-y-0.5 hover:border-red-500/60 md:text-base"
               >
                 <GrDownload className="text-(--primary)" />
                 Download CV
@@ -219,21 +219,21 @@ function Hero() {
                   </span>
                 </div>
                 <div className="relative overflow-hidden p-5 md:p-6">
-                  <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-violet-500/25 blur-3xl" />
-                  <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 -left-10 h-48 w-48 rounded-full bg-cyan-400/15 blur-3xl" />
+                  <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-red-700/25 blur-3xl" />
+                  <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 -left-10 h-48 w-48 rounded-full bg-amber-500/15 blur-3xl" />
 
                   <div className="relative flex items-center justify-between gap-3">
                     <div>
-                      <p className="text-xs uppercase tracking-[0.28em] text-cyan-300">E-commerce experience</p>
+                      <p className="text-xs uppercase tracking-[0.28em] text-amber-300">E-commerce experience</p>
                       <p className="mt-2 text-2xl font-extrabold md:text-3xl">Stores designed<br />to <span className="gradient-text">convert.</span></p>
                     </div>
-                    <span className="generic-pulse h-3 w-3 shrink-0 rounded-full bg-cyan-300 shadow-[0_0_22px_rgba(34,211,238,0.95)]" />
+                    <span className="generic-pulse h-3 w-3 shrink-0 rounded-full bg-amber-300 shadow-[0_0_22px_rgba(245,158,11,0.95)]" />
                   </div>
 
                   <div className="relative mt-6 grid grid-cols-3 gap-3">
                     {[
-                      ['from-violet-400/80 to-fuchsia-400/40', 'Product'],
-                      ['from-cyan-400/80 to-blue-500/40', 'Collection'],
+                      ['from-red-500/80 to-rose-500/40', 'Product'],
+                      ['from-amber-500/80 to-orange-600/40', 'Collection'],
                       ['from-amber-300/80 to-orange-400/40', 'Best seller'],
                     ].map(([gradient, label]) => (
                       <div key={label} className="rounded-2xl border border-white/10 bg-white/[0.04] p-3">
@@ -249,20 +249,20 @@ function Hero() {
                     <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
                       <div className="flex items-end justify-between gap-2">
                         <p className="text-xs font-bold uppercase tracking-widest text-(--text-muted)">Growth</p>
-                        <p className="text-sm font-extrabold text-cyan-300">Checkout ready</p>
+                        <p className="text-sm font-extrabold text-amber-300">Checkout ready</p>
                       </div>
                       <div className="mt-4 flex h-20 items-end gap-2">
                         {[38, 55, 44, 68, 58, 82, 100].map((height) => (
-                          <span key={height} className="generic-bar flex-1 rounded-t-lg bg-gradient-to-t from-violet-500/70 to-cyan-300/90" style={{ height: `${height}%` }} />
+                          <span key={height} className="generic-bar flex-1 rounded-t-lg bg-gradient-to-t from-red-700/70 to-amber-300/90" style={{ height: `${height}%` }} />
                         ))}
                       </div>
                     </div>
-                    <div className="flex flex-col justify-between rounded-2xl border border-violet-400/25 bg-violet-400/10 p-4">
+                    <div className="flex flex-col justify-between rounded-2xl border border-red-500/25 bg-red-500/10 p-4">
                       <div>
-                        <p className="text-xs uppercase tracking-widest text-violet-300">Fast storefront</p>
+                        <p className="text-xs uppercase tracking-widest text-red-300">Fast storefront</p>
                         <p className="mt-2 font-bold leading-snug">Clear products. Smooth checkout.</p>
                       </div>
-                      <span className="mt-5 rounded-full bg-gradient-to-r from-violet-400 to-cyan-400 px-4 py-2 text-center text-xs font-extrabold text-slate-950">Shop now</span>
+                      <span className="mt-5 rounded-full bg-gradient-to-r from-red-500 to-amber-500 px-4 py-2 text-center text-xs font-extrabold text-white">Shop now</span>
                     </div>
                   </div>
                 </div>
@@ -280,7 +280,7 @@ function Hero() {
               return (
                 <span
                   key={platform}
-                  className={`hero-chip absolute ${positions[index]} rounded-full border border-violet-400/30 bg-[#101722]/90 px-4 py-2 text-xs font-bold shadow-[0_16px_40px_rgba(0,0,0,0.4)] backdrop-blur md:text-sm`}
+                  className={`hero-chip absolute ${positions[index]} rounded-full border border-red-500/30 bg-[#101722]/90 px-4 py-2 text-xs font-bold shadow-[0_16px_40px_rgba(0,0,0,0.4)] backdrop-blur md:text-sm`}
                 >
                   {platform}
                 </span>
@@ -292,7 +292,7 @@ function Hero() {
         <a href="#about" className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs uppercase tracking-[0.3em] text-(--text-muted) md:flex" aria-label="Scroll to about section">
           Scroll
           <span className="flex h-10 w-6 justify-center rounded-full border border-white/20 pt-2">
-            <span className="scroll-cue-dot h-2 w-2 rounded-full bg-cyan-300" />
+            <span className="scroll-cue-dot h-2 w-2 rounded-full bg-amber-300" />
           </span>
         </a>
       </div>
