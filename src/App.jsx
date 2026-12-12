@@ -6,6 +6,8 @@ import Home from "./components/Home";
 // import AOS from 'aos';
 // import 'aos/dist/aos.css'; 
 import SingleProduct from "./components/SingleProduct";
+import ProjectsPage from "./components/ProjectsPage";
+import Loader from "./components/Loader";
 
 function App() {
   //   useEffect(() => {
@@ -16,9 +18,11 @@ function App() {
   // }, []);
   return (
     <div className="App">
+      <Loader />
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />
+          <Route path="projects" element={<ProjectsPage />} />
           <Route path=":projectName" element={<SingleProduct/>}/>
         </Route>
       </Routes>

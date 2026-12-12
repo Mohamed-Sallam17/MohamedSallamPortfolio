@@ -5,7 +5,7 @@ import { IoLogoWhatsapp, IoMdMail } from "react-icons/io"
 const contactLinks = [
   {
     label: "WhatsApp",
-    href: "https://wa.me/+201006830249",
+    href: "https://wa.me/201006830249?text=Hello%20Mohamed%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20discuss%20a%20project%20with%20you.",
     Icon: IoLogoWhatsapp,
   },
   {

@@ -1,20 +1,47 @@
 [
   {
-    "id": "proj-8",
-    "title": "Mahmosah — Salla Store",
-    "category": "salla-zid",
-    "screenshot": "/assets/projects/mahmosah/fullscreenshot.png",
-    "profileImage": "/assets/projects/mahmosah/hero.png",
-    "description": "Salla e-commerce store for traditional roasted dairy and grain products, customised with CSS and JavaScript.",
-    "image": "/assets/product-img.png",
-    "imgAlt": "Mahmosah Salla e-commerce store",
+    "id": "proj-wameed",
+    "title": "Wameed Marketing Agency",
+    "slug": "Wameed Marketing Agency",
+    "category": "wordpress",
+    "categories": [
+      "wordpress",
+      "react-next"
+    ],
+    "screenshot": "https://mohamed-sallam.me/assets/projects/wameed/fullscreenshot.webp",
+    "profileImage": "https://mohamed-sallam.me/assets/projects/wameed/fullscreenshot.webp",
+    "image": "https://mohamed-sallam.me/assets/projects/wameed/fullscreenshot.webp",
+    "imgAlt": "Wameed Marketing Agency website",
+    "description": "Modern WordPress website for a digital marketing agency, built with custom React components and GSAP animations.",
     "tags": [
-      "Salla",
+      "React",
+      "GSAP",
+      "JavaScript",
+      "CSS",
+      "WordPress"
+    ],
+    "links": {
+      "live": "https://wameedagency.sa/"
+    },
+    "featured": true
+  },
+  {
+    "id": "proj-02",
+    "title": "Imdaad Marketing Agency",
+    "category": "wordpress",
+    "screenshot": "/assets/projects/imdad/fullscreenshot.webp",
+    "profileImage": "/assets/imdad/hero.png",
+    "image": "/assets/product-img.png",
+    "imgAlt": "Imdaad Marketing Agency website",
+    "description": "Modern WordPress website for a marketing agency.",
+    "tags": [
+      "WordPress",
+      "Elementor",
       "CSS",
       "JS"
     ],
     "links": {
-      "live": "https://mahmosah.com/"
+      "live": "http://imdaad.sa/"
     },
     "details": {
       "features": [
@@ -23,19 +50,102 @@
         "بوابة دفع متكاملة"
       ],
       "screenshots": [
-        "/assets/projects/mahmosah/hero.png",
-        "/assets/projects/mahmosah/about-us.png",
-        "/assets/projects/mahmosah/practice.png",
-        "/assets/projects/mahmosah/programes.png",
-        "/assets/projects/mahmosah/weekly.png",
-        "/assets/projects/mahmosah/testemonials.png",
-        "/assets/projects/mahmosah/Address.png"
+        "/assets/projects/imdad/results.png",
+        "/assets/projects/imdad/creative.png",
+        "/assets/projects/imdad/know.png",
+        "/assets/projects/imdad/vision.png",
+        "/assets/projects/imdad/logos-sliders.png",
+        "/assets/projects/imdad/FAQ.png",
+        "/assets/projects/imdad/results.png",
+        "/assets/projects/imdad/services.png",
+        "/assets/projects/imdad/Screenshot_44.png",
+        "/assets/projects/imdad/Screenshot_45.png",
+        "/assets/projects/imdad/Testemonials.png",
+        "/assets/projects/imdad/footer.png"
       ],
       "videoUrl": ""
     },
     "featured": true,
     "categories": [
-      "salla-zid"
+      "wordpress"
+    ]
+  },
+  {
+    "id": "proj-05",
+    "title": "Rawat Al Tasmem — Engineering Contracting",
+    "category": "wordpress",
+    "screenshot": "/assets/projects/rawaa/fullscreenshot.png",
+    "profileImage": "/assets/projects/rawaa/hero.png",
+    "description": "Professional WordPress website for engineering and construction services.",
+    "image": "/assets/product-img.png",
+    "imgAlt": "Rawat Al Tasmem engineering contracting website",
+    "tags": [
+      "WordPress",
+      "Elementor",
+      "ACF",
+      "Polylang"
+    ],
+    "links": {
+      "live": "https://rawataltasmem.sa/"
+    },
+    "details": {
+      "features": [
+        "سرعة تحميل عالية",
+        "تحسين محركات البحث SEO",
+        "بوابة دفع متكاملة"
+      ],
+      "screenshots": [
+        "/assets/projects/rawaa/hero.png",
+        "/assets/projects/rawaa/about-us.png",
+        "/assets/projects/rawaa/practice.png",
+        "/assets/projects/rawaa/programes.png",
+        "/assets/projects/rawaa/weekly.png",
+        "/assets/projects/rawaa/testemonials.png",
+        "/assets/projects/rawaa/Address.png"
+      ],
+      "videoUrl": ""
+    },
+    "featured": true,
+    "categories": [
+      "wordpress"
+    ]
+  },
+  {
+    "id": "proj-06",
+    "title": "Ahazko — Construction & Logistics",
+    "category": "wordpress",
+    "screenshot": "/assets/projects/ahazko/fullscreenshot.png",
+    "profileImage": "/assets/projects/ahazko/hero.png",
+    "description": "Integrated corporate services website for global markets.",
+    "image": "/assets/product-img.png",
+    "imgAlt": "Ahazko construction and logistics website",
+    "tags": [
+      "WordPress",
+      "Elementor"
+    ],
+    "links": {
+      "live": "https://ahazko.com/"
+    },
+    "details": {
+      "features": [
+        "سرعة تحميل عالية",
+        "تحسين محركات البحث SEO",
+        "بوابة دفع متكاملة"
+      ],
+      "screenshots": [
+        "/assets/projects/ahazko/hero.png",
+        "/assets/projects/ahazko/about-us.png",
+        "/assets/projects/ahazko/practice.png",
+        "/assets/projects/ahazko/programes.png",
+        "/assets/projects/ahazko/weekly.png",
+        "/assets/projects/ahazko/testemonials.png",
+        "/assets/projects/ahazko/Address.png"
+      ],
+      "videoUrl": ""
+    },
+    "featured": true,
+    "categories": [
+      "wordpress"
     ]
   },
   {
@@ -114,22 +224,20 @@
     ]
   },
   {
-    "id": "proj-05",
-    "title": "Rawat Al Tasmem — Engineering Contracting",
+    "id": "proj-10",
+    "title": "Ishraq Family Consultations",
     "category": "wordpress",
-    "screenshot": "/assets/projects/rawaa/fullscreenshot.png",
-    "profileImage": "/assets/projects/rawaa/hero.png",
-    "description": "Professional WordPress website for engineering and construction services.",
+    "profileImage": "/assets/projects/ishraq/hero.png",
+    "screenshot": "/assets/projects/ishraq/fullscreenshot.webp",
     "image": "/assets/product-img.png",
-    "imgAlt": "Rawat Al Tasmem engineering contracting website",
+    "imgAlt": "Ishraq Family Consultations platform",
+    "description": "Professional consultancy platform for family guidance and counseling services.",
     "tags": [
       "WordPress",
-      "Elementor",
-      "ACF",
-      "Polylang"
+      "Elementor"
     ],
     "links": {
-      "live": "https://rawataltasmem.sa/"
+      "live": "https://al-fanaa.com/"
     },
     "details": {
       "features": [
@@ -138,19 +246,56 @@
         "بوابة دفع متكاملة"
       ],
       "screenshots": [
-        "/assets/projects/rawaa/hero.png",
-        "/assets/projects/rawaa/about-us.png",
-        "/assets/projects/rawaa/practice.png",
-        "/assets/projects/rawaa/programes.png",
-        "/assets/projects/rawaa/weekly.png",
-        "/assets/projects/rawaa/testemonials.png",
-        "/assets/projects/rawaa/Address.png"
+        "/assets/projects/alfanaa/banner.png",
+        "/assets/projects/alfanaa/categories.png",
+        "/assets/projects/alfanaa/gallery.png",
+        "/assets/projects/alfanaa/newsletter.png",
+        "/assets/projects/alfanaa/Screenshot_36.png"
       ],
       "videoUrl": ""
     },
-    "featured": true,
+    "featured": false,
     "categories": [
       "wordpress"
+    ]
+  },
+  {
+    "id": "proj-8",
+    "title": "Mahmosah — Salla Store",
+    "category": "salla-zid",
+    "screenshot": "/assets/projects/mahmosah/fullscreenshot.png",
+    "profileImage": "/assets/projects/mahmosah/hero.png",
+    "description": "Salla e-commerce store for traditional roasted dairy and grain products, customised with CSS and JavaScript.",
+    "image": "/assets/product-img.png",
+    "imgAlt": "Mahmosah Salla e-commerce store",
+    "tags": [
+      "Salla",
+      "CSS",
+      "JS"
+    ],
+    "links": {
+      "live": "https://mahmosah.com/"
+    },
+    "details": {
+      "features": [
+        "سرعة تحميل عالية",
+        "تحسين محركات البحث SEO",
+        "بوابة دفع متكاملة"
+      ],
+      "screenshots": [
+        "/assets/projects/mahmosah/hero.png",
+        "/assets/projects/mahmosah/about-us.png",
+        "/assets/projects/mahmosah/practice.png",
+        "/assets/projects/mahmosah/programes.png",
+        "/assets/projects/mahmosah/weekly.png",
+        "/assets/projects/mahmosah/testemonials.png",
+        "/assets/projects/mahmosah/Address.png"
+      ],
+      "videoUrl": ""
+    },
+    "featured": false,
+    "categories": [
+      "salla-zid"
     ]
   },
   {
@@ -185,89 +330,6 @@
         "/assets/projects/flamingo/weekly.png",
         "/assets/projects/flamingo/testemonials.png",
         "/assets/projects/flamingo/Address.png"
-      ],
-      "videoUrl": ""
-    },
-    "featured": true,
-    "categories": [
-      "wordpress"
-    ]
-  },
-  {
-    "id": "proj-02",
-    "title": "Imdaad Marketing Agency",
-    "category": "wordpress",
-    "screenshot": "/assets/projects/imdad/fullscreenshot.webp",
-    "profileImage": "/assets/imdad/hero.png",
-    "image": "/assets/product-img.png",
-    "imgAlt": "Imdaad Marketing Agency website",
-    "description": "Modern WordPress website for a marketing agency.",
-    "tags": [
-      "WordPress",
-      "Elementor",
-      "CSS",
-      "JS"
-    ],
-    "links": {
-      "live": "http://imdaad.sa/"
-    },
-    "details": {
-      "features": [
-        "سرعة تحميل عالية",
-        "تحسين محركات البحث SEO",
-        "بوابة دفع متكاملة"
-      ],
-      "screenshots": [
-        "/assets/projects/imdad/results.png",
-        "/assets/projects/imdad/creative.png",
-        "/assets/projects/imdad/know.png",
-        "/assets/projects/imdad/vision.png",
-        "/assets/projects/imdad/logos-sliders.png",
-        "/assets/projects/imdad/FAQ.png",
-        "/assets/projects/imdad/results.png",
-        "/assets/projects/imdad/services.png",
-        "/assets/projects/imdad/Screenshot_44.png",
-        "/assets/projects/imdad/Screenshot_45.png",
-        "/assets/projects/imdad/Testemonials.png",
-        "/assets/projects/imdad/footer.png"
-      ],
-      "videoUrl": ""
-    },
-    "featured": false,
-    "categories": [
-      "wordpress"
-    ]
-  },
-  {
-    "id": "proj-06",
-    "title": "Ahazko — Construction & Logistics",
-    "category": "wordpress",
-    "screenshot": "/assets/projects/ahazko/fullscreenshot.png",
-    "profileImage": "/assets/projects/ahazko/hero.png",
-    "description": "Integrated corporate services website for global markets.",
-    "image": "/assets/product-img.png",
-    "imgAlt": "Ahazko construction and logistics website",
-    "tags": [
-      "WordPress",
-      "Elementor"
-    ],
-    "links": {
-      "live": "https://ahazko.com/"
-    },
-    "details": {
-      "features": [
-        "سرعة تحميل عالية",
-        "تحسين محركات البحث SEO",
-        "بوابة دفع متكاملة"
-      ],
-      "screenshots": [
-        "/assets/projects/ahazko/hero.png",
-        "/assets/projects/ahazko/about-us.png",
-        "/assets/projects/ahazko/practice.png",
-        "/assets/projects/ahazko/programes.png",
-        "/assets/projects/ahazko/weekly.png",
-        "/assets/projects/ahazko/testemonials.png",
-        "/assets/projects/ahazko/Address.png"
       ],
       "videoUrl": ""
     },
@@ -306,42 +368,6 @@
         "/assets/projects/hapinessGate/weekly.png",
         "/assets/projects/hapinessGate/testemonials.png",
         "/assets/projects/hapinessGate/Address.png"
-      ],
-      "videoUrl": ""
-    },
-    "featured": false,
-    "categories": [
-      "wordpress"
-    ]
-  },
-  {
-    "id": "proj-10",
-    "title": "Ishraq Family Consultations",
-    "category": "wordpress",
-    "profileImage": "/assets/projects/ishraq/hero.png",
-    "screenshot": "/assets/projects/ishraq/fullscreenshot.webp",
-    "image": "/assets/product-img.png",
-    "imgAlt": "Ishraq Family Consultations platform",
-    "description": "Professional consultancy platform for family guidance and counseling services.",
-    "tags": [
-      "WordPress",
-      "Elementor"
-    ],
-    "links": {
-      "live": "https://al-fanaa.com/"
-    },
-    "details": {
-      "features": [
-        "سرعة تحميل عالية",
-        "تحسين محركات البحث SEO",
-        "بوابة دفع متكاملة"
-      ],
-      "screenshots": [
-        "/assets/projects/alfanaa/banner.png",
-        "/assets/projects/alfanaa/categories.png",
-        "/assets/projects/alfanaa/gallery.png",
-        "/assets/projects/alfanaa/newsletter.png",
-        "/assets/projects/alfanaa/Screenshot_36.png"
       ],
       "videoUrl": ""
     },

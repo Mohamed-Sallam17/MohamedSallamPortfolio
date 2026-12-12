@@ -78,12 +78,12 @@ function About() {
                     </h2>
                     <p className='text-(--text-muted) md:w-[70%] lg:w-[60%] mx-auto text-base leading-relaxed'>
                         I'm Mohamed Sallam, a frontend and e-commerce developer with 3+ years of experience.
-                        My main work is building Arabic stores and websites on Salla, Zid, Shopify,
+                        My main work is building stores and websites on Salla, Zid, Shopify,
                         WooCommerce and WordPress, using Elementor, ACF and custom code where it matters.
-                        I also build fast React and Tailwind CSS interfaces, and I'm currently levelling up with Next.js.
+                        I also build fast React and Tailwind CSS interfaces, and custom Next.js experiences.
                     </p>
                     <div className="flex flex-wrap justify-center gap-2 mt-6">
-                        {['Salla', 'Zid', 'Shopify', 'WooCommerce', 'WordPress', 'Elementor', 'ACF', 'Arabic RTL'].map((skill) => (
+                        {['Salla', 'Zid', 'Shopify', 'WooCommerce', 'WordPress', 'Elementor', 'ACF'].map((skill) => (
                             <span key={skill} className="inline-block px-4 py-2 bg-(--surface) border border-(--border) text-(--primary) rounded-3xl text-sm">{skill}</span>
                         ))}
                     </div>

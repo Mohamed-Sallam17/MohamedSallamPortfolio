@@ -117,11 +117,11 @@ img.w-full.h-full.object-cover.object-top:hover {
 }
 .premium-card:hover {
   transform: translateY(-6px);
-  border-color: rgba(52,211,153,0.45);
-  box-shadow: 0 24px 60px rgba(0,0,0,0.45), 0 0 0 1px rgba(52,211,153,0.12), 0 18px 45px rgba(16,185,129,0.12);
+  border-color: rgba(167,139,250,0.45);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.45), 0 0 0 1px rgba(167,139,250,0.12), 0 18px 45px rgba(139,92,246,0.12);
 }
 .gradient-text {
-  background: linear-gradient(90deg, #34D399, #22D3EE);
+  background: linear-gradient(90deg, #A78BFA, #22D3EE);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -134,4 +134,13 @@ img.w-full.h-full.object-cover.object-top:hover {
 @media (prefers-reduced-motion: reduce) {
   .marquee .marquee-track { animation: none; }
   .premium-card { transition: none; }
+}
+
+/* Reveal the full project screenshot on hover */
+.project-card .project-image img {
+  transition: object-position .5s ease;
+}
+.project-card:hover .project-image img {
+  object-position: bottom;
+  transition-duration: 8s;
 }

@@ -1,23 +1,23 @@
 const services = [
   {
-    title: 'Salla & Zid Stores',
-    description: 'Arabic RTL store setup and customisation for Gulf brands, with clear product pages and a smooth checkout journey.',
+    title: 'Salla & Zid',
+    description: 'Store setup and customisation for Gulf brands, with clear product pages and a smooth checkout journey.',
     items: ['Store setup', 'Theme customisation', 'CSS & JavaScript tweaks'],
   },
   {
-    title: 'Shopify & WooCommerce',
-    description: 'E-commerce stores that are easy to manage and ready for payments, shipping and day-to-day selling.',
-    items: ['WooCommerce setup', 'Shopify customisation', 'Payments & shipping'],
+    title: 'Shopify',
+    description: 'Shopify stores that are easy to manage and ready for products, payments, shipping and day-to-day selling.',
+    items: ['Store setup', 'Theme customisation', 'Apps, payments & shipping'],
   },
   {
-    title: 'WordPress Websites',
-    description: 'Corporate, agency and service websites built with Elementor, ACF and custom code where it matters.',
-    items: ['Elementor & ACF', 'Arabic / multilingual', 'Speed & SEO basics'],
+    title: 'WordPress',
+    description: 'Corporate, agency, WooCommerce and service websites built with Elementor, ACF and custom code where it matters.',
+    items: ['WooCommerce stores', 'Elementor & ACF', 'Speed & SEO basics'],
   },
   {
-    title: 'React Frontends',
-    description: 'Fast, responsive interfaces with React, Tailwind CSS and modern JavaScript. Currently levelling up with Next.js.',
-    items: ['React & Tailwind CSS', 'Responsive UI', 'GSAP animations'],
+    title: 'Custom React & Next.js Development',
+    description: 'Custom-built web experiences and interfaces with React and Next.js, tailored to your product instead of a ready-made template.',
+    items: ['Custom web apps', 'Next.js websites', 'GSAP animations'],
   },
 ];
 
@@ -28,19 +28,19 @@ function Services() {
         <div className="w-full mx-auto text-center">
           <span className="uppercase text-sm lg:text-lg text-(--primary) mb-4">Services</span>
           <h2 className="text-2xl md:text-3xl lg:text-5xl mb-4">
-            How I can <span className="text-(--primary)">help you</span>
+            How I can <span className="gradient-text">help you</span>
           </h2>
           <p className="text-(--text-muted) max-w-2xl mx-auto mb-10">
-            From a new store to a full website rebuild, I focus on clear design,
-            Arabic-first user experience and a site you can actually manage.
+            From a new store to a fully custom website, I focus on clear design,
+            smooth user experience and a site you can actually manage.
           </p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {services.map((service) => (
-            <article key={service.title} className="premium-card rounded-3xl p-6 text-left">
+            <article key={service.title} className="premium-card rounded-3xl p-6 text-left flex flex-col">
               <h3 className="text-xl lg:text-2xl mb-3">{service.title}</h3>
               <p className="text-(--text-muted) mb-5">{service.description}</p>
-              <ul className="space-y-2 text-sm">
+              <ul className="space-y-2 text-sm mt-auto">
                 {service.items.map((item) => (
                   <li key={item}>✓ {item}</li>
                 ))}

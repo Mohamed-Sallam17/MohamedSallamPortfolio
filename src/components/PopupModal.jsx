@@ -28,7 +28,7 @@ function ProjectModal({ project, onClose }) {
           ✕
         </button>
         <div className="flex gap-4">
-          <div className="bg-emerald-400/10 p-2 rounded-xl w-[60px] flex justify-center items-center">
+          <div className="bg-violet-400/10 p-2 rounded-xl w-[60px] flex justify-center items-center">
             <IoDesktopSharp className="w-[30px] h-[30px] text-(--primary)"/>
           </div>
           <div>

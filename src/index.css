@@ -4,8 +4,8 @@
   --background: #07090D;
   --surface: #0E131A;
   --surface-2: #121A24;
-  --primary: #34D399;
-  --primary-hover: #10B981;
+  --primary: #A78BFA;
+  --primary-hover: #8B5CF6;
   --secondary: #22D3EE;
   --text: #F8FAFC;
   --text-muted: #9AA8B8;
@@ -32,9 +32,9 @@ body{
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Poetsen One", sans-serif;
+  font-family: "Inter", "IBM Plex Sans Arabic", system-ui, sans-serif;
   background:
-    radial-gradient(900px 500px at 15% -5%, rgba(52, 211, 153, 0.14), transparent 60%),
+    radial-gradient(900px 500px at 15% -5%, rgba(167, 139, 250, 0.14), transparent 60%),
     radial-gradient(800px 450px at 90% 10%, rgba(34, 211, 238, 0.10), transparent 55%),
     var(--background);
   color: var(--text);
@@ -60,5 +60,7 @@ body{
   background: var(--primary);
   border-radius: 20px;
 }
-::selection { background: rgba(52, 211, 153, 0.35); color: #fff; }
+::selection { background: rgba(167, 139, 250, 0.35); color: #fff; }
 section { scroll-margin-top: 96px; }
+
+h1, h2, h3, h4 { font-family: "Sora", "Inter", sans-serif; letter-spacing: -0.02em; }

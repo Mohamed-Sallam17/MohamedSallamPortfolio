@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import logoImg from "/public/assets/logo.png";
+
 import { useState } from "react";
 import MobileMenu from "./MobileMenu";
 
@@ -13,7 +13,7 @@ function Header() {
           {/* Logo */}
           <div className="navbar-logo">
             <Link to="/">
-              <img src={logoImg} alt="Logo" width="120" height="100" />
+              <img src="/assets/logo.svg" alt="Mohamed Sallam logo" width="176" height="45" />
             </Link>
           </div>
 
