@@ -13,12 +13,6 @@ function Home() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
 
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        ".hero-reveal",
-        { opacity: 0, y: 36 },
-        { opacity: 1, y: 0, duration: 0.9, ease: "power3.out", stagger: 0.14 }
-      )
-
       gsap.utils.toArray("[data-reveal]").forEach((section) => {
         gsap.fromTo(
           section,
@@ -28,6 +22,7 @@ function Home() {
             y: 0,
             duration: 0.9,
             ease: "power3.out",
+            clearProps: "opacity,transform",
             scrollTrigger: {
               trigger: section,
               start: "top 86%",
