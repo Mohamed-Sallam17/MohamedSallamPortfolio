@@ -71,7 +71,7 @@ function About() {
             <div className='flex justify-center items-center flex-col' data-aos="fade-up">
                 <div className="about-content w-full mx-auto text-center">
                     <span className="uppercase text-sm lg:text-lg text-(--primary) mb-4">about me</span>
-                    <h2 className='text-xl md:text-3xl lg:text-5xl mb-8'>I build digital experiences <br /> that are 
+                    <h2 data-split className='text-xl md:text-3xl lg:text-5xl mb-8'>I build digital experiences <br /> that are 
                         <span className="text-(primary)"> fast, functional </span> 
                         and  
                         <span className="text-(primary)"> beautiful </span>
@@ -94,7 +94,7 @@ function About() {
                 </div>
                 <div className="skills text-center w-full mt-8" id='skills' data-aos="fade-up">
                     <span className="uppercase text-sm lg:text-lg text-(--primary) mb-4">my skills</span>
-                    <h2 className='text-xl md:text-2xl lg:text-4xl mb-8'> Technologies I <span className="text-(--primary)" > Work With </span></h2>
+                    <h2 data-split className='text-xl md:text-2xl lg:text-4xl mb-8'> Technologies I <span className="text-(--primary)" > Work With </span></h2>
                     <div className="skills-icons">
                         <div className="marquee overflow-x-hidden relative">
                             <div className="marquee-track flex w-max gap-4 md:gap-8 lg:gap-15">

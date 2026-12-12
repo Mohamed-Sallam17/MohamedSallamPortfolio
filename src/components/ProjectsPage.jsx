@@ -1,17 +1,10 @@
 import { useEffect } from "react"
 import { Link } from "react-router-dom"
-import gsap from "gsap"
 import PortfolioTabs from "./PortfolioTabs"
 
 function ProjectsPage() {
   useEffect(() => {
-    window.scrollTo({ top: 0 })
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
-    gsap.fromTo(
-      ".projects-page-head",
-      { opacity: 0, y: 32 },
-      { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", clearProps: "opacity,transform" }
-    )
+window.scrollTo({ top: 0 })
   }, [])
 
   return (
@@ -19,7 +12,7 @@ function ProjectsPage() {
       <div className="container">
         <div className="projects-page-head text-center mb-4">
           <span className="uppercase text-sm lg:text-lg text-(--primary) mb-4 block">Portfolio</span>
-          <h1 className="text-3xl md:text-5xl lg:text-6xl mb-4">
+          <h1 data-split className="text-3xl md:text-5xl lg:text-6xl mb-4">
             All <span className="gradient-text">Projects</span>
           </h1>
           <p className="text-(--text-muted) max-w-2xl mx-auto">

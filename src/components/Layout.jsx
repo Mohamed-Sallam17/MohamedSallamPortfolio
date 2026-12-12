@@ -1,19 +1,91 @@
-import { Outlet } from "react-router-dom"
+import { useEffect } from "react"
+import { Outlet, useLocation } from "react-router-dom"
+import gsap from "gsap"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
+import { SplitText } from "gsap/SplitText"
 import Footer from "./Footer"
 import Header from "./Header"
-// import MouseGlow from "./MouseGlow"
+
+gsap.registerPlugin(ScrollTrigger, SplitText)
 
 function Layout() {
+  const location = useLocation()
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+
+    const splits = []
+    const ctx = gsap.context(() => {
+      // Sections rise up to meet you as you scroll down (and reverse on the way back).
+      gsap.utils.toArray("[data-reveal]").forEach((section) => {
+        gsap.fromTo(
+          section,
+          { opacity: 0, y: 110, scale: 0.975, filter: "blur(10px)" },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            filter: "blur(0px)",
+            duration: 1.05,
+            ease: "power3.out",
+            clearProps: "opacity,transform,filter",
+            scrollTrigger: {
+              trigger: section,
+              start: "top 90%",
+              toggleActions: "play none none reverse",
+            },
+          }
+        )
+      })
+
+      // Premium SplitText heading reveals, character by character.
+      gsap.utils.toArray("[data-split]").forEach((heading) => {
+        const split = SplitText.create(heading, {
+          type: "chars,words,lines",
+          mask: "lines",
+          charsClass: "split-char",
+          linesClass: "split-line",
+        })
+        splits.push(split)
+        gsap.fromTo(
+          split.chars,
+          { yPercent: 115, rotateX: -50, opacity: 0 },
+          {
+            yPercent: 0,
+            rotateX: 0,
+            opacity: 1,
+            duration: 0.8,
+            stagger: 0.018,
+            ease: "power4.out",
+            clearProps: "transform,opacity",
+            scrollTrigger: {
+              trigger: heading,
+              start: "top 88%",
+              toggleActions: "play none none reverse",
+            },
+          }
+        )
+      })
+    })
+
+    const refresh = window.setTimeout(() => ScrollTrigger.refresh(), 350)
+
+    return () => {
+      window.clearTimeout(refresh)
+      ctx.revert()
+      splits.forEach((split) => split.revert())
+      ScrollTrigger.refresh()
+    }
+  }, [location.pathname])
+
   return (
     <div className="flex flex-col min-h-screen">
-      {/* <MouseGlow/> */}
-      <Header/>
+      <Header />
       <main className="flex-grow">
-        <Outlet/>
+        <Outlet />
       </main>
-      <Footer/>
+      <Footer />
     </div>
-
   )
 }
 

@@ -1,5 +1,8 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
+import { SplitText } from 'gsap/SplitText'
+
+gsap.registerPlugin(SplitText)
 import { GrDownload } from 'react-icons/gr'
 import { FaArrowRight, FaWhatsapp } from 'react-icons/fa'
 
@@ -15,8 +18,20 @@ function Hero() {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
 
+      const split = SplitText.create('.hero-title', {
+        type: 'chars,words,lines',
+        mask: 'lines',
+        charsClass: 'split-char',
+        linesClass: 'split-line',
+      })
+
       tl.fromTo('.hero-badge', { opacity: 0, y: 24, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.65 })
-        .fromTo('.hero-line-inner', { yPercent: 115 }, { yPercent: 0, duration: 0.95, stagger: 0.13, ease: 'power4.out' }, '-=0.3')
+        .fromTo(
+          split.chars,
+          { yPercent: 115, rotateX: -55, opacity: 0 },
+          { yPercent: 0, rotateX: 0, opacity: 1, duration: 0.85, stagger: 0.022, ease: 'power4.out', clearProps: 'transform,opacity' },
+          '-=0.3'
+        )
         .fromTo('.hero-copy', { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.75 }, '-=0.45')
         .fromTo('.hero-actions > *', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.09 }, '-=0.4')
         .fromTo('.hero-stat', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.09 }, '-=0.35')
@@ -42,6 +57,9 @@ function Hero() {
           },
         })
       })
+
+      gsap.fromTo('.generic-bar', { scaleY: 0.25 }, { scaleY: 1, duration: 1.1, ease: 'power3.out', stagger: 0.09, delay: 0.7, transformOrigin: 'bottom' })
+      gsap.to('.generic-pulse', { scale: 1.35, opacity: 0.45, duration: 1.2, ease: 'sine.inOut', yoyo: true, repeat: -1, stagger: 0.3 })
 
       // Gentle floating chips and orbs
       gsap.to('.hero-chip', {
@@ -137,16 +155,8 @@ function Hero() {
               Mohamed Sallam · Frontend &amp; E-commerce Developer
             </p>
 
-            <h1 className="mt-7 text-5xl font-extrabold leading-[1.05] md:text-6xl xl:text-7xl">
-              <span className="block overflow-hidden pb-1">
-                <span className="hero-line-inner block">I build e-commerce</span>
-              </span>
-              <span className="block overflow-hidden pb-1">
-                <span className="hero-line-inner block">stores <span className="gradient-text">ready</span></span>
-              </span>
-              <span className="block overflow-hidden pb-2">
-                <span className="hero-line-inner gradient-text block">to sell.</span>
-              </span>
+            <h1 className="hero-title mt-7 text-5xl font-extrabold leading-[1.08] md:text-6xl xl:text-7xl">
+              I build e-commerce stores <span className="gradient-text">ready to sell.</span>
             </h1>
 
             <p className="hero-copy mx-auto mt-6 max-w-2xl text-base leading-relaxed text-(--text-muted) md:text-xl lg:mx-0">
@@ -205,20 +215,55 @@ function Hero() {
                   <span className="h-3 w-3 rounded-full bg-amber-300" />
                   <span className="h-3 w-3 rounded-full bg-emerald-400" />
                   <span className="ms-3 truncate rounded-full bg-white/5 px-4 py-1.5 text-xs text-(--text-muted)">
-                    mohamed-sallam.me
+                    your-store.com
                   </span>
                 </div>
-                <div className="relative h-[340px] overflow-hidden md:h-[420px]">
-                  <img
-                    src="/assets/projects/mahmosah/fullscreenshot.png"
-                    alt="Mahmosah Salla store by Mohamed Sallam"
-                    className="h-full w-full object-cover object-top"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#07090D] via-transparent to-transparent" />
-                  <div className="absolute inset-x-5 bottom-5 rounded-2xl border border-white/10 bg-black/45 p-5 backdrop-blur-xl">
-                    <p className="text-xs uppercase tracking-[0.25em] text-cyan-300">Featured store</p>
-                    <p className="mt-2 text-2xl font-bold">Mahmosah — Salla Store</p>
-                    <p className="mt-1 text-sm text-slate-300">Custom storefront experience, built to turn visitors into customers.</p>
+                <div className="relative overflow-hidden p-5 md:p-6">
+                  <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-violet-500/25 blur-3xl" />
+                  <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 -left-10 h-48 w-48 rounded-full bg-cyan-400/15 blur-3xl" />
+
+                  <div className="relative flex items-center justify-between gap-3">
+                    <div>
+                      <p className="text-xs uppercase tracking-[0.28em] text-cyan-300">E-commerce experience</p>
+                      <p className="mt-2 text-2xl font-extrabold md:text-3xl">Stores designed<br />to <span className="gradient-text">convert.</span></p>
+                    </div>
+                    <span className="generic-pulse h-3 w-3 shrink-0 rounded-full bg-cyan-300 shadow-[0_0_22px_rgba(34,211,238,0.95)]" />
+                  </div>
+
+                  <div className="relative mt-6 grid grid-cols-3 gap-3">
+                    {[
+                      ['from-violet-400/80 to-fuchsia-400/40', 'Product'],
+                      ['from-cyan-400/80 to-blue-500/40', 'Collection'],
+                      ['from-amber-300/80 to-orange-400/40', 'Best seller'],
+                    ].map(([gradient, label]) => (
+                      <div key={label} className="rounded-2xl border border-white/10 bg-white/[0.04] p-3">
+                        <div className={`h-20 rounded-xl bg-gradient-to-br ${gradient} md:h-24`} />
+                        <p className="mt-3 text-xs font-bold md:text-sm">{label}</p>
+                        <div className="mt-2 h-1.5 w-3/4 rounded-full bg-white/15" />
+                        <div className="mt-2 h-1.5 w-1/2 rounded-full bg-white/10" />
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="relative mt-4 grid grid-cols-[1.15fr_0.85fr] gap-3">
+                    <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+                      <div className="flex items-end justify-between gap-2">
+                        <p className="text-xs font-bold uppercase tracking-widest text-(--text-muted)">Growth</p>
+                        <p className="text-sm font-extrabold text-cyan-300">Checkout ready</p>
+                      </div>
+                      <div className="mt-4 flex h-20 items-end gap-2">
+                        {[38, 55, 44, 68, 58, 82, 100].map((height) => (
+                          <span key={height} className="generic-bar flex-1 rounded-t-lg bg-gradient-to-t from-violet-500/70 to-cyan-300/90" style={{ height: `${height}%` }} />
+                        ))}
+                      </div>
+                    </div>
+                    <div className="flex flex-col justify-between rounded-2xl border border-violet-400/25 bg-violet-400/10 p-4">
+                      <div>
+                        <p className="text-xs uppercase tracking-widest text-violet-300">Fast storefront</p>
+                        <p className="mt-2 font-bold leading-snug">Clear products. Smooth checkout.</p>
+                      </div>
+                      <span className="mt-5 rounded-full bg-gradient-to-r from-violet-400 to-cyan-400 px-4 py-2 text-center text-xs font-extrabold text-slate-950">Shop now</span>
+                    </div>
                   </div>
                 </div>
               </div>

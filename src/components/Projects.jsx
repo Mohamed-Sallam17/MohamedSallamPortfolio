@@ -59,10 +59,10 @@ function Projects() {
   return (
     <section ref={sectionRef} className="projects mt-20 overflow-hidden" id="projects">
       <div className="container">
-        <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
+        <div data-reveal className="flex flex-wrap items-end justify-between gap-6 mb-10">
           <div>
             <span className="uppercase text-sm lg:text-lg text-(--primary) mb-4 block">Featured Projects</span>
-            <h2 className="text-2xl md:text-3xl lg:text-5xl">
+            <h2 data-split className="text-2xl md:text-3xl lg:text-5xl">
               Some Things I've <span className="gradient-text">Built</span>
             </h2>
             <p className="text-(--text-muted) max-w-2xl mt-4">

@@ -27,7 +27,7 @@ function Services() {
       <div className="container">
         <div className="w-full mx-auto text-center">
           <span className="uppercase text-sm lg:text-lg text-(--primary) mb-4">Services</span>
-          <h2 className="text-2xl md:text-3xl lg:text-5xl mb-4">
+          <h2 data-split className="text-2xl md:text-3xl lg:text-5xl mb-4">
             How I can <span className="gradient-text">help you</span>
           </h2>
           <p className="text-(--text-muted) max-w-2xl mx-auto mb-10">
