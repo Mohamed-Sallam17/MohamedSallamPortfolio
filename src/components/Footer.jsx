@@ -32,7 +32,7 @@ const contactLinks = [
 
 function Footer() {
   return (
-    <footer className="mt-16" id="contact" data-aos="fade-up">
+    <footer className="mt-20" id="contact" data-reveal>
       <div className="container">
         <div className="contact-me w-full mx-auto text-center">
           <span className="uppercase text-sm lg:text-lg text-(--primary) mb-4">Get in touch</span>
@@ -53,7 +53,7 @@ function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={label}
-              className="flex items-center gap-2 border-2 border-(--border) bg-white hover:border-(--primary) hover:bg-(--primary) hover:text-(--background) px-5 py-4 rounded-2xl"
+              className="flex items-center gap-2 border-2 border-(--border) bg-(--surface) hover:border-(--primary) hover:bg-(--primary) hover:text-(--background) px-5 py-4 rounded-2xl"
             >
               <Icon className="text-2xl" />
               <span>{label}</span>

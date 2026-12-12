@@ -2,7 +2,7 @@ import PortfolioTabs from './PortfolioTabs';
 
 function Projects() {
   return (
-    <section className="projects mt-8" id="projects" data-aos="fade-up">
+    <section className="projects mt-20" id="projects" data-reveal>
       <div className="container">
         <div className="about-content w-full mx-auto text-center">
           <span className="uppercase text-sm lg:text-lg text-(--primary) mb-4">

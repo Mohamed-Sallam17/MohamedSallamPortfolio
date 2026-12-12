@@ -23,12 +23,12 @@ function ProjectModal({ project, onClose }) {
 
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 bg-white text-black border border-(--border) w-8 h-8 rounded-full flex items-center justify-center text-lg cursor-pointer transition-colors"
+          className="absolute top-4 right-4 bg-(--surface) text-(--text) border border-(--border) w-8 h-8 rounded-full flex items-center justify-center text-lg cursor-pointer transition-colors"
         >
           ✕
         </button>
         <div className="flex gap-4">
-          <div className="bg-[#eaf3e9] p-2 rounded-xl w-[60px] flex justify-center items-center">
+          <div className="bg-emerald-400/10 p-2 rounded-xl w-[60px] flex justify-center items-center">
             <IoDesktopSharp className="w-[30px] h-[30px] text-(--primary)"/>
           </div>
           <div>

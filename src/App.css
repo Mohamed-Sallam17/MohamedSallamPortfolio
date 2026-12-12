@@ -106,3 +106,32 @@ img.w-full.h-full.object-cover.object-top:hover {
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
 }
+
+/* Premium dark surfaces */
+.premium-card {
+  background: linear-gradient(160deg, rgba(255,255,255,0.055), rgba(255,255,255,0.02));
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+  backdrop-filter: blur(14px);
+  transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+}
+.premium-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(52,211,153,0.45);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.45), 0 0 0 1px rgba(52,211,153,0.12), 0 18px 45px rgba(16,185,129,0.12);
+}
+.gradient-text {
+  background: linear-gradient(90deg, #34D399, #22D3EE);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.glass-nav {
+  background: rgba(7,9,13,0.72);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(18px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee .marquee-track { animation: none; }
+  .premium-card { transition: none; }
+}

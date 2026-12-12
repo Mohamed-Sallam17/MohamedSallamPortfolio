@@ -23,7 +23,7 @@ const services = [
 
 function Services() {
   return (
-    <section className="services mt-16" id="services" data-aos="fade-up">
+    <section className="services mt-20" id="services" data-reveal>
       <div className="container">
         <div className="w-full mx-auto text-center">
           <span className="uppercase text-sm lg:text-lg text-(--primary) mb-4">Services</span>
@@ -37,7 +37,7 @@ function Services() {
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {services.map((service) => (
-            <article key={service.title} className="rounded-3xl bg-white p-6 shadow-[0_0_10px_0_rgba(0,0,0,0.1)] text-left">
+            <article key={service.title} className="premium-card rounded-3xl p-6 text-left">
               <h3 className="text-xl lg:text-2xl mb-3">{service.title}</h3>
               <p className="text-(--text-muted) mb-5">{service.description}</p>
               <ul className="space-y-2 text-sm">

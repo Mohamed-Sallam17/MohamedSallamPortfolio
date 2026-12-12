@@ -66,7 +66,7 @@ const skillsIcons = [
 function About() {
 
   return (
-    <section className="about" id="about" data-aos="fade-up">
+    <section className="about" id="about" data-reveal>
         <div className="container mt-8">
             <div className='flex justify-center items-center flex-col' data-aos="fade-up">
                 <div className="about-content w-full mx-auto text-center">
@@ -84,7 +84,7 @@ function About() {
                     </p>
                     <div className="flex flex-wrap justify-center gap-2 mt-6">
                         {['Salla', 'Zid', 'Shopify', 'WooCommerce', 'WordPress', 'Elementor', 'ACF', 'Arabic RTL'].map((skill) => (
-                            <span key={skill} className="inline-block px-4 py-2 bg-white border border-(--border) text-(--primary) rounded-3xl text-sm">{skill}</span>
+                            <span key={skill} className="inline-block px-4 py-2 bg-(--surface) border border-(--border) text-(--primary) rounded-3xl text-sm">{skill}</span>
                         ))}
                     </div>
                 </div>
@@ -100,7 +100,7 @@ function About() {
                             <div className="marquee-track flex w-max gap-4 md:gap-8 lg:gap-15">
                                 {
                                 [...skillsIcons,...skillsIcons,...skillsIcons,...skillsIcons,...skillsIcons,...skillsIcons].map((icon,index)=>(
-                                    <div className="marquee-item p-2 rounded-xl border-2 border-(--border) bg-white w-[76px] h-[76px] md:w-[104px] md:h-[104px] flex flex-col gap-1 justify-center items-center" key={index}>
+                                    <div className="marquee-item p-2 rounded-xl border-2 border-(--border) bg-(--surface) w-[76px] h-[76px] md:w-[104px] md:h-[104px] flex flex-col gap-1 justify-center items-center" key={index}>
                                         <img src={icon.src} alt={icon.alt} loading="lazy" decoding="async" className="w-8 h-8 md:w-10 md:h-10 object-contain"/><span className="text-[11px] md:text-xs text-(--text-muted)">{icon.label}</span>
                                     </div>
                                 ))

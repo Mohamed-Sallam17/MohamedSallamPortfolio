@@ -7,7 +7,7 @@ function Header() {
   const [isMobileMenu, SetIsMobileMenu] = useState(false);
 
   return (
-    <header className="h-21 fixed top-0 w-full z-20 flex justify-center items-center backdrop-blur-3xl">
+    <header className="glass-nav h-21 fixed top-0 w-full z-20 flex justify-center items-center">
       <div className="container mx-auto p-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
