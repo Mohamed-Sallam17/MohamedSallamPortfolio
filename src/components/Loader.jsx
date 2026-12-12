@@ -45,7 +45,7 @@ function Loader() {
         ))}
       </p>
       <div className="relative mt-6 h-1 w-52 overflow-hidden rounded-full bg-white/10">
-        <div className="loader-bar h-full w-full origin-left rounded-full bg-gradient-to-r from-red-500 to-amber-500" />
+        <div className="loader-bar h-full w-full origin-left rounded-full bg-gradient-to-r from-red-500 to-red-400" />
       </div>
     </div>
   )

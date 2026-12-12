@@ -121,7 +121,7 @@ img.w-full.h-full.object-cover.object-top:hover {
   box-shadow: 0 24px 60px rgba(0,0,0,0.45), 0 0 0 1px rgba(220,38,38,0.12), 0 18px 45px rgba(185,28,28,0.12);
 }
 .gradient-text {
-  background: linear-gradient(90deg, #DC2626, #F59E0B);
+  background: linear-gradient(90deg, #DC2626, #F87171);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -148,7 +148,7 @@ img.w-full.h-full.object-cover.object-top:hover {
 /* GSAP SplitText */
 .split-line { padding-bottom: 0.08em; margin-bottom: -0.08em; }
 .gradient-text .split-char {
-  background: linear-gradient(90deg, #DC2626, #F59E0B);
+  background: linear-gradient(90deg, #DC2626, #F87171);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

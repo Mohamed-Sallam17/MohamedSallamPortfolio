@@ -237,7 +237,7 @@ function Projects() {
                             target="_blank"
                             rel="noopener noreferrer"
                             tabIndex={copy > 0 ? -1 : 0}
-                            className="mt-3 inline-flex rounded-full bg-gradient-to-r from-red-500 to-amber-500 px-4 py-2 text-xs font-extrabold text-white shadow-[0_14px_35px_rgba(185,28,28,0.45)] transition-transform duration-300 hover:scale-105 md:text-sm"
+                            className="mt-3 inline-flex rounded-full bg-gradient-to-r from-red-500 to-red-400 px-4 py-2 text-xs font-extrabold text-white shadow-[0_14px_35px_rgba(185,28,28,0.45)] transition-transform duration-300 hover:scale-105 md:text-sm"
                           >
                             Visit Site
                           </a>
