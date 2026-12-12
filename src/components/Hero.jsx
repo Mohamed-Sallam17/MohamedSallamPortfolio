@@ -144,15 +144,15 @@ function Hero() {
   return (
     <section ref={sectionRef} className="hero-section relative min-h-dvh overflow-hidden">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(148,163,184,0.055)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,0.055)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:radial-gradient(ellipse_at_center,black_25%,transparent_78%)]" />
-      <div data-depth="26" aria-hidden="true" className="hero-orb pointer-events-none absolute -top-36 left-[8%] h-96 w-96 rounded-full bg-red-950/25 blur-3xl" />
-      <div data-depth="-20" aria-hidden="true" className="hero-orb pointer-events-none absolute right-[-7rem] top-1/4 h-96 w-96 rounded-full bg-red-950/15 blur-3xl" />
-      <div data-depth="14" aria-hidden="true" className="pointer-events-none absolute bottom-[-10rem] left-1/3 h-80 w-80 rounded-full bg-red-950/10 blur-3xl" />
+      <div data-depth="26" aria-hidden="true" className="hero-orb pointer-events-none absolute -top-36 left-[8%] h-96 w-96 rounded-full bg-[#830000]/25 blur-3xl" />
+      <div data-depth="-20" aria-hidden="true" className="hero-orb pointer-events-none absolute right-[-7rem] top-1/4 h-96 w-96 rounded-full bg-[#830000]/15 blur-3xl" />
+      <div data-depth="14" aria-hidden="true" className="pointer-events-none absolute bottom-[-10rem] left-1/3 h-80 w-80 rounded-full bg-[#830000]/10 blur-3xl" />
 
       <div className="container relative z-10 mx-auto min-h-dvh px-4 pb-20 pt-32 lg:pt-36">
         <div className="grid min-h-[calc(100dvh-9rem)] items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
           <div className="text-center lg:text-left">
-            <p className="hero-badge inline-flex items-center gap-2 rounded-full border border-red-800/30 bg-red-800/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-red-400 md:text-sm">
-              <span className="h-2 w-2 rounded-full bg-red-400 shadow-[0_0_18px_rgba(153,27,27,0.9)]" />
+            <p className="hero-badge inline-flex items-center gap-2 rounded-full border border-[#BC0202]/30 bg-[#BC0202]/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#FF0000] md:text-sm">
+              <span className="h-2 w-2 rounded-full bg-[#FF0000] shadow-[0_0_18px_rgba(188,2,2,0.9)]" />
               Mohamed Sallam · Frontend &amp; E-commerce Developer
             </p>
 
@@ -171,12 +171,12 @@ function Hero() {
                 href="https://wa.me/201006830249?text=Hello%20Mohamed%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20discuss%20a%20project%20with%20you."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 rounded-full border border-(--border) bg-gradient-to-r from-red-800 to-red-950 px-6 py-4 text-sm font-bold text-white shadow-[0_16px_45px_rgba(69,10,10,0.38)] transition hover:-translate-y-0.5 hover:shadow-[0_20px_55px_rgba(69,10,10,0.5)] md:text-base"
+                className="flex items-center gap-2 rounded-full border border-(--border) bg-gradient-to-r from-[#BC0202] to-[#830000] px-6 py-4 text-sm font-bold text-white shadow-[0_16px_45px_rgba(0,0,0,0.38)] transition hover:-translate-y-0.5 hover:shadow-[0_20px_55px_rgba(0,0,0,0.5)] md:text-base"
               >
                 <FaWhatsapp />
                 Hire Me on WhatsApp
               </a>
-              <a href="/#projects" className="flex items-center gap-2 rounded-full border border-(--border) bg-white/5 px-6 py-4 text-sm backdrop-blur transition hover:-translate-y-0.5 hover:border-red-800/60 md:text-base">
+              <a href="/#projects" className="flex items-center gap-2 rounded-full border border-(--border) bg-white/5 px-6 py-4 text-sm backdrop-blur transition hover:-translate-y-0.5 hover:border-[#BC0202]/60 md:text-base">
                 View My Work
                 <FaArrowRight className="text-(--primary)" />
               </a>
@@ -185,7 +185,7 @@ function Hero() {
                 download="Mohamed Sallam-Frontend Developer-CV.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 rounded-full border border-(--border) bg-white/5 px-6 py-4 text-sm backdrop-blur transition hover:-translate-y-0.5 hover:border-red-800/60 md:text-base"
+                className="flex items-center gap-2 rounded-full border border-(--border) bg-white/5 px-6 py-4 text-sm backdrop-blur transition hover:-translate-y-0.5 hover:border-[#BC0202]/60 md:text-base"
               >
                 <GrDownload className="text-(--primary)" />
                 Download CV
@@ -213,29 +213,29 @@ function Hero() {
               <div className="overflow-hidden rounded-[1.55rem] border border-white/10 bg-[#0B1018]">
                 <div className="flex items-center gap-2 border-b border-white/10 px-5 py-4">
                   <span className="h-3 w-3 rounded-full bg-rose-400" />
-                  <span className="h-3 w-3 rounded-full bg-red-400" />
-                  <span className="h-3 w-3 rounded-full bg-red-400" />
+                  <span className="h-3 w-3 rounded-full bg-[#FF0000]" />
+                  <span className="h-3 w-3 rounded-full bg-[#FF0000]" />
                   <span className="ms-3 truncate rounded-full bg-white/5 px-4 py-1.5 text-xs text-(--text-muted)">
                     your-store.com
                   </span>
                 </div>
                 <div className="relative overflow-hidden p-5 md:p-6">
-                  <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-red-950/25 blur-3xl" />
-                  <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 -left-10 h-48 w-48 rounded-full bg-red-950/15 blur-3xl" />
+                  <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#830000]/25 blur-3xl" />
+                  <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 -left-10 h-48 w-48 rounded-full bg-[#830000]/15 blur-3xl" />
 
                   <div className="relative flex items-center justify-between gap-3">
                     <div>
-                      <p className="text-xs uppercase tracking-[0.28em] text-red-400">E-commerce experience</p>
+                      <p className="text-xs uppercase tracking-[0.28em] text-[#FF0000]">E-commerce experience</p>
                       <p className="mt-2 text-2xl font-extrabold md:text-3xl">Stores designed<br />to <span className="gradient-text">convert.</span></p>
                     </div>
-                    <span className="generic-pulse h-3 w-3 shrink-0 rounded-full bg-red-400 shadow-[0_0_22px_rgba(153,27,27,0.95)]" />
+                    <span className="generic-pulse h-3 w-3 shrink-0 rounded-full bg-[#FF0000] shadow-[0_0_22px_rgba(188,2,2,0.95)]" />
                   </div>
 
                   <div className="relative mt-6 grid grid-cols-3 gap-3">
                     {[
-                      ['from-red-800/80 to-red-900/40', 'Product'],
-                      ['from-red-950/80 to-red-950/40', 'Collection'],
-                      ['from-red-400/80 to-red-900/40', 'Best seller'],
+                      ['from-[#BC0202]/80 to-[#830000]/40', 'Product'],
+                      ['from-[#830000]/80 to-[#830000]/40', 'Collection'],
+                      ['from-[#FF0000]/80 to-[#830000]/40', 'Best seller'],
                     ].map(([gradient, label]) => (
                       <div key={label} className="rounded-2xl border border-white/10 bg-white/[0.04] p-3">
                         <div className={`h-20 rounded-xl bg-gradient-to-br ${gradient} md:h-24`} />
@@ -250,20 +250,20 @@ function Hero() {
                     <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
                       <div className="flex items-end justify-between gap-2">
                         <p className="text-xs font-bold uppercase tracking-widest text-(--text-muted)">Growth</p>
-                        <p className="text-sm font-extrabold text-red-400">Checkout ready</p>
+                        <p className="text-sm font-extrabold text-[#FF0000]">Checkout ready</p>
                       </div>
                       <div className="mt-4 flex h-20 items-end gap-2">
                         {[38, 55, 44, 68, 58, 82, 100].map((height) => (
-                          <span key={height} className="generic-bar flex-1 rounded-t-lg bg-gradient-to-t from-red-950/70 to-red-400/90" style={{ height: `${height}%` }} />
+                          <span key={height} className="generic-bar flex-1 rounded-t-lg bg-gradient-to-t from-[#830000]/70 to-[#FF0000]/90" style={{ height: `${height}%` }} />
                         ))}
                       </div>
                     </div>
-                    <div className="flex flex-col justify-between rounded-2xl border border-red-800/25 bg-red-800/10 p-4">
+                    <div className="flex flex-col justify-between rounded-2xl border border-[#BC0202]/25 bg-[#BC0202]/10 p-4">
                       <div>
-                        <p className="text-xs uppercase tracking-widest text-red-400">Fast storefront</p>
+                        <p className="text-xs uppercase tracking-widest text-[#FF0000]">Fast storefront</p>
                         <p className="mt-2 font-bold leading-snug">Clear products. Smooth checkout.</p>
                       </div>
-                      <span className="mt-5 rounded-full bg-gradient-to-r from-red-800 to-red-950 px-4 py-2 text-center text-xs font-extrabold text-white">Shop now</span>
+                      <span className="mt-5 rounded-full bg-gradient-to-r from-[#BC0202] to-[#830000] px-4 py-2 text-center text-xs font-extrabold text-white">Shop now</span>
                     </div>
                   </div>
                 </div>
@@ -281,7 +281,7 @@ function Hero() {
               return (
                 <span
                   key={platform}
-                  className={`hero-chip absolute ${positions[index]} rounded-full border border-red-800/30 bg-[#101722]/90 px-4 py-2 text-xs font-bold shadow-[0_16px_40px_rgba(0,0,0,0.4)] backdrop-blur md:text-sm`}
+                  className={`hero-chip absolute ${positions[index]} rounded-full border border-[#BC0202]/30 bg-[#101722]/90 px-4 py-2 text-xs font-bold shadow-[0_16px_40px_rgba(0,0,0,0.4)] backdrop-blur md:text-sm`}
                 >
                   {platform}
                 </span>
@@ -293,7 +293,7 @@ function Hero() {
         <Link to="/#about" className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs uppercase tracking-[0.3em] text-(--text-muted) md:flex" aria-label="Scroll to about section">
           Scroll
           <span className="flex h-10 w-6 justify-center rounded-full border border-white/20 pt-2">
-            <span className="scroll-cue-dot h-2 w-2 rounded-full bg-red-400" />
+            <span className="scroll-cue-dot h-2 w-2 rounded-full bg-[#FF0000]" />
           </span>
         </Link>
       </div>

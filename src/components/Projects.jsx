@@ -183,7 +183,7 @@ function Projects() {
           <Link
             to="/projects"
             onClick={handleViewAll}
-            className="rounded-full border border-(--border) bg-white/5 px-6 py-3 font-semibold transition-colors hover:border-red-800/60 hover:text-red-400"
+            className="rounded-full border border-(--border) bg-white/5 px-6 py-3 font-semibold transition-colors hover:border-[#BC0202]/60 hover:text-[#FF0000]"
           >
             View All Projects
           </Link>
@@ -237,7 +237,7 @@ function Projects() {
                             target="_blank"
                             rel="noopener noreferrer"
                             tabIndex={copy > 0 ? -1 : 0}
-                            className="mt-3 inline-flex rounded-full bg-gradient-to-r from-red-800 to-red-950 px-4 py-2 text-xs font-extrabold text-white shadow-[0_14px_35px_rgba(69,10,10,0.45)] transition-transform duration-300 hover:scale-105 md:text-sm"
+                            className="mt-3 inline-flex rounded-full bg-gradient-to-r from-[#BC0202] to-[#830000] px-4 py-2 text-xs font-extrabold text-white shadow-[0_14px_35px_rgba(0,0,0,0.45)] transition-transform duration-300 hover:scale-105 md:text-sm"
                           >
                             Visit Site
                           </a>

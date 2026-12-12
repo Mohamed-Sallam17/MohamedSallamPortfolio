@@ -1,16 +1,16 @@
  
 :root {
   color-scheme: dark;
-  --background: #0D0505;
-  --surface: #180B0B;
-  --surface-2: #211010;
-  --primary: #B91C1C;
-  --primary-hover: #7F1D1D;
-  --secondary: #450A0A;
+  --background: #000000;
+  --surface: #0A0000;
+  --surface-2: #160000;
+  --primary: #BC0202;
+  --primary-hover: #FF0000;
+  --secondary: #830000;
   --text: #F8FAFC;
   --text-muted: #9AA8B8;
-  --border: rgba(153, 27, 27, 0.18);
-  --surface-hover: #2A1212;
+  --border: rgba(188, 2, 2, 0.24);
+  --surface-hover: #1F0000;
 }
 
 
@@ -34,8 +34,8 @@ body{
   box-sizing: border-box;
   font-family: "Inter", "IBM Plex Sans Arabic", system-ui, sans-serif;
   background:
-    radial-gradient(900px 500px at 15% -5%, rgba(127, 29, 29, 0.14), transparent 60%),
-    radial-gradient(800px 450px at 90% 10%, rgba(153, 27, 27, 0.10), transparent 55%),
+    radial-gradient(900px 500px at 15% -5%, rgba(131, 0, 0, 0.14), transparent 60%),
+    radial-gradient(800px 450px at 90% 10%, rgba(188, 2, 2, 0.10), transparent 55%),
     var(--background);
   color: var(--text);
   scroll-behavior: smooth;
@@ -60,7 +60,7 @@ body{
   background: var(--primary);
   border-radius: 20px;
 }
-::selection { background: rgba(127, 29, 29, 0.35); color: #fff; }
+::selection { background: rgba(131, 0, 0, 0.35); color: #fff; }
 section { scroll-margin-top: 96px; }
 
 h1, h2, h3, h4 { font-family: "Sora", "Inter", sans-serif; letter-spacing: -0.02em; }

@@ -11,7 +11,7 @@ function ProjectCard({ project }) {
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
         {project.featured && (
-          <span className="absolute left-4 top-4 rounded-full bg-red-800 px-3 py-1 text-xs font-bold text-white">
+          <span className="absolute left-4 top-4 rounded-full bg-[#BC0202] px-3 py-1 text-xs font-bold text-white">
             Featured
           </span>
         )}
@@ -24,7 +24,7 @@ function ProjectCard({ project }) {
           <div className="tech-stack flex flex-wrap gap-2">
             {project.tags.map((tag) => (
               <span
-                className="tech-badge inline-block w-max px-3 py-1.5 bg-red-800/10 border border-red-800/20 text-red-400 rounded-full whitespace-nowrap text-sm"
+                className="tech-badge inline-block w-max px-3 py-1.5 bg-[#BC0202]/10 border border-[#BC0202]/20 text-[#FF0000] rounded-full whitespace-nowrap text-sm"
                 key={tag}
               >
                 {tag}
@@ -39,7 +39,7 @@ function ProjectCard({ project }) {
               href={project.links.live}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 text-center bg-white/5 hover:bg-red-800 hover:text-white border border-(--border) font-semibold py-2.5 px-4 rounded-xl transition-colors"
+              className="flex-1 text-center bg-white/5 hover:bg-[#BC0202] hover:text-white border border-(--border) font-semibold py-2.5 px-4 rounded-xl transition-colors"
             >
               Visit Site
             </a>
@@ -49,7 +49,7 @@ function ProjectCard({ project }) {
               href={project.links.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 text-center bg-white/5 hover:bg-red-800 hover:text-white border border-(--border) font-semibold py-2.5 px-4 rounded-xl transition-colors"
+              className="flex-1 text-center bg-white/5 hover:bg-[#BC0202] hover:text-white border border-(--border) font-semibold py-2.5 px-4 rounded-xl transition-colors"
             >
               GitHub
             </a>
