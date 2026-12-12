@@ -16,6 +16,10 @@ function Projects() {
     .filter((project) => !project.hidden && project.featured)
     .slice(0, 6)
 
+  const handleViewAll = () => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" })
+  }
+
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
 
@@ -71,6 +75,7 @@ function Projects() {
           </div>
           <Link
             to="/projects"
+            onClick={handleViewAll}
             className="rounded-full border border-(--border) bg-white/5 px-6 py-3 font-semibold hover:border-violet-400/60 hover:text-violet-300 transition-colors"
           >
             View All Projects
@@ -88,6 +93,7 @@ function Projects() {
           <div className="flex w-[70vw] max-w-[340px] shrink-0 items-center justify-center">
             <Link
               to="/projects"
+              onClick={handleViewAll}
               className="premium-card rounded-3xl px-8 py-10 text-center text-xl font-bold hover:text-violet-300 transition-colors"
             >
               View All Projects →

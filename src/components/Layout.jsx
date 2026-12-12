@@ -1,4 +1,4 @@
-import { useEffect } from "react"
+import { useEffect, useLayoutEffect } from "react"
 import { Outlet, useLocation } from "react-router-dom"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
@@ -11,7 +11,21 @@ gsap.registerPlugin(ScrollTrigger, SplitText)
 function Layout() {
   const location = useLocation()
 
+  // Navigating from the pinned horizontal slider keeps a deep scroll
+  // position, which made /projects look empty. Reset before paint.
+  useLayoutEffect(() => {
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual"
+    }
+    if (!location.hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" })
+    }
+  }, [location.pathname, location.hash])
+
   useEffect(() => {
+    if (!location.hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" })
+    }
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
 
     const splits = []
@@ -32,7 +46,7 @@ function Layout() {
             scrollTrigger: {
               trigger: section,
               start: "top 90%",
-              toggleActions: "play none none reverse",
+              once: true,
             },
           }
         )
@@ -61,14 +75,19 @@ function Layout() {
             scrollTrigger: {
               trigger: heading,
               start: "top 88%",
-              toggleActions: "play none none reverse",
+              once: true,
             },
           }
         )
       })
     })
 
-    const refresh = window.setTimeout(() => ScrollTrigger.refresh(), 350)
+    const refresh = window.setTimeout(() => {
+      ScrollTrigger.refresh()
+      if (!location.hash && window.scrollY > 4 && location.pathname === "/projects") {
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" })
+      }
+    }, 350)
 
     return () => {
       window.clearTimeout(refresh)
@@ -76,7 +95,7 @@ function Layout() {
       splits.forEach((split) => split.revert())
       ScrollTrigger.refresh()
     }
-  }, [location.pathname])
+  }, [location.pathname, location.hash])
 
   return (
     <div className="flex flex-col min-h-screen">
