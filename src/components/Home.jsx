@@ -38,7 +38,10 @@ function Home() {
       })
     })
 
-    return () => ctx.revert()
+    return () => {
+      ctx.revert()
+      ScrollTrigger.refresh()
+    }
   }, [])
 
   return (

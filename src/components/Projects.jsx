@@ -50,7 +50,10 @@ function Projects() {
       return () => tween.kill()
     })
 
-    return () => mm.revert()
+    return () => {
+      mm.revert()
+      ScrollTrigger.refresh()
+    }
   }, [])
 
   return (

@@ -10,7 +10,7 @@ function ProjectsPage() {
     gsap.fromTo(
       ".projects-page-head",
       { opacity: 0, y: 32 },
-      { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }
+      { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", clearProps: "opacity,transform" }
     )
   }, [])
 

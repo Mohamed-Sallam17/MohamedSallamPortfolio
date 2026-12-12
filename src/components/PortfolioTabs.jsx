@@ -5,6 +5,7 @@ import PopupModal from "./PopupModal";
 import ProjectCard from "./ProjectCard";
 
 const ALL_TABS = [
+  { id: "all", label: "All Projects" },
   { id: "featured", label: "Featured" },
   { id: "wordpress", label: "WordPress" },
   { id: "salla-zid", label: "Salla & Zid" },
@@ -13,13 +14,14 @@ const ALL_TABS = [
 ]
 
 function projectMatchesTab(project, tabId) {
+  if (tabId === "all") return true
   if (tabId === "featured") return Boolean(project.featured)
   const categories = project.categories ?? [project.category]
   return categories.includes(tabId)
 }
 
 function PortfolioTabs() {
-  const [activeTab, setActiveTab] = useState("featured")
+  const [activeTab, setActiveTab] = useState("all")
   const [selectProjectModal, setSelectProjectModal] = useState(null)
   const gridRef = useRef(null)
 
@@ -52,23 +54,25 @@ function PortfolioTabs() {
     if (!gridRef.current) return
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
 
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        ".project-card",
-        { opacity: 0, y: 28, scale: 0.98 },
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.55,
-          ease: "power3.out",
-          stagger: 0.07,
-          clearProps: "transform",
-        }
-      )
-    }, gridRef)
+    const cards = gridRef.current.querySelectorAll(".project-card")
+    const tween = gsap.fromTo(
+      cards,
+      { opacity: 0.25, y: 28, scale: 0.98 },
+      {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        duration: 0.55,
+        ease: "power3.out",
+        stagger: 0.07,
+        clearProps: "opacity,transform",
+      }
+    )
 
-    return () => ctx.revert()
+    return () => {
+      tween.kill()
+      gsap.set(cards, { clearProps: "opacity,transform" })
+    }
   }, [effectiveTab])
 
   return (
@@ -103,6 +107,9 @@ function PortfolioTabs() {
               <ProjectCard key={project.id} project={project} />
             ))}
           </div>
+          {filteredProjects.length === 0 && (
+            <p className="text-center text-(--text-muted) py-16">No projects in this category yet.</p>
+          )}
         </div>
       </div>
       <PopupModal project={selectProjectModal} onClose={() => setSelectProjectModal(null)} />
