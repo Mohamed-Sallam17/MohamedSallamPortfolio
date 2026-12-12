@@ -20,6 +20,9 @@ function MobileMenu({isOpen,onClose}) {
             <a href="#skills" onClick={onClose}>Skills</a>
         </li>
         <li className="py-4">
+            <a href="#services" onClick={onClose}>Services</a>
+        </li>
+        <li className="py-4">
             <a href="#projects" onClick={onClose}>Projects</a>
         </li>
         <li className="py-4">

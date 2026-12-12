@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import logoImg from "/public/assets/logo.png";
 import { useState } from "react";
 import MobileMenu from "./MobileMenu";
-import ThemeToggle from "./ThemeToggle";
 
 function Header() {
   const [isMobileMenu, SetIsMobileMenu] = useState(false);
@@ -26,6 +25,9 @@ function Header() {
               </li>
               <li className="py-4">
                 <a href="#skills">Skills</a>
+              </li>
+              <li className="py-4">
+                <a href="#services">Services</a>
               </li>
               <li className="py-4">
                 <a href="#projects">Projects</a>

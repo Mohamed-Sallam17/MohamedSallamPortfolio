@@ -8,7 +8,7 @@ function PortfolioTabs() {
     const tabs = [
         {"id": "all", "label": "all", "icon": "⚡"},
         {"id": "react", "label": "React Apps", "icon": "⚛️"},
-        {"id": "wordpress", "label": "Wordpress", "icon": "🪵"}
+        {"id": "wordpress", "label": "WordPress", "icon": "🪵"}
     ]
     const filteredProjects = projectData
     .filter((project) => !project.hidden)
@@ -52,7 +52,7 @@ function PortfolioTabs() {
                                 <img src={project.screenshot} alt={project.imgAlt} loading="lazy" decoding="async" className='w-full h-full object-cover object-top'/>
                             </div>
                             <div className="project-content space-y-4 p-4">
-                                <h4 className="text-2xl lg:text-3xl">{project.title}</h4>
+                                <h3 className="text-2xl lg:text-3xl">{project.title}</h3>
                                 <p className="text-(--text-muted)">
                                 {project.description}
                                 </p>
@@ -71,6 +71,7 @@ function PortfolioTabs() {
                                             <a
                                             href={project.links.live}
                                             target="_blank"
+                                            rel="noopener noreferrer"
                                             className="flex-1 text-center bg-(--background) hover:bg-(--primary) hover:text-white text-x font-semibold py-2.5 px-4 rounded-xl transition-colors"
                                             >
                                                 Visit Site 

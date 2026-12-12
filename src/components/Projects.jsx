@@ -8,10 +8,11 @@ function Projects() {
           <span className="uppercase text-sm lg:text-lg text-(--primary) mb-4">
             Featured Projects
           </span>
-          <h4 className="text-2xl md:text-3xl lg:text-5xl mb-8">
+          <h2 className="text-2xl md:text-3xl lg:text-5xl mb-4">
             Some Things I've
             <span className="text-(--primary)"> Built</span>
-          </h4>
+          </h2>
+          <p className="text-(--text-muted) max-w-2xl mx-auto mb-10">E-commerce stores first, then WordPress and React websites for agencies, services and brands.</p>
         </div>
         <PortfolioTabs/>
       </div>

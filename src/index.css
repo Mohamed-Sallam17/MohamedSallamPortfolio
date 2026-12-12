@@ -20,6 +20,10 @@
   --second-bg: #06466380;
 }
 
+html{
+  scroll-padding-top: 96px;
+}
+
 body{
   margin: 0;
   padding: 0;
