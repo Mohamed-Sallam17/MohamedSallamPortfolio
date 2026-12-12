@@ -146,7 +146,7 @@ img.w-full.h-full.object-cover.object-top:hover {
 }
 
 /* GSAP SplitText */
-.split-line { padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.split-line { padding-bottom: 0.16em; margin-bottom: -0.16em; }
 .gradient-text .split-char {
   background: linear-gradient(90deg, #830000, #BC0202, #FF0000);
   -webkit-background-clip: text;

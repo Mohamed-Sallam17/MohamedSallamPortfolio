@@ -148,8 +148,8 @@ function Hero() {
       <div data-depth="-20" aria-hidden="true" className="hero-orb pointer-events-none absolute right-[-7rem] top-1/4 h-96 w-96 rounded-full bg-[#830000]/15 blur-3xl" />
       <div data-depth="14" aria-hidden="true" className="pointer-events-none absolute bottom-[-10rem] left-1/3 h-80 w-80 rounded-full bg-[#830000]/10 blur-3xl" />
 
-      <div className="container relative z-10 mx-auto min-h-dvh px-4 pb-20 pt-32 lg:pt-36">
-        <div className="grid min-h-[calc(100dvh-9rem)] items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
+      <div className="container relative z-10 mx-auto min-h-dvh px-4 pb-36 pt-32 lg:pb-44 lg:pt-36">
+        <div className="grid min-h-[calc(100dvh-13rem)] items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
           <div className="text-center lg:text-left">
             <p className="hero-badge inline-flex items-center gap-2 rounded-full border border-[#BC0202]/30 bg-[#BC0202]/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#FF0000] md:text-sm">
               <span className="h-2 w-2 rounded-full bg-[#FF0000] shadow-[0_0_18px_rgba(188,2,2,0.9)]" />
