@@ -1,20 +1,19 @@
 import { Link } from "react-router-dom";
-import logoImg from "/public/assets/logo.png";
+
 import { useState } from "react";
 import MobileMenu from "./MobileMenu";
-import ThemeToggle from "./ThemeToggle";
 
 function Header() {
   const [isMobileMenu, SetIsMobileMenu] = useState(false);
 
   return (
-    <header className="h-21 fixed top-0 w-full z-20 flex justify-center items-center backdrop-blur-3xl">
+    <header className="glass-nav h-21 fixed top-0 w-full z-20 flex justify-center items-center">
       <div className="container mx-auto p-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
           <div className="navbar-logo">
             <Link to="/">
-              <img src={logoImg} alt="Logo" width="120" height="100" />
+              <img src="/assets/logo.svg" alt="Mohamed Sallam logo" width="176" height="45" />
             </Link>
           </div>
 
@@ -22,16 +21,19 @@ function Header() {
           <div className="navbar-links hidden lg:flex">
             <ul className="flex space-x-4">
               <li className="py-4">
-                <a href="#about">About</a>
+                <Link to="/#about">About</Link>
               </li>
               <li className="py-4">
-                <a href="#skills">Skills</a>
+                <Link to="/#skills">Skills</Link>
               </li>
               <li className="py-4">
-                <a href="#projects">Projects</a>
+                <Link to="/#services">Services</Link>
               </li>
               <li className="py-4">
-                <a href="#contact">Contact</a>
+                <Link to="/#projects">Projects</Link>
+              </li>
+              <li className="py-4">
+                <Link to="/#contact">Contact</Link>
               </li>
             </ul>
           </div>
