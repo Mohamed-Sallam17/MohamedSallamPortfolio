@@ -1,13 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 56" role="img" aria-label="Mohamed Sallam logo">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Mohamed Sallam logo">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#BC0202"/>
-      <stop offset="1" stop-color="#830000"/>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EDF1F7"/>
+      <stop offset="0.55" stop-color="#C7CEDA"/>
+      <stop offset="1" stop-color="#8B95A7"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.02"/>
     </linearGradient>
   </defs>
-  <rect x="2" y="4" width="48" height="48" rx="14" fill="url(#g)"/>
-  <path d="M14 38V18l8 10 8-10v20" fill="none" stroke="#07090D" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M34 38c2.5 1.8 6.5.8 6.5-2.4 0-4.6-7-2.8-7-6.4 0-3 3.8-4.1 6.5-2.2" fill="none" stroke="#07090D" stroke-width="3.6" stroke-linecap="round"/>
-  <text x="62" y="25" font-family="Sora, Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#F8FAFC" letter-spacing="1.5">MOHAMED</text>
-  <text x="62" y="44" font-family="Sora, Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#FF0000" letter-spacing="4">SALLAM</text>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#0B0D10"/>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#glass)"/>
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="15.25" fill="none" stroke="url(#silver)" stroke-opacity="0.55" stroke-width="1.5"/>
+  <!-- hand-drawn MS monogram: one continuous stroke -->
+  <path d="M13 45.5 C13.4 38, 13.2 29, 13.8 19.5 L24.5 33.5 L35 19.8 C35.4 26.5, 35.2 34, 35.6 40.5 C39.5 44.8, 47.5 45.6, 50.3 41.6 C53 37.8, 49.8 33.4, 44.6 31.6 C39.8 30, 37.4 27.4, 39.2 23.8 C41 20.2, 47.6 19.6, 51 22.6"
+        fill="none" stroke="url(#silver)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="51.5" cy="46.5" r="2.1" fill="#EDF1F7"/>
 </svg>

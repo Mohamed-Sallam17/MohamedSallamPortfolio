@@ -17,8 +17,11 @@ function Header() {
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-50 flex items-start justify-between px-5 py-5 md:px-10 md:py-7">
-        <Link to="/" className="text-xl font-medium uppercase leading-[1.05] tracking-wide text-white md:text-2xl">
-          Mohamed<br />Sallam
+        <Link to="/" className="flex items-center gap-3.5" aria-label="Mohamed Sallam — home">
+          <img src="/assets/logo.svg" alt="" className="h-11 w-11 md:h-12 md:w-12" />
+          <span className="text-xl font-medium uppercase leading-[1.05] tracking-wide text-white md:text-2xl">
+            Mohamed<br />Sallam
+          </span>
         </Link>
 
         
