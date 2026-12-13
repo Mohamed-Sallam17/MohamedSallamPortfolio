@@ -15,7 +15,7 @@ function Services() {
         <div className="mx-auto max-w-5xl">
           {services.map(([title, description], i) => (
             <article key={title} className="flex items-start gap-6 border-t border-black/15 py-8 last:border-b sm:gap-10 sm:py-10 md:py-12">
-              <p className="text-[clamp(3rem,10vw,140px)] font-black leading-none text-[#830000]">
+              <p className="text-[clamp(3rem,10vw,140px)] font-black leading-none text-[#C9A227]">
                 {String(i + 1).padStart(2, "0")}
               </p>
               <div className="pt-2 md:pt-6">

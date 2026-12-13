@@ -1,25 +1,20 @@
 import About from "./About"
-import ContactCTA from "./ContactCTA"
+import Connect from "./Connect"
 import Hero from "./Hero"
-import MarqueeSection from "./MarqueeSection"
-import ProcessSection from "./ProcessSection"
-import Projects from "./Projects"
+import SelectedWork from "./SelectedWork"
 import Services from "./Services"
-import StackingProjects from "./StackingProjects"
+import SkillsMarquee from "./SkillsMarquee"
 
 function Home() {
   return (
     <>
       <Hero />
-      <MarqueeSection />
       <About />
+      <SelectedWork />
+      <SkillsMarquee />
       <Services />
-      <Projects />
-      <StackingProjects />
-      <ProcessSection />
-      <ContactCTA />
+      <Connect />
     </>
   )
 }
-
 export default Home

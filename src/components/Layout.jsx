@@ -5,6 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { SplitText } from "gsap/SplitText"
 import Footer from "./Footer"
 import Header from "./Header"
+import ParticleField from "./ParticleField"
 
 gsap.registerPlugin(ScrollTrigger, SplitText)
 
@@ -57,7 +58,7 @@ function Layout() {
             scrollTrigger: {
               trigger: section,
               start: "top 90%",
-              once: true,
+              toggleActions: "play none none reverse",
             },
           }
         )
@@ -86,7 +87,7 @@ function Layout() {
             scrollTrigger: {
               trigger: heading,
               start: "top 88%",
-              once: true,
+              toggleActions: "play none none reverse",
             },
           }
         )
@@ -109,9 +110,10 @@ function Layout() {
   }, [location.pathname, location.hash])
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="relative flex min-h-screen flex-col bg-black">
+      <ParticleField />
       <Header />
-      <main className="flex-grow">
+      <main className="relative z-10 flex-grow">
         <Outlet />
       </main>
       <Footer />

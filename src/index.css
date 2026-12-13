@@ -2,15 +2,15 @@
 :root {
   color-scheme: dark;
   --background: #000000;
-  --surface: #0A0000;
-  --surface-2: #160000;
-  --primary: #BC0202;
-  --primary-hover: #FF0000;
-  --secondary: #830000;
+  --surface: #0C0C0C;
+  --surface-2: #141414;
+  --primary: #C9A227;
+  --primary-hover: #E8C766;
+  --secondary: #8A6D1F;
   --text: #F8FAFC;
   --text-muted: #9AA8B8;
-  --border: rgba(188, 2, 2, 0.24);
-  --surface-hover: #1F0000;
+  --border: rgba(201, 162, 39, 0.22);
+  --surface-hover: #1A1A1A;
 }
 
 
@@ -34,8 +34,8 @@ body{
   box-sizing: border-box;
   font-family: "Kanit", "IBM Plex Sans Arabic", system-ui, sans-serif;
   background:
-    radial-gradient(900px 500px at 15% -5%, rgba(131, 0, 0, 0.14), transparent 60%),
-    radial-gradient(800px 450px at 90% 10%, rgba(188, 2, 2, 0.10), transparent 55%),
+    radial-gradient(900px 500px at 15% -5%, rgba(201, 162, 39, 0.10), transparent 60%),
+    radial-gradient(800px 450px at 90% 10%, rgba(201, 162, 39, 0.06), transparent 55%),
     var(--background);
   color: var(--text);
   scroll-behavior: smooth;
@@ -66,15 +66,20 @@ section { scroll-margin-top: 96px; }
 h1, h2, h3, h4 { font-family: "Kanit", sans-serif; letter-spacing: -0.02em; }
 
 .hero-heading {
-  background: linear-gradient(180deg, #FF0000 0%, #BC0202 55%, #830000 100%);
+  background: linear-gradient(180deg, #FFFFFF 0%, #D7D7D7 60%, #8A8A8A 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
 }
 .hero-heading .split-char {
-  background: linear-gradient(180deg, #FF0000 0%, #BC0202 55%, #830000 100%);
+  background: linear-gradient(180deg, #FFFFFF 0%, #D7D7D7 60%, #8A8A8A 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
+
+@keyframes skills-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.skills-marquee { animation: skills-scroll 34s linear infinite; }
+.skills-marquee:hover { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .skills-marquee { animation: none; } }
