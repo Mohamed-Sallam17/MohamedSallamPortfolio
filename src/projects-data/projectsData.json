@@ -8,9 +8,9 @@
       "wordpress",
       "react-next"
     ],
-    "screenshot": "https://mohamed-sallam.me/assets/projects/wameed/fullscreenshot.webp",
-    "profileImage": "https://mohamed-sallam.me/assets/projects/wameed/fullscreenshot.webp",
-    "image": "https://mohamed-sallam.me/assets/projects/wameed/fullscreenshot.webp",
+    "screenshot": "/assets/projects/wameed/fullscreenshot.webp",
+    "profileImage": "/assets/projects/wameed/fullscreenshot.webp",
+    "image": "/assets/projects/wameed/fullscreenshot.webp",
     "imgAlt": "Wameed Marketing Agency website",
     "description": "Modern WordPress website for a digital marketing agency, built with custom React components and GSAP animations.",
     "tags": [
@@ -237,7 +237,7 @@
       "Elementor"
     ],
     "links": {
-      "live": "https://al-fanaa.com/"
+      "live": "https://ishraqconsult.com/"
     },
     "details": {
       "features": [

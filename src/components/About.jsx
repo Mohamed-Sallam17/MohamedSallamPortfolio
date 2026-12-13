@@ -1,4 +1,8 @@
+import { useEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import 'swiper/css';
+gsap.registerPlugin(ScrollTrigger)
 import htmlIcon from '/public/assets/skills-icons/html-icon.png'
 import cssIcon from '/public/assets/skills-icons/css-icon.png'
 import jsIcon from '/public/assets/skills-icons/js-icon.png'
@@ -64,6 +68,17 @@ const skillsIcons = [
     }
 ]
 function About() {
+  const textRef = useRef(null)
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !textRef.current) return
+    const chars = textRef.current.querySelectorAll('.about-char')
+    const tween = gsap.fromTo(chars, { opacity: 0.15 }, {
+      opacity: 1, stagger: 0.012, ease: 'none',
+      scrollTrigger: { trigger: textRef.current, start: 'top 82%', end: 'bottom 35%', scrub: true },
+    })
+    return () => { tween.scrollTrigger?.kill(); tween.kill() }
+  }, [])
+  const aboutText = "I'm Mohamed Sallam, a frontend and e-commerce developer with 3+ years of experience building stores and websites on Salla, Zid, Shopify, WooCommerce and WordPress, plus custom React and Next.js experiences. Let's build something incredible together!"
 
   return (
     <section className="about" id="about" data-reveal>
@@ -71,16 +86,9 @@ function About() {
             <div className='flex justify-center items-center flex-col' data-aos="fade-up">
                 <div className="about-content w-full mx-auto text-center">
                     <span className="uppercase text-sm lg:text-lg text-(--primary) mb-4">about me</span>
-                    <h2 data-split className='text-xl md:text-3xl lg:text-5xl mb-8'>I build digital experiences <br /> that are 
-                        <span className="text-(primary)"> fast, functional </span> 
-                        and  
-                        <span className="text-(primary)"> beautiful </span>
-                    </h2>
-                    <p className='text-(--text-muted) md:w-[70%] lg:w-[60%] mx-auto text-base leading-relaxed'>
-                        I'm Mohamed Sallam, a frontend and e-commerce developer with 3+ years of experience.
-                        My main work is building stores and websites on Salla, Zid, Shopify,
-                        WooCommerce and WordPress, using Elementor, ACF and custom code where it matters.
-                        I also build fast React and Tailwind CSS interfaces, and custom Next.js experiences.
+                    <h2 data-split className='hero-heading text-[clamp(3rem,12vw,160px)] font-black uppercase leading-none tracking-tight mb-8'>About me</h2>
+                    <p ref={textRef} className='mx-auto max-w-[640px] text-[clamp(1.05rem,2vw,1.4rem)] font-medium leading-relaxed text-[#E8D9D9]'>
+                        {aboutText.split('').map((ch, i) => <span key={i} className='about-char'>{ch}</span>)}
                     </p>
                     <div className="flex flex-wrap justify-center gap-2 mt-6">
                         {['Salla', 'Zid', 'Shopify', 'WooCommerce', 'WordPress', 'Elementor', 'ACF'].map((skill) => (
