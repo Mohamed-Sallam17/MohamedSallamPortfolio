@@ -6,11 +6,28 @@ import { SplitText } from "gsap/SplitText"
 import Footer from "./Footer"
 import Header from "./Header"
 import ParticleField from "./ParticleField"
+import Lenis from "lenis"
 
 gsap.registerPlugin(ScrollTrigger, SplitText)
 
 function Layout() {
   const location = useLocation()
+
+  // Smooth, slow-feeling scroll across the whole site (Lenis + GSAP sync).
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const lenis = new Lenis({ duration: 1.35, smoothWheel: true })
+    lenis.on("scroll", ScrollTrigger.update)
+    const tick = (time) => lenis.raf(time * 1000)
+    gsap.ticker.add(tick)
+    gsap.ticker.lagSmoothing(0)
+    window.__lenis = lenis
+    return () => {
+      gsap.ticker.remove(tick)
+      lenis.destroy()
+      delete window.__lenis
+    }
+  }, [])
 
   // Navigating from the pinned horizontal slider keeps a deep scroll
   // position, which made /projects look empty. Reset before paint.
@@ -23,7 +40,9 @@ function Layout() {
       return
     }
     const scrollToHash = () => {
-      document.querySelector(location.hash)?.scrollIntoView({ behavior: "smooth", block: "start" })
+      const target = document.querySelector(location.hash)
+      if (target && window.__lenis) window.__lenis.scrollTo(target, { offset: 0 })
+      else target?.scrollIntoView({ behavior: "smooth", block: "start" })
     }
     const raf = window.requestAnimationFrame(scrollToHash)
     const timer = window.setTimeout(scrollToHash, 120)
