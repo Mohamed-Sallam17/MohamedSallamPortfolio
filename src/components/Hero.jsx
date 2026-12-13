@@ -42,10 +42,10 @@ function Hero() {
       {PAIRS.map(([first, second], i) => (
         <div key={first} className="hero-pair invisible absolute inset-0" aria-hidden={i > 0}>
           <h1 className="sr-only">{first} {second}</h1>
-          <span className="hero-word absolute left-[2%] top-[24%] block text-[16vw] font-medium uppercase leading-none tracking-tight text-white will-change-transform lg:text-[11.5vw]">
+          <span className="hero-word absolute left-[2%] top-[24%] block text-[16vw] font-semibold uppercase leading-none tracking-tight text-white will-change-transform lg:text-[11.5vw]">
             {first}
           </span>
-          <span className="hero-word absolute bottom-[24%] right-[2%] block text-[16vw] font-medium uppercase leading-none tracking-tight text-white will-change-transform lg:text-[11.5vw]">
+          <span className="hero-word absolute bottom-[24%] right-[2%] block text-[16vw] font-semibold uppercase leading-none tracking-tight text-white will-change-transform lg:text-[11.5vw]">
             {second}
           </span>
         </div>
