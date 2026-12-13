@@ -1,16 +1,23 @@
- 
+
+/* Glassy silver palette — single source for the whole site */
 :root {
   color-scheme: dark;
   --background: #000000;
-  --surface: #0C0C0C;
-  --surface-2: #141414;
-  --primary: #C9A227;
-  --primary-hover: #E8C766;
-  --secondary: #8A6D1F;
-  --text: #F8FAFC;
-  --text-muted: #9AA8B8;
-  --border: rgba(201, 162, 39, 0.22);
-  --surface-hover: #1A1A1A;
+  --surface: #0B0D10;
+  --surface-2: #14171C;
+  --surface-hover: #1B1F26;
+  --glass: rgba(226, 232, 240, 0.06);
+  --glass-strong: rgba(226, 232, 240, 0.12);
+  --silver: #C7CEDA;
+  --silver-bright: #EDF1F7;
+  --silver-dim: #8B95A7;
+  --primary: #C7CEDA;
+  --primary-hover: #EDF1F7;
+  --secondary: #8B95A7;
+  --text: #F4F6FA;
+  --text-muted: rgba(226, 232, 240, 0.55);
+  --border: rgba(199, 206, 218, 0.22);
+  --dot: rgba(215, 222, 233, 0.85);
 }
 
 
@@ -34,8 +41,8 @@ body{
   box-sizing: border-box;
   font-family: "Kanit", "IBM Plex Sans Arabic", system-ui, sans-serif;
   background:
-    radial-gradient(900px 500px at 15% -5%, rgba(201, 162, 39, 0.10), transparent 60%),
-    radial-gradient(800px 450px at 90% 10%, rgba(201, 162, 39, 0.06), transparent 55%),
+    radial-gradient(900px 500px at 15% -5%, rgba(199, 206, 218, 0.10), transparent 60%),
+    radial-gradient(800px 450px at 90% 10%, rgba(199, 206, 218, 0.06), transparent 55%),
     var(--background);
   color: var(--text);
   scroll-behavior: smooth;

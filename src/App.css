@@ -117,11 +117,11 @@ img.w-full.h-full.object-cover.object-top:hover {
 }
 .premium-card:hover {
   transform: translateY(-6px);
-  border-color: rgba(201,162,39,0.45);
-  box-shadow: 0 24px 60px rgba(0,0,0,0.45), 0 0 0 1px rgba(201,162,39,0.12), 0 18px 45px rgba(0,0,0,0.12);
+  border-color: rgba(199,206,218,0.45);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.45), 0 0 0 1px rgba(199,206,218,0.12), 0 18px 45px rgba(0,0,0,0.12);
 }
 .gradient-text {
-  background: linear-gradient(90deg, #FFFFFF, #E8C766, #C9A227);
+  background: linear-gradient(90deg, #FFFFFF, #EDF1F7, #C7CEDA);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -148,7 +148,7 @@ img.w-full.h-full.object-cover.object-top:hover {
 /* GSAP SplitText */
 .split-line { padding-bottom: 0.16em; margin-bottom: -0.16em; }
 .gradient-text .split-char {
-  background: linear-gradient(90deg, #FFFFFF, #E8C766, #C9A227);
+  background: linear-gradient(90deg, #FFFFFF, #EDF1F7, #C7CEDA);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

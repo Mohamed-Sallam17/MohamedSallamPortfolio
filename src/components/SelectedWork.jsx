@@ -129,7 +129,7 @@ function SelectedWork() {
         const x = d.tx + Math.cos(d.angle) * spread + Math.sin(t * 0.8 + d.tw) * 3
         const y = d.ty + Math.sin(d.angle) * spread + Math.cos(t * 0.7 + d.tw) * 3
         ctx.globalAlpha = alpha * d.a * (0.4 + eased * 0.6)
-        ctx.fillStyle = "#C9A227"
+        ctx.fillStyle = "#C7CEDA"
         ctx.beginPath()
         ctx.arc(x, y, d.r, 0, Math.PI * 2)
         ctx.fill()
@@ -158,7 +158,7 @@ function SelectedWork() {
         </div>
         <Link
           to="/projects"
-          className="rounded-full border border-white/30 px-6 py-3 text-[11px] font-medium uppercase tracking-[0.22em] text-white transition hover:border-[#C9A227] hover:text-[#E8C766] md:text-xs"
+          className="rounded-full border border-white/30 px-6 py-3 text-[11px] font-medium uppercase tracking-[0.22em] text-white transition hover:border-[#C7CEDA] hover:text-[#EDF1F7] md:text-xs"
         >
           View All Projects
         </Link>
@@ -174,7 +174,7 @@ function SelectedWork() {
                   key={ci}
                   style={{
                     color: `rgba(255,255,255,${0.06 + cp * 0.94})`,
-                    textShadow: cp > 0.05 && cp < 0.95 ? "0 0 18px rgba(201,162,39,0.65)" : "none",
+                    textShadow: cp > 0.05 && cp < 0.95 ? "0 0 18px rgba(199,206,218,0.65)" : "none",
                   }}
                 >
                   {ch}
@@ -199,7 +199,7 @@ function SelectedWork() {
               href={active.links.live}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-8 inline-block border-b border-white/50 pb-1 text-xs font-medium uppercase tracking-[0.25em] text-white transition hover:border-[#C9A227] hover:text-[#E8C766]"
+              className="mt-8 inline-block border-b border-white/50 pb-1 text-xs font-medium uppercase tracking-[0.25em] text-white transition hover:border-[#C7CEDA] hover:text-[#EDF1F7]"
               style={{ opacity: elementFade(0.28), transform: `translateY(${(1 - elementFade(0.28)) * 18}px)` }}
             >
               Visit Site

@@ -46,7 +46,7 @@ function ParticleField() {
         if (p.y < -4) p.y = h + 4; if (p.y > h + 4) p.y = -4
         const alpha = p.a * (0.75 + 0.25 * Math.sin(t * 0.9 + p.tw))
         ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2)
-        ctx.fillStyle = `rgba(201, 162, 39, ${alpha})`; ctx.fill()
+        ctx.fillStyle = `rgba(199, 206, 218, ${alpha})`; ctx.fill()
       }
       if (!reduced) raf = requestAnimationFrame(draw)
     }

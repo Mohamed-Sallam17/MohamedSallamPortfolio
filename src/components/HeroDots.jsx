@@ -94,7 +94,7 @@ function HeroDots() {
         const alpha = d.a * (0.7 + 0.3 * Math.sin(t * 1.2 + d.tw))
         ctx.beginPath()
         ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2)
-        ctx.fillStyle = `rgba(201, 162, 39, ${alpha})`
+        ctx.fillStyle = `rgba(199, 206, 218, ${alpha})`
         ctx.fill()
       }
       if (!reduced) raf = requestAnimationFrame(draw)
