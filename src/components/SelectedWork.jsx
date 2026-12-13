@@ -25,22 +25,25 @@ function SelectedWork() {
   // local progress inside the active project's scroll segment
   const local = Math.max(0, Math.min(1, progress * projects.length - index))
   // Each content element gets its own staggered fade in/out.
+  const isLast = index === projects.length - 1
+  const fadeOutFactor = isLast || local <= 0.84 ? 1 : Math.max(0, 1 - (local - 0.84) / 0.16)
   const elementFade = (delay) => {
     const start = 0.08 + delay
     const fadeIn = Math.max(0, Math.min(1, (local - start) / 0.22))
-    const fadeOut = local > 0.84 ? Math.max(0, 1 - (local - 0.84) / 0.16) : 1
-    return Math.min(fadeIn, fadeOut)
+    return Math.min(fadeIn, fadeOutFactor)
   }
-  const titleProgress = Math.max(0, Math.min(1, (local - 0.05) / 0.4)) *
-    (local > 0.84 ? Math.max(0, 1 - (local - 0.84) / 0.16) : 1)
-  const imageReveal = Math.max(0, Math.min(1, (local - 0.12) / 0.38)) *
-    (local > 0.84 ? Math.max(0, 1 - (local - 0.84) / 0.16) : 1)
+  const titleProgress = Math.max(0, Math.min(1, (local - 0.05) / 0.4)) * fadeOutFactor
+  const imageReveal = Math.max(0, Math.min(1, (local - 0.12) / 0.38)) * fadeOutFactor
+  // Leaving the section: progress bar hides first, then the whole
+  // section fades out after scrolling well past the last project.
+  const barOpacity = progress > 0.9 ? Math.max(0, 1 - (progress - 0.9) / 0.04) : 1
+  const sectionOpacity = progress > 0.95 ? Math.max(0, 1 - (progress - 0.95) / 0.05) : 1
 
   useEffect(() => {
     const trigger = ScrollTrigger.create({
       trigger: sectionRef.current,
       start: "top top",
-      end: () => `+=${window.innerHeight * projects.length}`,
+      end: () => `+=${window.innerHeight * (projects.length + 0.9)}`,
       pin: true,
       scrub: 0.5,
       anticipatePin: 1,
@@ -108,9 +111,10 @@ function SelectedWork() {
       const p = progressRef.current
       const i = Math.min(projects.length - 1, Math.floor(p * projects.length))
       const lp = Math.max(0, Math.min(1, p * projects.length - i))
-      const form = lp < 0.45 ? lp / 0.45 : lp > 0.82 ? Math.max(0, 1 - (lp - 0.82) / 0.18) : 1
+      const isLastDot = i === projects.length - 1
+      const form = lp < 0.45 ? lp / 0.45 : !isLastDot && lp > 0.82 ? Math.max(0, 1 - (lp - 0.82) / 0.18) : 1
       const eased = 1 - Math.pow(1 - form, 3)
-      const alpha = lp > 0.5 && lp < 0.82 ? Math.max(0.25, 1 - (lp - 0.5) / 0.32) : 1
+      const alpha = lp > 0.5 ? Math.max(0.25, 1 - (lp - 0.5) / 0.32) : 1
       for (const d of dots) {
         const spread = (1 - eased) * d.dist
         const x = d.tx + Math.cos(d.angle) * spread + Math.sin(t * 0.8 + d.tw) * 3
@@ -132,7 +136,7 @@ function SelectedWork() {
   const segmentProgress = (i) => Math.max(0, Math.min(1, progress * projects.length - i))
 
   return (
-    <section ref={sectionRef} className="relative flex min-h-dvh flex-col overflow-hidden px-5 pb-8 pt-24 md:px-10" id="projects">
+    <section ref={sectionRef} className="relative flex min-h-dvh flex-col overflow-hidden px-5 pb-8 pt-24 md:px-10" id="projects" style={{ opacity: sectionOpacity }}>
       <div className="flex items-start justify-between gap-6">
         <div>
           <p className="flex items-center gap-4 text-xs font-medium uppercase tracking-[0.3em] text-white md:text-sm">
@@ -211,7 +215,7 @@ function SelectedWork() {
         </div>
       </div>
 
-      <div className="relative z-10 grid gap-4" style={{ gridTemplateColumns: `repeat(${projects.length}, 1fr)` }}>
+      <div className="relative z-10 grid gap-4 transition-opacity" style={{ gridTemplateColumns: `repeat(${projects.length}, 1fr)`, opacity: barOpacity }}>
         {projects.map((p, i) => (
           <div key={p.id}>
             <div className="h-px w-full bg-white/20">
