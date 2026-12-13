@@ -26,7 +26,7 @@ function PortfolioTabs() {
   const gridRef = useRef(null)
 
   const visibleProjects = useMemo(
-    () => projectData.filter((project) => !project.hidden),
+    () => projectData.filter((project) => !project.hidden && !project.disabled),
     []
   )
 

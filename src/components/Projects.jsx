@@ -29,7 +29,7 @@ function Projects() {
   })
 
   const featuredProjects = projectData
-    .filter((project) => !project.hidden && project.featured)
+    .filter((project) => !project.hidden && !project.disabled && project.featured)
     .slice(0, 6)
 
   const renderTrack = () => {
@@ -186,7 +186,7 @@ function Projects() {
           <Link
             to="/projects"
             onClick={handleViewAll}
-            className="rounded-full border border-(--border) bg-white/5 px-6 py-3 font-semibold transition-colors hover:border-[#BC0202]/60 hover:text-[#FF0000]"
+            className="rounded-full border border-(--border) bg-white/5 px-6 py-3 font-semibold transition-colors hover:border-[#C9A227]/60 hover:text-[#E8C766]"
           >
             View All Projects
           </Link>
@@ -241,7 +241,7 @@ function Projects() {
                             rel="noopener noreferrer"
                             tabIndex={copy > 0 ? -1 : 0}
                             onPointerDown={(event) => event.stopPropagation()}
-                            className="mt-3 inline-flex rounded-full bg-gradient-to-r from-[#BC0202] to-[#830000] px-4 py-2 text-xs font-extrabold text-white shadow-[0_14px_35px_rgba(0,0,0,0.45)] transition-transform duration-300 hover:scale-105 md:text-sm"
+                            className="mt-3 inline-flex rounded-full bg-gradient-to-r from-[#C9A227] to-[#8A6D1F] px-4 py-2 text-xs font-extrabold text-white shadow-[0_14px_35px_rgba(0,0,0,0.45)] transition-transform duration-300 hover:scale-105 md:text-sm"
                           >
                             Visit Site
                           </a>

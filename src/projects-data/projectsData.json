@@ -23,7 +23,8 @@
     "links": {
       "live": "https://wameedagency.sa/"
     },
-    "featured": true
+    "featured": true,
+    "disabled": true
   },
   {
     "id": "proj-02",
@@ -68,7 +69,8 @@
     "featured": true,
     "categories": [
       "wordpress"
-    ]
+    ],
+    "disabled": true
   },
   {
     "id": "proj-05",
