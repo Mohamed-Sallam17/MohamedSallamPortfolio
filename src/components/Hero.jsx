@@ -36,30 +36,38 @@ function Hero() {
   }, [])
 
   return (
-    <section ref={sectionRef} className="relative flex min-h-dvh items-center overflow-hidden">
-      <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-[36rem] w-[54rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#C9A227]/8 blur-3xl" />
-
-      {PAIRS.map(([first, second], i) => (
-        <div key={first} className="hero-pair invisible absolute inset-0 flex items-center" aria-hidden={i > 0}>
-          <h1 className="sr-only">{first} {second}</h1>
-          <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-5 px-5 md:px-10">
-          <span className="hero-word block self-start text-[13.5vw] font-semibold uppercase leading-none tracking-tight text-white will-change-transform lg:text-[11vw]">
-            {first}
-          </span>
-          <span className="hero-word block self-end text-[13.5vw] font-semibold uppercase leading-none tracking-tight text-white will-change-transform lg:text-[11vw]">
-            {second}
-            </span>
-          </div>
+    <section ref={sectionRef} className="relative flex min-h-dvh flex-col overflow-hidden">
+      <div className="flex w-full flex-1 items-center justify-center">
+        <div className="grid w-full">
+          {PAIRS.map(([first, second], i) => (
+            <div
+              key={first}
+              className="hero-pair invisible col-start-1 row-start-1 flex items-center"
+              aria-hidden={i > 0}
+            >
+              <h1 className="sr-only">{first} {second}</h1>
+              <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-5 px-5 md:px-10">
+                <span className="hero-word block self-start text-[13.5vw] font-semibold uppercase leading-none tracking-tight text-white will-change-transform lg:text-[11vw]">
+                  {first}
+                </span>
+                <span className="hero-word block self-end text-[13.5vw] font-semibold uppercase leading-none tracking-tight text-white will-change-transform lg:text-[11vw]">
+                  {second}
+                </span>
+              </div>
+            </div>
+          ))}
         </div>
-      ))}
+      </div>
 
-      <Link
-        to="/#about"
-        className="hero-scroll absolute bottom-7 right-5 z-10 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.3em] text-white/80 transition hover:text-[#E8C766] md:right-10 md:text-xs"
-      >
-        Scroll
-        <span className="hero-scroll-arrow inline-block" aria-hidden="true">↓</span>
-      </Link>
+      <div className="flex justify-end px-5 pb-7 md:px-10">
+        <Link
+          to="/#about"
+          className="hero-scroll flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.3em] text-white/80 transition hover:text-[#E8C766] md:text-xs"
+        >
+          Scroll
+          <span className="hero-scroll-arrow inline-block" aria-hidden="true">↓</span>
+        </Link>
+      </div>
     </section>
   )
 }
