@@ -95,6 +95,9 @@ function Projects() {
   }, [])
 
   const onPointerDown = (event) => {
+    // Let Visit Site (and any link/button) receive a real click instead
+    // of being captured by the drag handler.
+    if (event.target.closest("a, button")) return
     const state = stateRef.current
     state.inertiaTween?.kill()
     state.dragging = true
@@ -237,6 +240,7 @@ function Projects() {
                             target="_blank"
                             rel="noopener noreferrer"
                             tabIndex={copy > 0 ? -1 : 0}
+                            onPointerDown={(event) => event.stopPropagation()}
                             className="mt-3 inline-flex rounded-full bg-gradient-to-r from-[#BC0202] to-[#830000] px-4 py-2 text-xs font-extrabold text-white shadow-[0_14px_35px_rgba(0,0,0,0.45)] transition-transform duration-300 hover:scale-105 md:text-sm"
                           >
                             Visit Site
