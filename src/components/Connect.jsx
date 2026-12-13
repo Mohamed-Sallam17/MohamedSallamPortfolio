@@ -1,31 +1,88 @@
+import { useEffect, useRef } from "react"
+import gsap from "gsap"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
+
+gsap.registerPlugin(ScrollTrigger)
+
+const channels = [
+  ["WhatsApp", "+20 100 683 0249", "https://wa.me/201006830249?text=Hello%20Mohamed%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20discuss%20a%20project%20with%20you."],
+  ["Email", "m.sallam1920@gmail.com", "mailto:m.sallam1920@gmail.com"],
+  ["GitHub", "Mohamed-Sallam17", "https://github.com/Mohamed-Sallam17"],
+  ["LinkedIn", "Mohamed Sallam", "https://www.linkedin.com/in/mohamed-sallam-46b3b6237"],
+  ["CV", "Download PDF", "/Mohamed Sallam-Frontend Developer-CV.pdf"],
+]
+
 function Connect() {
+  const sectionRef = useRef(null)
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const ctx = gsap.context(() => {
+      gsap.fromTo(".connect-word",
+        { opacity: 0, y: 80, filter: "blur(20px)" },
+        {
+          opacity: 1, y: 0, filter: "blur(0px)", duration: 1.1, stagger: 0.18, ease: "power3.out",
+          scrollTrigger: { trigger: sectionRef.current, start: "top 70%", toggleActions: "play none none reverse" },
+        })
+      gsap.fromTo(".connect-row",
+        { opacity: 0, y: 34 },
+        {
+          opacity: 1, y: 0, duration: 0.7, stagger: 0.09, ease: "power3.out",
+          scrollTrigger: { trigger: ".connect-rows", start: "top 88%", toggleActions: "play none none reverse" },
+        })
+      gsap.fromTo(".connect-sub",
+        { opacity: 0, y: 24 },
+        {
+          opacity: 1, y: 0, duration: 0.8, ease: "power3.out",
+          scrollTrigger: { trigger: sectionRef.current, start: "top 55%", toggleActions: "play none none reverse" },
+        })
+    }, sectionRef)
+    return () => ctx.revert()
+  }, [])
+
   return (
-    <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-5 py-24 text-center md:px-10" id="connect">
-      <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-[28rem] w-[28rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#C7CEDA]/10 blur-3xl" />
-      <span className="relative text-xs font-semibold uppercase tracking-[0.4em] text-[#EDF1F7]">Connect</span>
-      <h2 data-split className="relative mt-5 text-[clamp(3.2rem,12vw,170px)] font-black uppercase leading-[0.95] tracking-tight text-white">
-        Let&apos;s Talk
+    <section ref={sectionRef} className="relative flex min-h-dvh flex-col justify-center overflow-hidden px-5 py-24 md:px-10" id="connect">
+      <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/3 h-[26rem] w-[42rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#C7CEDA]/8 blur-3xl" />
+
+      <p className="relative flex items-center gap-4 text-xs font-medium uppercase tracking-[0.3em] text-white/70 md:text-sm">
+        <span aria-hidden="true" className="inline-block h-px w-10 bg-white/60" />
+        Connect
+      </p>
+
+      <h2 className="relative mt-8 font-semibold uppercase leading-[0.95] tracking-tight text-white">
+        <span className="connect-word block text-[15vw] lg:text-[11vw]">Let&apos;s</span>
+        <span className="connect-word block self-end text-right text-[15vw] text-[#C7CEDA] lg:text-[11vw]">Connect</span>
       </h2>
-      <p className="relative mt-7 max-w-2xl text-lg leading-relaxed text-white/70 md:text-xl">
+
+      <p className="connect-sub relative mt-10 max-w-xl text-lg font-normal leading-relaxed text-white/55 md:text-xl">
         Have a store to build, a theme to customise, or a website that needs to
         sell better? Tell me about it and I&apos;ll reply with the clearest next step.
       </p>
-      <div className="relative mt-11 flex flex-wrap justify-center gap-3">
-        <a href="https://wa.me/201006830249?text=Hello%20Mohamed%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20discuss%20a%20project%20with%20you."
-           target="_blank" rel="noopener noreferrer"
-           className="rounded-full bg-[#C7CEDA] px-11 py-4 text-xs font-bold uppercase tracking-[0.2em] text-black transition hover:-translate-y-0.5 hover:bg-[#EDF1F7] md:text-sm">
-          WhatsApp Me
-        </a>
-        <a href="mailto:m.sallam1920@gmail.com"
-           className="rounded-full border border-white/30 px-11 py-4 text-xs font-bold uppercase tracking-[0.2em] text-white transition hover:border-[#C7CEDA] hover:text-[#EDF1F7] md:text-sm">
-          Email Me
-        </a>
+
+      <div className="connect-rows relative mt-14 border-t border-white/12">
+        {channels.map(([label, value, href], i) => (
+          <a
+            key={label}
+            href={href}
+            target={href.startsWith("mailto:") ? undefined : "_blank"}
+            rel="noopener noreferrer"
+            className="connect-row group flex items-center justify-between gap-6 border-b border-white/12 py-5 transition-colors hover:bg-white/[0.03] md:py-6"
+          >
+            <span className="flex items-baseline gap-5">
+              <span className="text-xs font-normal tracking-[0.25em] text-white/35">0{i + 1}</span>
+              <span className="text-2xl font-normal uppercase tracking-tight text-white transition group-hover:text-[#EDF1F7] md:text-4xl">{label}</span>
+            </span>
+            <span className="flex items-center gap-4 text-sm font-normal text-white/45 transition group-hover:text-white/80 md:text-base">
+              <span className="hidden sm:inline">{value}</span>
+              <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white transition group-hover:border-[#C7CEDA] group-hover:bg-[#C7CEDA]/10">↗</span>
+            </span>
+          </a>
+        ))}
       </div>
-      <div className="relative mt-14 flex flex-wrap justify-center gap-x-10 gap-y-3 text-xs font-semibold uppercase tracking-[0.25em] text-white/50">
-        <a className="transition hover:text-[#EDF1F7]" href="https://github.com/Mohamed-Sallam17" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a className="transition hover:text-[#EDF1F7]" href="https://www.linkedin.com/in/mohamed-sallam-46b3b6237" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a className="transition hover:text-[#EDF1F7]" href="/Mohamed Sallam-Frontend Developer-CV.pdf" target="_blank" rel="noopener noreferrer">Download CV</a>
-      </div>
+
+      <p className="relative mt-12 text-xs font-normal uppercase tracking-[0.3em] text-white/35">
+        Remote — Worldwide
+      </p>
     </section>
   )
 }
