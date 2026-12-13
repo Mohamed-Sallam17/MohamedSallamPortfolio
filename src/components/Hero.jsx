@@ -36,18 +36,20 @@ function Hero() {
   }, [])
 
   return (
-    <section ref={sectionRef} className="relative h-dvh overflow-hidden">
+    <section ref={sectionRef} className="relative flex min-h-dvh items-center overflow-hidden">
       <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-[36rem] w-[54rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#C9A227]/8 blur-3xl" />
 
       {PAIRS.map(([first, second], i) => (
-        <div key={first} className="hero-pair invisible absolute inset-0 flex flex-col items-center justify-center gap-3 px-4 lg:block lg:px-0" aria-hidden={i > 0}>
+        <div key={first} className="hero-pair invisible absolute inset-0 flex items-center" aria-hidden={i > 0}>
           <h1 className="sr-only">{first} {second}</h1>
-          <span className="hero-word block text-center text-[15vw] font-semibold uppercase leading-[1.02] tracking-tight text-white will-change-transform lg:absolute lg:left-[2%] lg:top-[24%] lg:text-left lg:text-[11.5vw] lg:leading-none">
+          <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-5 px-5 md:px-10">
+          <span className="hero-word block self-start text-[13.5vw] font-semibold uppercase leading-none tracking-tight text-white will-change-transform lg:text-[11vw]">
             {first}
           </span>
-          <span className="hero-word block text-center text-[15vw] font-semibold uppercase leading-[1.02] tracking-tight text-white will-change-transform lg:absolute lg:bottom-[24%] lg:right-[2%] lg:text-right lg:text-[11.5vw] lg:leading-none">
+          <span className="hero-word block self-end text-[13.5vw] font-semibold uppercase leading-none tracking-tight text-white will-change-transform lg:text-[11vw]">
             {second}
-          </span>
+            </span>
+          </div>
         </div>
       ))}
 

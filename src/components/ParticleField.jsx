@@ -17,12 +17,15 @@ function ParticleField() {
       w = window.innerWidth; h = window.innerHeight
       canvas.width = w * dpr; canvas.height = h * dpr
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      parts = Array.from({ length: COUNT }, () => ({
-        x: Math.random() * w, y: Math.random() * h,
+      parts = Array.from({ length: COUNT }, () => {
+        const hx = Math.random() * w, hy = Math.random() * h
+        return {
+        x: hx, y: hy,
         vx: (Math.random() - 0.5) * 0.07, vy: (Math.random() - 0.5) * 0.07,
         r: Math.random() * 1.05 + 0.45, a: Math.random() * 0.55 + 0.22,
         tw: Math.random() * Math.PI * 2,
-      }))
+        hx, hy,
+      } })
     }
     resize()
     window.addEventListener("resize", resize)
@@ -34,10 +37,11 @@ function ParticleField() {
       for (const p of parts) {
         const dx = p.x - mouse.x, dy = p.y - mouse.y
         const d = Math.hypot(dx, dy)
-        if (d < 110 && d > 0.1) { p.vx += (dx / d) * 0.012; p.vy += (dy / d) * 0.012 }
-        p.vx *= 0.985; p.vy *= 0.985
-        p.x += p.vx + Math.sin(t * 0.35 + p.tw) * 0.035
-        p.y += p.vy - 0.018
+        if (d < 150 && d > 0.1) { const f = (1 - d / 150) * 0.55; p.vx += (dx / d) * f; p.vy += (dy / d) * f }
+        p.vx += (p.hx - p.x) * 0.012; p.vy += (p.hy - p.y) * 0.012
+        p.vx *= 0.9; p.vy *= 0.9
+        p.x += p.vx + Math.sin(t * 0.35 + p.tw) * 0.05
+        p.y += p.vy + Math.cos(t * 0.3 + p.tw) * 0.05
         if (p.x < -4) p.x = w + 4; if (p.x > w + 4) p.x = -4
         if (p.y < -4) p.y = h + 4; if (p.y > h + 4) p.y = -4
         const alpha = p.a * (0.75 + 0.25 * Math.sin(t * 0.9 + p.tw))
