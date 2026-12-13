@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react"
 
-// Canvas of gold dots that gather into a soft blob in the hero background
-// and disperse when the mouse comes close, then gather back together.
+// Canvas of many gold dots that gather into a rotating circle shape in the
+// hero background, keep moving along it, and disperse near the mouse.
 function HeroDots() {
   const canvasRef = useRef(null)
 
@@ -25,24 +25,24 @@ function HeroDots() {
       canvas.height = h * dpr
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 
-      // Dots gather into a wide soft ellipse behind the hero words.
-      const cx = w / 2
-      const cy = h / 2
-      const rx = Math.min(w * 0.42, 620)
-      const ry = Math.min(h * 0.34, 320)
-      const COUNT = Math.min(900, Math.floor(w * 0.9))
-      dots = Array.from({ length: COUNT }, () => {
-        const angle = Math.random() * Math.PI * 2
-        const radius = Math.sqrt(Math.random())
-        const hx = cx + Math.cos(angle) * radius * rx
-        const hy = cy + Math.sin(angle) * radius * ry
+      const COUNT = Math.min(1800, Math.floor(w * 1.6))
+      dots = Array.from({ length: COUNT }, (_, i) => {
+        // Each dot owns a slot on the circle: angle + ring band.
+        const angle = (i / COUNT) * Math.PI * 2 + (Math.random() - 0.5) * 0.05
+        const band = Math.random()
+        // mostly on the ring outline, some filling inside
+        const radiusFactor = band < 0.72
+          ? 0.9 + Math.random() * 0.16
+          : Math.sqrt(Math.random()) * 0.88
         return {
-          hx, hy,
-          x: hx + (Math.random() - 0.5) * w * 0.7,
-          y: hy + (Math.random() - 0.5) * h * 0.7,
+          angle,
+          radiusFactor,
+          speed: 0.02 + Math.random() * 0.05,
+          x: Math.random() * w,
+          y: Math.random() * h,
           vx: 0, vy: 0,
-          r: Math.random() * 1.4 + 0.5,
-          a: Math.random() * 0.5 + 0.18,
+          r: Math.random() * 1.5 + 0.5,
+          a: Math.random() * 0.55 + 0.22,
           tw: Math.random() * Math.PI * 2,
         }
       })
@@ -62,24 +62,36 @@ function HeroDots() {
     const draw = (time) => {
       ctx.clearRect(0, 0, w, h)
       const t = time * 0.001
+      const cx = w / 2
+      const cy = h / 2
+      const baseR = Math.min(w, h) * 0.38
+
       for (const d of dots) {
-        // spring back home so the dots gather together
-        d.vx += (d.hx - d.x) * 0.02
-        d.vy += (d.hy - d.y) * 0.02
-        // disperse away from the mouse
+        // the shape keeps moving: dots travel around the circle and
+        // the ring breathes with a travelling wave
+        const angle = d.angle + t * d.speed
+        const wave = 1 + Math.sin(angle * 3 + t * 0.9) * 0.045
+        const hx = cx + Math.cos(angle) * baseR * d.radiusFactor * wave
+        const hy = cy + Math.sin(angle) * baseR * d.radiusFactor * wave
+
+        d.vx += (hx - d.x) * 0.028
+        d.vy += (hy - d.y) * 0.028
+
         const dx = d.x - mouse.x
         const dy = d.y - mouse.y
         const dist = Math.hypot(dx, dy)
-        if (dist < 160 && dist > 0.1) {
-          const force = (1 - dist / 160) * 1.6
+        if (dist < 170 && dist > 0.1) {
+          const force = (1 - dist / 170) * 1.9
           d.vx += (dx / dist) * force
           d.vy += (dy / dist) * force
         }
-        d.vx *= 0.88
-        d.vy *= 0.88
-        d.x += d.vx + Math.sin(t * 0.7 + d.tw) * 0.12
-        d.y += d.vy + Math.cos(t * 0.6 + d.tw) * 0.12
-        const alpha = d.a * (0.7 + 0.3 * Math.sin(t * 1.1 + d.tw))
+
+        d.vx *= 0.87
+        d.vy *= 0.87
+        d.x += d.vx
+        d.y += d.vy
+
+        const alpha = d.a * (0.7 + 0.3 * Math.sin(t * 1.2 + d.tw))
         ctx.beginPath()
         ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2)
         ctx.fillStyle = `rgba(201, 162, 39, ${alpha})`
