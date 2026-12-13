@@ -83,3 +83,6 @@ h1, h2, h3, h4 { font-family: "Kanit", sans-serif; letter-spacing: -0.02em; }
 .skills-marquee { animation: skills-scroll 34s linear infinite; }
 .skills-marquee:hover { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .skills-marquee { animation: none; } }
+
+html.motion-off canvas { opacity: 0 !important; }
+html.motion-off .skills-marquee { animation-play-state: paused; }
