@@ -36,7 +36,7 @@ function Hero() {
   }, [])
 
   return (
-    <section ref={sectionRef} className="relative h-dvh overflow-hidden bg-black">
+    <section ref={sectionRef} className="relative h-dvh overflow-hidden">
       <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-[36rem] w-[54rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#C9A227]/8 blur-3xl" />
 
       {PAIRS.map(([first, second], i) => (

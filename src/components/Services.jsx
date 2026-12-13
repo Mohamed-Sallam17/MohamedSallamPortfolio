@@ -7,14 +7,14 @@ const services = [
 
 function Services() {
   return (
-    <section className="services mt-20 rounded-t-[40px] bg-white px-5 py-20 text-[#0C0C0C] sm:rounded-t-[50px] sm:px-8 sm:py-24 md:rounded-t-[60px] md:px-10 md:py-32" id="services" data-reveal>
+    <section className="services mt-20 px-5 py-20 text-white sm:px-8 sm:py-24 md:px-10 md:py-32" id="services" data-reveal>
       <div className="container">
         <h2 data-split className="mb-16 text-center text-[clamp(3rem,12vw,160px)] font-black uppercase leading-none tracking-tight sm:mb-20 md:mb-28">
           Services
         </h2>
         <div className="mx-auto max-w-5xl">
           {services.map(([title, description], i) => (
-            <article key={title} className="flex items-start gap-6 border-t border-black/15 py-8 last:border-b sm:gap-10 sm:py-10 md:py-12">
+            <article key={title} className="flex items-start gap-6 border-t border-white/15 py-8 last:border-b sm:gap-10 sm:py-10 md:py-12">
               <p className="text-[clamp(3rem,10vw,140px)] font-black leading-none text-[#C9A227]">
                 {String(i + 1).padStart(2, "0")}
               </p>

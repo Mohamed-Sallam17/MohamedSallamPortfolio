@@ -10,7 +10,7 @@ function ParticleField() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     let raf, w, h
     let mouse = { x: -9999, y: -9999 }
-    const COUNT = Math.min(260, Math.floor(window.innerWidth / 5.5))
+    const COUNT = Math.min(340, Math.floor(window.innerWidth / 4.2))
     let parts = []
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.6)
@@ -20,7 +20,7 @@ function ParticleField() {
       parts = Array.from({ length: COUNT }, () => ({
         x: Math.random() * w, y: Math.random() * h,
         vx: (Math.random() - 0.5) * 0.07, vy: (Math.random() - 0.5) * 0.07,
-        r: Math.random() * 0.75 + 0.3, a: Math.random() * 0.38 + 0.08,
+        r: Math.random() * 1.05 + 0.45, a: Math.random() * 0.55 + 0.22,
         tw: Math.random() * Math.PI * 2,
       }))
     }
