@@ -10,7 +10,7 @@ function ParticleField() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     let raf, w, h
     let mouse = { x: -9999, y: -9999 }
-    const COUNT = Math.min(420, Math.floor(window.innerWidth / 3.2))
+    const COUNT = Math.min(260, Math.floor(window.innerWidth / 5.5))
     let parts = []
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.6)
@@ -19,8 +19,8 @@ function ParticleField() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       parts = Array.from({ length: COUNT }, () => ({
         x: Math.random() * w, y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.22, vy: (Math.random() - 0.5) * 0.22,
-        r: Math.random() * 1.5 + 0.4, a: Math.random() * 0.55 + 0.12,
+        vx: (Math.random() - 0.5) * 0.07, vy: (Math.random() - 0.5) * 0.07,
+        r: Math.random() * 0.75 + 0.3, a: Math.random() * 0.38 + 0.08,
         tw: Math.random() * Math.PI * 2,
       }))
     }
@@ -34,13 +34,13 @@ function ParticleField() {
       for (const p of parts) {
         const dx = p.x - mouse.x, dy = p.y - mouse.y
         const d = Math.hypot(dx, dy)
-        if (d < 130 && d > 0.1) { p.vx += (dx / d) * 0.035; p.vy += (dy / d) * 0.035 }
+        if (d < 110 && d > 0.1) { p.vx += (dx / d) * 0.012; p.vy += (dy / d) * 0.012 }
         p.vx *= 0.985; p.vy *= 0.985
-        p.x += p.vx + Math.sin(t * 0.6 + p.tw) * 0.08
-        p.y += p.vy - 0.05
+        p.x += p.vx + Math.sin(t * 0.35 + p.tw) * 0.035
+        p.y += p.vy - 0.018
         if (p.x < -4) p.x = w + 4; if (p.x > w + 4) p.x = -4
         if (p.y < -4) p.y = h + 4; if (p.y > h + 4) p.y = -4
-        const alpha = p.a * (0.65 + 0.35 * Math.sin(t * 1.6 + p.tw))
+        const alpha = p.a * (0.75 + 0.25 * Math.sin(t * 0.9 + p.tw))
         ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2)
         ctx.fillStyle = `rgba(201, 162, 39, ${alpha})`; ctx.fill()
       }
