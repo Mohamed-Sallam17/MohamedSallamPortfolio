@@ -51,7 +51,7 @@ function Connect() {
 
       <h2 className="relative mt-8 font-semibold uppercase leading-[0.95] tracking-tight text-white">
         <span className="connect-word block text-[15vw] lg:text-[11vw]">Let&apos;s</span>
-        <span className="connect-word block self-end text-right text-[15vw] text-[#C7CEDA] lg:text-[11vw]">Connect</span>
+        <span className="connect-word block self-end text-right text-[15vw] text-white lg:text-[11vw]">Connect</span>
       </h2>
 
       <p className="connect-sub relative mt-10 max-w-xl text-lg font-normal leading-relaxed text-white/55 md:text-xl">
@@ -60,7 +60,7 @@ function Connect() {
       </p>
 
       <div className="connect-rows relative mt-14 border-t border-white/12">
-        {channels.map(([label, value, href], i) => (
+        {channels.map(([label, , href], i) => (
           <a
             key={label}
             href={href}
@@ -73,7 +73,6 @@ function Connect() {
               <span className="text-2xl font-normal uppercase tracking-tight text-white transition group-hover:text-[#EDF1F7] md:text-4xl">{label}</span>
             </span>
             <span className="flex items-center gap-4 text-sm font-normal text-white/45 transition group-hover:text-white/80 md:text-base">
-              <span className="hidden sm:inline">{value}</span>
               <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white transition group-hover:border-[#C7CEDA] group-hover:bg-[#C7CEDA]/10">↗</span>
             </span>
           </a>
