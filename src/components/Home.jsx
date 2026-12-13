@@ -10,8 +10,8 @@ function Home() {
     <>
       <Hero />
       <About />
-      <SelectedWork />
       <SkillsMarquee />
+      <SelectedWork />
       <Services />
       <Connect />
     </>
