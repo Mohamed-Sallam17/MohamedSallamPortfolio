@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react"
 import gsap from "gsap"
 import { Link } from "react-router-dom"
+import HeroDots from "./HeroDots"
 
 const PAIRS = [
   ["Frontend", "Developer"],
@@ -37,6 +38,7 @@ function Hero() {
 
   return (
     <section ref={sectionRef} className="relative flex min-h-dvh flex-col overflow-hidden">
+      <HeroDots />
       <div className="flex w-full flex-1 items-center justify-center">
         <div className="grid w-full">
           {PAIRS.map(([first, second], i) => (
