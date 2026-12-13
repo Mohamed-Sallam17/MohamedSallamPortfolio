@@ -22,8 +22,14 @@ function SelectedWork() {
     return [...featured, ...rest].slice(0, 5)
   }, [])
   const active = projects[index]
+  // One scroll unit per project, plus one extra unit that only holds the
+  // last project on screen and then fades the section out. Without that
+  // reserve, the last project finishes revealing at the same moment the
+  // exit fade starts.
+  const totalUnits = projects.length + 1
+  const scrollUnits = progress * totalUnits
   // local progress inside the active project's scroll segment
-  const local = Math.max(0, Math.min(1, progress * projects.length - index))
+  const local = Math.max(0, Math.min(1, scrollUnits - index))
   // Each content element gets its own staggered fade in/out.
   const isLast = index === projects.length - 1
   const fadeOutFactor = isLast || local <= 0.84 ? 1 : Math.max(0, 1 - (local - 0.84) / 0.16)
@@ -36,14 +42,16 @@ function SelectedWork() {
   const imageReveal = Math.max(0, Math.min(1, (local - 0.12) / 0.38)) * fadeOutFactor
   // Leaving the section: progress bar hides first, then the whole
   // section fades out after scrolling well past the last project.
-  const barOpacity = progress > 0.9 ? Math.max(0, 1 - (progress - 0.9) / 0.04) : 1
-  const sectionOpacity = progress > 0.95 ? Math.max(0, 1 - (progress - 0.95) / 0.05) : 1
+  const exitStart = projects.length + 0.35
+  const barOpacity = scrollUnits > exitStart ? Math.max(0, 1 - (scrollUnits - exitStart) / 0.2) : 1
+  const sectionFadeStart = projects.length + 0.55
+  const sectionOpacity = scrollUnits > sectionFadeStart ? Math.max(0, 1 - (scrollUnits - sectionFadeStart) / 0.45) : 1
 
   useEffect(() => {
     const trigger = ScrollTrigger.create({
       trigger: sectionRef.current,
       start: "top top",
-      end: () => `+=${window.innerHeight * (projects.length + 0.9)}`,
+      end: () => `+=${window.innerHeight * (projects.length + 1)}`,
       pin: true,
       scrub: 0.5,
       anticipatePin: 1,
@@ -51,7 +59,7 @@ function SelectedWork() {
       onUpdate: (self) => {
         progressRef.current = self.progress
         setProgress(self.progress)
-        const i = Math.min(projects.length - 1, Math.floor(self.progress * projects.length))
+        const i = Math.min(projects.length - 1, Math.floor(self.progress * (projects.length + 1)))
         setIndex((prev) => (prev === i ? prev : i))
       },
     })
@@ -109,8 +117,9 @@ function SelectedWork() {
       ctx.clearRect(0, 0, w, h)
       const t = time * 0.001
       const p = progressRef.current
-      const i = Math.min(projects.length - 1, Math.floor(p * projects.length))
-      const lp = Math.max(0, Math.min(1, p * projects.length - i))
+      const units = p * (projects.length + 1)
+      const i = Math.min(projects.length - 1, Math.floor(units))
+      const lp = Math.max(0, Math.min(1, units - i))
       const isLastDot = i === projects.length - 1
       const form = lp < 0.45 ? lp / 0.45 : !isLastDot && lp > 0.82 ? Math.max(0, 1 - (lp - 0.82) / 0.18) : 1
       const eased = 1 - Math.pow(1 - form, 3)
@@ -133,7 +142,7 @@ function SelectedWork() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  const segmentProgress = (i) => Math.max(0, Math.min(1, progress * projects.length - i))
+  const segmentProgress = (i) => Math.max(0, Math.min(1, scrollUnits - i))
 
   return (
     <section ref={sectionRef} className="relative flex min-h-dvh flex-col overflow-hidden px-5 pb-8 pt-24 md:px-10" id="projects" style={{ opacity: sectionOpacity }}>
