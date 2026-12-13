@@ -6,57 +6,12 @@ import projectData from "../projects-data/projectsData.json"
 
 gsap.registerPlugin(ScrollTrigger)
 
-// Sample an image into colored dots that form its shape.
-function sampleImage(src, targetW, targetH) {
-  return new Promise((resolve) => {
-    const img = new Image()
-    img.crossOrigin = "anonymous"
-    img.onload = () => {
-      const cols = 130
-      const rows = Math.max(40, Math.round(cols * (targetH / targetW)))
-      const off = document.createElement("canvas")
-      off.width = cols
-      off.height = rows
-      const octx = off.getContext("2d")
-      // cover-crop the screenshot into the sampling grid
-      const scale = Math.max(cols / img.width, rows / img.height)
-      const dw = img.width * scale
-      const dh = img.height * scale
-      octx.drawImage(img, (cols - dw) / 2, 0, dw, dh)
-      let data
-      try {
-        data = octx.getImageData(0, 0, cols, rows).data
-      } catch {
-        resolve([])
-        return
-      }
-      const dots = []
-      for (let y = 0; y < rows; y++) {
-        for (let x = 0; x < cols; x++) {
-          const i = (y * cols + x) * 4
-          dots.push({
-            tx: (x / cols) * targetW,
-            ty: (y / rows) * targetH,
-            color: `rgb(${data[i]},${data[i + 1]},${data[i + 2]})`,
-            seed: Math.random(),
-            angle: Math.random() * Math.PI * 2,
-            dist: 120 + Math.random() * 420,
-          })
-        }
-      }
-      resolve(dots)
-    }
-    img.onerror = () => resolve([])
-    img.src = src
-  })
-}
 
 function SelectedWork() {
   const sectionRef = useRef(null)
   const canvasRef = useRef(null)
   const frameRef = useRef(null)
   const progressRef = useRef(0)
-  const samplesRef = useRef({})
   const [index, setIndex] = useState(0)
   const [progress, setProgress] = useState(0)
 
@@ -69,9 +24,17 @@ function SelectedWork() {
   const active = projects[index]
   // local progress inside the active project's scroll segment
   const local = Math.max(0, Math.min(1, progress * projects.length - index))
-  // content fades in as the shape forms, out as it disperses
-  const contentOpacity = local < 0.35 ? local / 0.35 : local > 0.82 ? Math.max(0, 1 - (local - 0.82) / 0.18) : 1
-  const imageOpacity = local < 0.45 ? 0 : local < 0.6 ? (local - 0.45) / 0.15 : local > 0.85 ? Math.max(0, 1 - (local - 0.85) / 0.15) : 1
+  // Each content element gets its own staggered fade in/out.
+  const elementFade = (delay) => {
+    const start = 0.08 + delay
+    const fadeIn = Math.max(0, Math.min(1, (local - start) / 0.22))
+    const fadeOut = local > 0.84 ? Math.max(0, 1 - (local - 0.84) / 0.16) : 1
+    return Math.min(fadeIn, fadeOut)
+  }
+  const titleProgress = Math.max(0, Math.min(1, (local - 0.05) / 0.4)) *
+    (local > 0.84 ? Math.max(0, 1 - (local - 0.84) / 0.16) : 1)
+  const imageReveal = Math.max(0, Math.min(1, (local - 0.12) / 0.38)) *
+    (local > 0.84 ? Math.max(0, 1 - (local - 0.84) / 0.16) : 1)
 
   useEffect(() => {
     const trigger = ScrollTrigger.create({
@@ -93,7 +56,7 @@ function SelectedWork() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  // Particle canvas: dots gather into the project image, then disperse.
+  // External gold dots gather around the project frame, then disperse.
   useEffect(() => {
     const canvas = canvasRef.current
     const frame = frameRef.current
@@ -102,57 +65,67 @@ function SelectedWork() {
     let raf
     let w = 0
     let h = 0
+    let dots = []
 
-    const resize = () => {
+    const build = () => {
       const rect = frame.getBoundingClientRect()
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
-      w = rect.width
-      h = rect.height
+      w = rect.width + 240
+      h = rect.height + 240
       canvas.width = w * dpr
       canvas.height = h * dpr
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      samplesRef.current = {}
+      const COUNT = 1100
+      dots = Array.from({ length: COUNT }, () => {
+        // target: halo ring around the frame rectangle
+        const side = Math.floor(Math.random() * 4)
+        const u = Math.random()
+        const pad = 120
+        const fw = w - pad * 2
+        const fh = h - pad * 2
+        const spread = (Math.random() - 0.5) * 130
+        let tx, ty
+        if (side === 0) { tx = pad + u * fw; ty = pad + spread }
+        else if (side === 1) { tx = pad + u * fw; ty = pad + fh + spread }
+        else if (side === 2) { tx = pad + spread; ty = pad + u * fh }
+        else { tx = pad + fw + spread; ty = pad + u * fh }
+        return {
+          tx, ty,
+          angle: Math.random() * Math.PI * 2,
+          dist: 160 + Math.random() * 480,
+          r: Math.random() * 1.6 + 0.5,
+          a: Math.random() * 0.6 + 0.25,
+          tw: Math.random() * Math.PI * 2,
+        }
+      })
     }
-    resize()
-    window.addEventListener("resize", resize)
+    build()
+    window.addEventListener("resize", build)
 
-    const draw = () => {
+    const draw = (time) => {
       ctx.clearRect(0, 0, w, h)
+      const t = time * 0.001
       const p = progressRef.current
       const i = Math.min(projects.length - 1, Math.floor(p * projects.length))
       const lp = Math.max(0, Math.min(1, p * projects.length - i))
-      const project = projects[i]
-      const src = project.screenshot || project.profileImage
-
-      if (!samplesRef.current[project.id]) {
-        samplesRef.current[project.id] = []
-        sampleImage(src, w, h).then((dots) => { samplesRef.current[project.id] = dots })
-      }
-      const dots = samplesRef.current[project.id]
-
-      // form 0→0.5, hold, disperse 0.82→1
-      const form = lp < 0.5 ? lp / 0.5 : lp > 0.82 ? Math.max(0, 1 - (lp - 0.82) / 0.18) : 1
+      const form = lp < 0.45 ? lp / 0.45 : lp > 0.82 ? Math.max(0, 1 - (lp - 0.82) / 0.18) : 1
       const eased = 1 - Math.pow(1 - form, 3)
-      const dotAlpha = form <= 0 ? 0 : lp > 0.55 && lp < 0.82 ? Math.max(0, 1 - (lp - 0.55) / 0.27) : 1
-
-      if (dots.length && dotAlpha > 0.01) {
-        const size = Math.max(2.2, w / 130)
-        for (const d of dots) {
-          const spread = (1 - eased) * d.dist
-          const x = d.tx + Math.cos(d.angle) * spread
-          const y = d.ty + Math.sin(d.angle) * spread - (1 - eased) * 40
-          ctx.globalAlpha = dotAlpha * (0.35 + eased * 0.65)
-          ctx.fillStyle = d.color
-          ctx.beginPath()
-          ctx.arc(x, y, size * (0.6 + d.seed * 0.5), 0, Math.PI * 2)
-          ctx.fill()
-        }
-        ctx.globalAlpha = 1
+      const alpha = lp > 0.5 && lp < 0.82 ? Math.max(0.25, 1 - (lp - 0.5) / 0.32) : 1
+      for (const d of dots) {
+        const spread = (1 - eased) * d.dist
+        const x = d.tx + Math.cos(d.angle) * spread + Math.sin(t * 0.8 + d.tw) * 3
+        const y = d.ty + Math.sin(d.angle) * spread + Math.cos(t * 0.7 + d.tw) * 3
+        ctx.globalAlpha = alpha * d.a * (0.4 + eased * 0.6)
+        ctx.fillStyle = "#C9A227"
+        ctx.beginPath()
+        ctx.arc(x, y, d.r, 0, Math.PI * 2)
+        ctx.fill()
       }
+      ctx.globalAlpha = 1
       raf = requestAnimationFrame(draw)
     }
     raf = requestAnimationFrame(draw)
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", resize) }
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", build) }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -179,18 +152,33 @@ function SelectedWork() {
       </div>
 
       <div className="grid flex-1 items-center gap-10 py-8 lg:grid-cols-[36%_64%]">
-        <div
-          key={active.id}
-          className="relative z-10 order-2 lg:order-1"
-          style={{ opacity: contentOpacity, transform: `translateY(${(1 - contentOpacity) * 26}px)` }}
-        >
-          <h3 className="text-4xl font-normal uppercase leading-[1.05] tracking-tight text-white md:text-6xl">
-            {active.title}
+        <div key={active.id} className="relative z-10 order-2 lg:order-1">
+          <h3 className="text-4xl font-normal uppercase leading-[1.05] tracking-tight md:text-6xl">
+            {active.title.split("").map((ch, ci, arr) => {
+              const cp = Math.max(0, Math.min(1, titleProgress * 1.4 - (ci / arr.length) * 0.4))
+              return (
+                <span
+                  key={ci}
+                  style={{
+                    color: `rgba(255,255,255,${0.06 + cp * 0.94})`,
+                    textShadow: cp > 0.05 && cp < 0.95 ? "0 0 18px rgba(201,162,39,0.65)" : "none",
+                  }}
+                >
+                  {ch}
+                </span>
+              )
+            })}
           </h3>
-          <p className="mt-4 text-xs font-normal uppercase tracking-[0.3em] text-white/45">
+          <p
+            className="mt-4 text-xs font-normal uppercase tracking-[0.3em] text-white/45"
+            style={{ opacity: elementFade(0.12), transform: `translateY(${(1 - elementFade(0.12)) * 18}px)` }}
+          >
             {active.categories?.join(" · ")}
           </p>
-          <p className="mt-5 max-w-md text-base font-normal leading-relaxed text-white/60 md:text-lg">
+          <p
+            className="mt-5 max-w-md text-base font-normal leading-relaxed text-white/60 md:text-lg"
+            style={{ opacity: elementFade(0.2), transform: `translateY(${(1 - elementFade(0.2)) * 18}px)` }}
+          >
             {active.description}
           </p>
           {active.links?.live && active.links.live !== "#" && (
@@ -199,6 +187,7 @@ function SelectedWork() {
               target="_blank"
               rel="noopener noreferrer"
               className="mt-8 inline-block border-b border-white/50 pb-1 text-xs font-medium uppercase tracking-[0.25em] text-white transition hover:border-[#C9A227] hover:text-[#E8C766]"
+              style={{ opacity: elementFade(0.28), transform: `translateY(${(1 - elementFade(0.28)) * 18}px)` }}
             >
               Visit Site
             </a>
@@ -212,9 +201,13 @@ function SelectedWork() {
             alt={active.title}
             draggable="false"
             className="absolute inset-0 h-full w-full rounded-xl object-cover object-top"
-            style={{ opacity: imageOpacity }}
+            style={{
+              opacity: imageReveal,
+              clipPath: `inset(${(1 - imageReveal) * 6}% ${(1 - imageReveal) * 4}% round 12px)`,
+              transform: `scale(${1.04 - imageReveal * 0.04})`,
+            }}
           />
-          <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" />
+          <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute -inset-[120px] h-[calc(100%+240px)] w-[calc(100%+240px)]" />
         </div>
       </div>
 
