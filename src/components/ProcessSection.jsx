@@ -9,12 +9,12 @@ function ProcessSection() {
   return (
     <section className="bg-black px-5 py-20 sm:px-8 md:px-10 md:py-28" data-reveal>
       <div className="container">
-        <span className="mb-4 block text-center text-sm uppercase tracking-[0.3em] text-[#EDF1F7]">How we work</span>
+        <span className="mb-4 block text-center text-sm uppercase tracking-[0.3em] text-silver-bright">How we work</span>
         <h2 data-split className="hero-heading text-center text-[clamp(3rem,11vw,150px)] font-black uppercase leading-none tracking-tight">Process</h2>
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map(([num, title, text]) => (
             <article key={num} className="premium-card rounded-[2rem] p-7">
-              <p className="text-6xl font-black text-[#8B95A7]">{num}</p>
+              <p className="text-6xl font-black text-silver-dim">{num}</p>
               <h3 className="mt-5 text-2xl font-bold uppercase">{title}</h3>
               <p className="mt-3 leading-relaxed text-(--text-muted)">{text}</p>
             </article>

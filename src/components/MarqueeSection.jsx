@@ -34,7 +34,7 @@ function MarqueeSection() {
       loading="lazy"
       decoding="async"
       draggable="false"
-      className="h-[190px] w-[300px] shrink-0 rounded-2xl border border-[#8B95A7]/60 object-cover object-top md:h-[270px] md:w-[420px]"
+      className="h-[190px] w-[300px] shrink-0 rounded-2xl border border-silver-dim/60 object-cover object-top md:h-[270px] md:w-[420px]"
     />
   )
 

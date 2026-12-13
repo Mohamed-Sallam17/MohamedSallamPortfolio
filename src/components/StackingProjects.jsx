@@ -35,15 +35,15 @@ function StackingProjects() {
         {featured.map((project, i) => (
           <div key={project.id} className="flex h-[85vh] items-start justify-center">
             <article
-              className="stack-card sticky w-full rounded-[40px] border-2 border-[#8B95A7] bg-[#0A0000] p-4 will-change-transform sm:rounded-[50px] sm:p-6 md:rounded-[60px] md:p-8"
+              className="stack-card sticky w-full rounded-[40px] border-2 border-silver-dim bg-[#0A0000] p-4 will-change-transform sm:rounded-[50px] sm:p-6 md:rounded-[60px] md:p-8"
               style={{ top: `calc(6rem + ${i * 28}px)` }}
             >
               <div className="flex flex-wrap items-center gap-4 md:gap-8">
-                <p className="text-[clamp(3rem,9vw,120px)] font-black leading-none text-[#8B95A7]">
+                <p className="text-[clamp(3rem,9vw,120px)] font-black leading-none text-silver-dim">
                   {String(i + 1).padStart(2, "0")}
                 </p>
                 <div className="min-w-[180px] flex-1">
-                  <p className="text-xs uppercase tracking-[0.3em] text-[#EDF1F7]">{project.categories?.join(" · ")}</p>
+                  <p className="text-xs uppercase tracking-[0.3em] text-silver-bright">{project.categories?.join(" · ")}</p>
                   <h3 className="mt-1 text-2xl font-bold uppercase md:text-4xl">{project.title}</h3>
                 </div>
                 {project.links?.live && project.links.live !== "#" && (

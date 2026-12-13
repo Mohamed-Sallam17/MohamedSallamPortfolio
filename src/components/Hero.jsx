@@ -64,7 +64,7 @@ function Hero() {
       <div className="flex justify-end px-5 pb-7 md:px-10">
         <Link
           to="/#about"
-          className="hero-scroll flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.3em] text-white/80 transition hover:text-[#EDF1F7] md:text-xs"
+          className="hero-scroll flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.3em] text-white/80 transition hover:text-silver-bright md:text-xs"
         >
           Scroll
           <span className="hero-scroll-arrow inline-block" aria-hidden="true">↓</span>

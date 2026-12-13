@@ -8,28 +8,19 @@
   --surface-hover: #1B1F26;
   --glass: rgba(226, 232, 240, 0.06);
   --glass-strong: rgba(226, 232, 240, 0.12);
-  --silver: #C7CEDA;
+  --silver-rgb: 199 206 218;
+  --silver: rgb(var(--silver-rgb));
   --silver-bright: #EDF1F7;
   --silver-dim: #8B95A7;
-  --primary: #C7CEDA;
-  --primary-hover: #EDF1F7;
-  --secondary: #8B95A7;
+  --primary: var(--silver);
+  --primary-hover: var(--silver-bright);
+  --secondary: var(--silver-dim);
   --text: #F4F6FA;
   --text-muted: rgba(226, 232, 240, 0.55);
-  --border: rgba(199, 206, 218, 0.22);
+  --border: rgb(var(--silver-rgb) / 0.22);
   --dot: rgba(215, 222, 233, 0.85);
 }
 
-
-
-:root{
-  --bg-color: #041c32;
-  --heading-color: #EEEEEE;
-  --btn-color: #064663;
-  --second-color: #0b6cc5;
-  --desc-color: #ffffff9e;
-  --second-bg: #06466380;
-}
 
 html{
   scroll-padding-top: 96px;
@@ -41,8 +32,8 @@ body{
   box-sizing: border-box;
   font-family: "Kanit", "IBM Plex Sans Arabic", system-ui, sans-serif;
   background:
-    radial-gradient(900px 500px at 15% -5%, rgba(199, 206, 218, 0.10), transparent 60%),
-    radial-gradient(800px 450px at 90% 10%, rgba(199, 206, 218, 0.06), transparent 55%),
+    radial-gradient(900px 500px at 15% -5%, rgb(var(--silver-rgb) / 0.10), transparent 60%),
+    radial-gradient(800px 450px at 90% 10%, rgb(var(--silver-rgb) / 0.06), transparent 55%),
     var(--background);
   color: var(--text);
   scroll-behavior: smooth;
@@ -67,20 +58,20 @@ body{
   background: var(--primary);
   border-radius: 20px;
 }
-::selection { background: rgba(131, 0, 0, 0.35); color: #fff; }
+::selection { background: rgb(var(--silver-rgb) / 0.35); color: #fff; }
 section { scroll-margin-top: 96px; }
 
 h1, h2, h3, h4 { font-family: "Kanit", sans-serif; letter-spacing: -0.02em; }
 
 .hero-heading {
-  background: linear-gradient(180deg, #FFFFFF 0%, #D7D7D7 60%, #8A8A8A 100%);
+  background: linear-gradient(180deg, #FFFFFF 0%, var(--silver) 60%, var(--silver-dim) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
 }
 .hero-heading .split-char {
-  background: linear-gradient(180deg, #FFFFFF 0%, #D7D7D7 60%, #8A8A8A 100%);
+  background: linear-gradient(180deg, #FFFFFF 0%, var(--silver) 60%, var(--silver-dim) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;

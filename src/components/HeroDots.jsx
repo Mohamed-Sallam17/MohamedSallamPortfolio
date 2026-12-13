@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react"
 
-// Canvas of many gold dots that gather into a rotating circle shape in the
+// Canvas of many silver dots that gather into a rotating circle shape in the
 // hero background, keep moving along it, and disperse near the mouse.
 function HeroDots() {
   const canvasRef = useRef(null)
@@ -9,6 +9,7 @@ function HeroDots() {
     const canvas = canvasRef.current
     if (!canvas) return
     const ctx = canvas.getContext("2d")
+    const silverRgb = getComputedStyle(document.documentElement).getPropertyValue("--silver-rgb").trim() || "199 206 218"
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     let raf
     let w = 0
@@ -94,7 +95,7 @@ function HeroDots() {
         const alpha = d.a * (0.7 + 0.3 * Math.sin(t * 1.2 + d.tw))
         ctx.beginPath()
         ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2)
-        ctx.fillStyle = `rgba(199, 206, 218, ${alpha})`
+        ctx.fillStyle = `rgb(${silverRgb} / ${alpha})`
         ctx.fill()
       }
       if (!reduced) raf = requestAnimationFrame(draw)

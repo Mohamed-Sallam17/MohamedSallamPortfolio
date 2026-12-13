@@ -42,7 +42,7 @@ function Connect() {
 
   return (
     <section ref={sectionRef} className="relative flex min-h-dvh flex-col justify-center overflow-hidden px-5 py-24 md:px-10" id="connect">
-      <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/3 h-[26rem] w-[42rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#C7CEDA]/8 blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/3 h-[26rem] w-[42rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-silver/8 blur-3xl" />
 
       <p className="relative flex items-center gap-4 text-xs font-medium uppercase tracking-[0.3em] text-white/70 md:text-sm">
         <span aria-hidden="true" className="inline-block h-px w-10 bg-white/60" />
@@ -70,10 +70,10 @@ function Connect() {
           >
             <span className="flex items-baseline gap-5">
               <span className="text-xs font-normal tracking-[0.25em] text-white/35">0{i + 1}</span>
-              <span className="text-2xl font-normal uppercase tracking-tight text-white transition group-hover:text-[#EDF1F7] md:text-4xl">{label}</span>
+              <span className="text-2xl font-normal uppercase tracking-tight text-white transition group-hover:text-silver-bright md:text-4xl">{label}</span>
             </span>
             <span className="flex items-center gap-4 text-sm font-normal text-white/45 transition group-hover:text-white/80 md:text-base">
-              <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white transition group-hover:border-[#C7CEDA] group-hover:bg-[#C7CEDA]/10">↗</span>
+              <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white transition group-hover:border-silver group-hover:bg-silver/10">↗</span>
             </span>
           </a>
         ))}

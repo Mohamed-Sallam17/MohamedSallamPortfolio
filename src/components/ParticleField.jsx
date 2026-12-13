@@ -1,12 +1,13 @@
 import { useEffect, useRef } from "react"
 
-// Fixed gold-dust particle field behind the whole page; mouse stirs it.
+// Fixed silver-dust particle field behind the whole page; mouse stirs it.
 function ParticleField() {
   const canvasRef = useRef(null)
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
     const ctx = canvas.getContext("2d")
+    const silverRgb = getComputedStyle(document.documentElement).getPropertyValue("--silver-rgb").trim() || "199 206 218"
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     let raf, w, h
     let mouse = { x: -9999, y: -9999 }
@@ -46,7 +47,7 @@ function ParticleField() {
         if (p.y < -4) p.y = h + 4; if (p.y > h + 4) p.y = -4
         const alpha = p.a * (0.75 + 0.25 * Math.sin(t * 0.9 + p.tw))
         ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2)
-        ctx.fillStyle = `rgba(199, 206, 218, ${alpha})`; ctx.fill()
+        ctx.fillStyle = `rgb(${silverRgb} / ${alpha})`; ctx.fill()
       }
       if (!reduced) raf = requestAnimationFrame(draw)
     }
