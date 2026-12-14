@@ -5,14 +5,7 @@ const links = [["Work", "/#projects"], ["About", "/#about"], ["Skills", "/#skill
 
 function Header() {
   const [open, setOpen] = useState(false)
-  const [motion, setMotion] = useState(true)
 
-  const toggleMotion = () => {
-    setMotion((v) => {
-      document.documentElement.classList.toggle("motion-off", v)
-      return !v
-    })
-  }
 
   return (
     <>
@@ -45,19 +38,12 @@ function Header() {
             </button>
           </div>
           <nav className="flex flex-1 flex-col items-center justify-center gap-4">
-            {links.map(([label, to], i) => (
+            {links.map(([label, to]) => (
               <Link key={label} to={to} onClick={() => setOpen(false)}
                 className="flex items-baseline gap-4 text-5xl font-black uppercase leading-none text-white transition hover:text-silver-bright md:text-7xl">
-                <span className="text-sm font-medium text-silver">0{i + 1}</span>{label}
+                {label}
               </Link>
             ))}
-            <button type="button" onClick={toggleMotion} aria-pressed={motion}
-              className="mt-4 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-white/80 transition hover:text-silver-bright">
-              Motion
-              <span className={`relative h-5 w-10 rounded-full border transition ${motion ? "border-silver/80 bg-silver/20" : "border-white/30 bg-white/5"}`} aria-hidden="true">
-                <span className={`absolute top-1/2 h-3.5 w-3.5 -translate-y-1/2 rounded-full bg-white transition-all ${motion ? "right-1" : "left-1 opacity-50"}`} />
-              </span>
-            </button>
             <Link to="/projects" onClick={() => setOpen(false)}
               className="mt-6 rounded-full border border-silver/60 px-8 py-3 text-xs font-bold uppercase tracking-[0.25em] text-silver-bright transition hover:bg-silver/10">
               All Projects
