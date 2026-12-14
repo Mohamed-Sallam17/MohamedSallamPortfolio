@@ -90,7 +90,11 @@ function Connect() {
                       a.click()
                       a.remove()
                     }}
+<<<<<<< HEAD
                     className="flex h-10 items-center gap-2 rounded-full border border-white/25 px-4 text-[11px] font-medium uppercase tracking-[0.18em] text-white transition hover:border-silver hover:bg-silver/10"
+=======
+                    className="flex h-10 items-center gap-2 rounded-full border border-white/25 px-4 text-[11px] font-medium uppercase tracking-[0.18em] text-white transition hover:border-silver hover:bg-silver/10 cursor-pointer"
+>>>>>>> 5b7bcd9ebcd716d5c0d02afbd51629c2e81e848c
                   >
                     ↓ Download
                   </button>
