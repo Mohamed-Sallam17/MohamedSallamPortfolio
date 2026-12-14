@@ -1,5 +1,4 @@
 import { useEffect, useRef } from "react"
-import { Link } from "react-router-dom"
 import gsap from "gsap"
 import PortfolioTabs from "./PortfolioTabs"
 
@@ -27,12 +26,12 @@ function ProjectsPage() {
             <span aria-hidden="true" className="inline-block h-px w-6 bg-white/60 md:w-10" />
             Portfolio
           </p>
-          <Link
-            to="/"
+          <a
+            href="/"
             className="projects-fade whitespace-nowrap rounded-full border border-white/30 px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.16em] md:px-6 md:py-3 md:text-[11px] md:tracking-[0.22em] text-white transition hover:border-silver hover:text-silver-bright md:text-xs"
           >
             Back to Home
-          </Link>
+          </a>
         </div>
 
         <h1 className="mt-10 font-semibold uppercase leading-[0.95] tracking-tight text-white">

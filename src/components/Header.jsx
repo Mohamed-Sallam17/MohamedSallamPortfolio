@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react"
-import { Link } from "react-router-dom"
 
 const links = [["Work", "/#projects"], ["About", "/#about"], ["Skills", "/#skills"], ["Connect", "/#connect"]]
 
@@ -32,9 +31,9 @@ function Header() {
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-50 flex items-start justify-between px-5 py-5 md:px-10 md:py-7">
-        <Link to="/" className="flex items-center gap-3.5" aria-label="Mohamed Sallam — home">
+        <a href="/" className="flex items-center gap-3.5" aria-label="Mohamed Sallam — home">
           <img src="/assets/logo.svg" alt="" className="h-11 w-11 md:h-12 md:w-12" />
-        </Link>
+        </a>
 
         
         <button type="button" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open} aria-controls="site-menu"
@@ -60,15 +59,15 @@ function Header() {
           </div>
           <nav className="flex flex-1 flex-col items-center justify-center gap-4">
             {links.map(([label, to]) => (
-              <Link key={label} to={to} onClick={() => setOpen(false)}
+              <a key={label} href={to} onClick={() => setOpen(false)}
                 className="menu-link flex items-baseline gap-4 text-5xl font-black uppercase leading-none text-white transition hover:text-silver-bright md:text-7xl">
                 {label}
-              </Link>
+              </a>
             ))}
-            <Link to="/projects" onClick={() => setOpen(false)}
+            <a href="/projects" onClick={() => setOpen(false)}
               className="mt-6 rounded-full border border-silver/60 px-8 py-3 text-xs font-bold uppercase tracking-[0.25em] text-silver-bright transition hover:bg-silver/10">
               All Projects
-            </Link>
+            </a>
           </nav>
         </div>
       )}
