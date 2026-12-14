@@ -8,9 +8,9 @@
       "wordpress",
       "react-next"
     ],
-    "screenshot": "/assets/projects/wameed/fullscreenshot.webp",
-    "profileImage": "/assets/projects/wameed/fullscreenshot.webp",
-    "image": "/assets/projects/wameed/fullscreenshot.webp",
+    "screenshot": "https://mohamed-sallam.me/assets/projects/wameed/fullscreenshot.webp",
+    "profileImage": "https://mohamed-sallam.me/assets/projects/wameed/fullscreenshot.webp",
+    "image": "https://mohamed-sallam.me/assets/projects/wameed/fullscreenshot.webp",
     "imgAlt": "Wameed Marketing Agency website",
     "description": "Modern WordPress website for a digital marketing agency, built with custom React components and GSAP animations.",
     "tags": [
@@ -23,14 +23,15 @@
     "links": {
       "live": "https://wameedagency.sa/"
     },
-    "featured": true
+    "featured": true,
+    "disabled": true
   },
   {
     "id": "proj-02",
     "title": "Imdaad Marketing Agency",
     "category": "wordpress",
     "screenshot": "/assets/projects/imdad/fullscreenshot.webp",
-    "profileImage": "/assets/imdad/hero.png",
+    "profileImage": "/assets/projects/imdad/fullscreenshot.webp",
     "image": "/assets/product-img.png",
     "imgAlt": "Imdaad Marketing Agency website",
     "description": "Modern WordPress website for a marketing agency.",
@@ -68,14 +69,15 @@
     "featured": true,
     "categories": [
       "wordpress"
-    ]
+    ],
+    "disabled": true
   },
   {
     "id": "proj-05",
     "title": "Rawat Al Tasmem — Engineering Contracting",
     "category": "wordpress",
     "screenshot": "/assets/projects/rawaa/fullscreenshot.png",
-    "profileImage": "/assets/projects/rawaa/hero.png",
+    "profileImage": "/assets/projects/rawaa/fullscreenshot.png",
     "description": "Professional WordPress website for engineering and construction services.",
     "image": "/assets/product-img.png",
     "imgAlt": "Rawat Al Tasmem engineering contracting website",
@@ -115,7 +117,7 @@
     "title": "Ahazko — Construction & Logistics",
     "category": "wordpress",
     "screenshot": "/assets/projects/ahazko/fullscreenshot.png",
-    "profileImage": "/assets/projects/ahazko/hero.png",
+    "profileImage": "/assets/projects/ahazko/fullscreenshot.png",
     "description": "Integrated corporate services website for global markets.",
     "image": "/assets/product-img.png",
     "imgAlt": "Ahazko construction and logistics website",
@@ -153,7 +155,7 @@
     "title": "Sdr — WooCommerce Store",
     "category": "wordpress",
     "screenshot": "/assets/projects/sdrKhaled/fullscreenshot.png",
-    "profileImage": "/assets/projects/sdrKhaled/hero.png",
+    "profileImage": "/assets/projects/sdrKhaled/fullscreenshot.png",
     "description": "WooCommerce e-commerce store with a Saudi-inspired identity for sidr products.",
     "image": "/assets/product-img.png",
     "imgAlt": "Sdr WooCommerce e-commerce store",
@@ -194,7 +196,7 @@
     "title": "Tiseen Marketing Agency",
     "category": "wordpress",
     "screenshot": "/assets/projects/tiseen/fullscreenshot.webp",
-    "profileImage": "/assets/projects/tiseen/mokup.png",
+    "profileImage": "/assets/projects/tiseen/fullscreenshot.webp",
     "image": "/assets/product-img.png",
     "imgAlt": "Tiseen Marketing Agency website",
     "description": "Professional WordPress website for a marketing agency.",
@@ -227,7 +229,7 @@
     "id": "proj-10",
     "title": "Ishraq Family Consultations",
     "category": "wordpress",
-    "profileImage": "/assets/projects/ishraq/hero.png",
+    "profileImage": "/assets/projects/ishraq/fullscreenshot.webp",
     "screenshot": "/assets/projects/ishraq/fullscreenshot.webp",
     "image": "/assets/product-img.png",
     "imgAlt": "Ishraq Family Consultations platform",
@@ -264,7 +266,7 @@
     "title": "Mahmosah — Salla Store",
     "category": "salla-zid",
     "screenshot": "/assets/projects/mahmosah/fullscreenshot.png",
-    "profileImage": "/assets/projects/mahmosah/hero.png",
+    "profileImage": "/assets/projects/mahmosah/fullscreenshot.png",
     "description": "Salla e-commerce store for traditional roasted dairy and grain products, customised with CSS and JavaScript.",
     "image": "/assets/product-img.png",
     "imgAlt": "Mahmosah Salla e-commerce store",
@@ -303,7 +305,7 @@
     "title": "Flamingo Restaurant",
     "category": "wordpress",
     "screenshot": "/assets/projects/flamingo/fullscreenshot.png",
-    "profileImage": "/assets/projects/flamingo/hero.png",
+    "profileImage": "/assets/projects/flamingo/fullscreenshot.png",
     "description": "Modern website for a Saudi grilled food restaurant.",
     "image": "/assets/product-img.png",
     "imgAlt": "Flamingo Saudi restaurant website",
@@ -343,7 +345,7 @@
     "title": "Happiness Gate Nursery",
     "category": "wordpress",
     "screenshot": "/assets/projects/hapinessGate/fullscreenshot.webp",
-    "profileImage": "/assets/projects/hapinessGate/hero.png",
+    "profileImage": "/assets/projects/hapinessGate/fullscreenshot.webp",
     "description": "Friendly and engaging website for a children's nursery.",
     "image": "/assets/product-img.png",
     "imgAlt": "Happiness Gate children's nursery website",

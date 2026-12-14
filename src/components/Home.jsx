@@ -1,17 +1,16 @@
 import About from "./About"
 import Hero from "./Hero"
-import Projects from "./Projects"
-import Services from "./Services"
+import SelectedWork from "./SelectedWork"
+import SkillsMarquee from "./SkillsMarquee"
 
 function Home() {
   return (
     <>
       <Hero />
       <About />
-      <Services />
-      <Projects />
+      <SkillsMarquee />
+      <SelectedWork />
     </>
   )
 }
-
 export default Home
