@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react"
 import Matter from "matter-js"
 
-const WORDS = ["Salla", "Zid", "Shopify", "WordPress", "WooCommerce", "React", "Next.js", "Elementor", "ACF", "GSAP", "M", "S"]
+const WORDS = ["HTML", "CSS", "JS", "React", "Next JS", "Tailwind CSS", "Elementor", "ACF", "Woocommerce", "Wordpress", "Salla", "Zid", "Shopify", "GSAP"]
 
 // Matter.js pile: platform words fall, stack up, and can be dragged/thrown.
 function PhysicsPile() {
@@ -59,7 +59,7 @@ function PhysicsPile() {
       mouse.pixelRatio = dpr
       mouseConstraint = Matter.MouseConstraint.create(engine, {
         mouse,
-        constraint: { stiffness: 0.18, render: { visible: false } },
+        constraint: { stiffness: 0.35, damping: 0.08, render: { visible: false } },
       })
       Matter.Composite.add(engine.world, mouseConstraint)
       // let the page keep scrolling over the canvas on touch
