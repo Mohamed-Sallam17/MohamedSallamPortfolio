@@ -29,7 +29,7 @@ function Loader() {
       .getPropertyValue("--silver-bright").trim() || "#EDF1F7"
 
     const engine = Matter.Engine.create()
-    engine.gravity.y = 1.5
+    engine.gravity.y = 1.05
     const floorY = h - Math.max(70, h * 0.12)
     const walls = [
       Matter.Bodies.rectangle(w / 2, floorY + 30, w * 2, 60, { isStatic: true }),
@@ -42,10 +42,9 @@ function Loader() {
     const letters = []
     // All letters start falling from the first second, scattered randomly
     // across the width at different heights so they rain down in a pile.
-    const shuffled = NAME.split("").sort(() => Math.random() - 0.5)
-    shuffled.forEach((ch) => {
-      const x = size * 0.6 + Math.random() * (w - size * 1.2)
-      const y = -Math.random() * h * 0.55 - size * 0.4
+    NAME.split("").forEach((ch, i) => {
+      const x = w / 2 + (i - (NAME.length - 1) / 2) * (size * 0.66)
+      const y = -size - i * 26
       const body = Matter.Bodies.rectangle(x, y, size * 0.72, size * 0.95, {
         restitution: 0.42,
         friction: 0.6,
@@ -60,7 +59,7 @@ function Loader() {
 
     let raf
     const started = performance.now()
-    const DURATION = 3800
+    const DURATION = 3600
     const draw = (now) => {
       Matter.Engine.update(engine, 1000 / 60)
       ctx.clearRect(0, 0, w, h)
@@ -86,6 +85,16 @@ function Loader() {
         ctx.restore()
       }
 
+      if (!draw.scrambled && now - started > DURATION * 0.62) {
+        draw.scrambled = true
+        for (const body of letters) {
+          Matter.Body.setVelocity(body, {
+            x: (Math.random() - 0.5) * 16,
+            y: -6 - Math.random() * 9,
+          })
+          Matter.Body.setAngularVelocity(body, (Math.random() - 0.5) * 0.35)
+        }
+      }
       const pct = Math.min(100, Math.round(((now - started) / DURATION) * 100))
       setProgress((prev) => (prev === pct ? prev : pct))
       if (pct < 100) {

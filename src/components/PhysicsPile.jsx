@@ -14,7 +14,7 @@ function PhysicsPile() {
     if (!wrap || !canvas) return
     const ctx = canvas.getContext("2d")
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    let engine, raf, bodies = [], mouseConstraint, started = false
+    let engine, raf, bodies = [], started = false, lastWidth = 0
     let w = 0, h = 340
 
     const silver = getComputedStyle(document.documentElement).getPropertyValue("--silver").trim() || "#C7CEDA"
@@ -55,16 +55,45 @@ function PhysicsPile() {
       })
       Matter.Composite.add(engine.world, bodies)
 
-      const mouse = Matter.Mouse.create(canvas)
-      mouse.pixelRatio = dpr
-      mouseConstraint = Matter.MouseConstraint.create(engine, {
-        mouse,
-        constraint: { stiffness: 0.35, damping: 0.08, render: { visible: false } },
-      })
-      Matter.Composite.add(engine.world, mouseConstraint)
-      // let the page keep scrolling over the canvas on touch
-      mouse.element.removeEventListener("mousewheel", mouse.mousewheel)
-      mouse.element.removeEventListener("DOMMouseScroll", mouse.mousewheel)
+      // Custom pointer drag: grab a chip, move it, throw it.
+      let dragBody = null
+      let dragOffset = { x: 0, y: 0 }
+      let lastPos = { x: 0, y: 0 }
+      let lastTime = 0
+      const toLocal = (e) => {
+        const rect = canvas.getBoundingClientRect()
+        return { x: e.clientX - rect.left, y: e.clientY - rect.top }
+      }
+      const onDown = (e) => {
+        const pos = toLocal(e)
+        const found = Matter.Query.point(bodies, pos)[0]
+        if (found) {
+          dragBody = found
+          dragOffset = { x: found.position.x - pos.x, y: found.position.y - pos.y }
+          lastPos = pos
+          lastTime = performance.now()
+          Matter.Sleeping.set(found, false)
+          canvas.setPointerCapture?.(e.pointerId)
+        }
+      }
+      const onMove = (e) => {
+        if (!dragBody) return
+        const pos = toLocal(e)
+        const now = performance.now()
+        const dt = Math.max(1, now - lastTime)
+        Matter.Body.setVelocity(dragBody, {
+          x: ((pos.x - lastPos.x) / dt) * 16,
+          y: ((pos.y - lastPos.y) / dt) * 16,
+        })
+        Matter.Body.setPosition(dragBody, { x: pos.x + dragOffset.x, y: pos.y + dragOffset.y })
+        lastPos = pos
+        lastTime = now
+      }
+      const onUp = () => { dragBody = null }
+      canvas.addEventListener("pointerdown", onDown)
+      canvas.addEventListener("pointermove", onMove)
+      window.addEventListener("pointerup", onUp)
+      
     }
 
     const draw = () => {
@@ -98,10 +127,22 @@ function PhysicsPile() {
     const start = () => {
       if (started) return
       started = true
+      lastWidth = wrap.getBoundingClientRect().width
       build()
       if (!reduced) raf = requestAnimationFrame(draw)
       else { Matter.Engine.update(engine, 1000 / 60); draw() }
     }
+    const onResize = () => {
+      if (!started) return
+      const newWidth = wrap.getBoundingClientRect().width
+      if (Math.abs(newWidth - lastWidth) < 40) return
+      lastWidth = newWidth
+      cancelAnimationFrame(raf)
+      if (engine) { Matter.Engine.clear(engine); Matter.Composite.clear(engine.world, false) }
+      build()
+      raf = requestAnimationFrame(draw)
+    }
+    window.addEventListener("resize", onResize)
     const observer = new IntersectionObserver(
       (entries) => { if (entries[0].isIntersecting) start() },
       { threshold: 0.25 }
@@ -110,6 +151,7 @@ function PhysicsPile() {
 
     return () => {
       observer.disconnect()
+      window.removeEventListener("resize", onResize)
       cancelAnimationFrame(raf)
       if (engine) {
         Matter.Engine.clear(engine)
@@ -123,7 +165,7 @@ function PhysicsPile() {
       <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.35em] text-white/35">
         Drag them around
       </p>
-      <canvas ref={canvasRef} className="block h-[340px] w-full cursor-grab active:cursor-grabbing" aria-hidden="true" />
+      <canvas ref={canvasRef} className="block h-[340px] w-full cursor-grab touch-none active:cursor-grabbing" aria-hidden="true" />
     </div>
   )
 }
