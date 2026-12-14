@@ -12,7 +12,6 @@ function SelectedWork({ projectsOverride, heading = "Selected Work", showViewAll
   const canvasRef = useRef(null)
   const frameRef = useRef(null)
   const progressRef = useRef(0)
-  const [index, setIndex] = useState(0)
   const [progress, setProgress] = useState(0)
 
   const projects = useMemo(() => {
@@ -22,6 +21,7 @@ function SelectedWork({ projectsOverride, heading = "Selected Work", showViewAll
     const rest = visible.filter((p) => !p.featured)
     return [...featured, ...rest].slice(0, 5)
   }, [projectsOverride])
+  const index = Math.min(projects.length - 1, Math.floor(progress * (projects.length + 1)))
   const active = projects[index]
   // One scroll unit per project, plus one extra unit that only holds the
   // last project on screen and then fades the section out. Without that
@@ -49,6 +49,7 @@ function SelectedWork({ projectsOverride, heading = "Selected Work", showViewAll
   const sectionOpacity = scrollUnits > sectionFadeStart ? Math.max(0, 1 - (scrollUnits - sectionFadeStart) / 0.45) : 1
 
   useEffect(() => {
+    progressRef.current = 0
     const trigger = ScrollTrigger.create({
       trigger: sectionRef.current,
       start: "top top",
@@ -60,13 +61,10 @@ function SelectedWork({ projectsOverride, heading = "Selected Work", showViewAll
       onUpdate: (self) => {
         progressRef.current = self.progress
         setProgress(self.progress)
-        const i = Math.min(projects.length - 1, Math.floor(self.progress * (projects.length + 1)))
-        setIndex((prev) => (prev === i ? prev : i))
       },
     })
-    return () => { trigger.kill(); ScrollTrigger.refresh() }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+    return () => { trigger.kill(true); ScrollTrigger.refresh() }
+  }, [projects])
 
   // External silver dots gather around the project frame, then disperse.
   useEffect(() => {
@@ -141,8 +139,7 @@ function SelectedWork({ projectsOverride, heading = "Selected Work", showViewAll
     }
     raf = requestAnimationFrame(draw)
     return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", build) }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }, [projects])
 
   const segmentProgress = (i) => Math.max(0, Math.min(1, scrollUnits - i))
 

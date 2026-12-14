@@ -82,7 +82,6 @@ function PortfolioTabs() {
       <div ref={workRef} className="-mx-5 mt-6 md:-mx-10">
         {filteredProjects.length > 0 ? (
           <SelectedWork
-            key={effectiveTab}
             projectsOverride={filteredProjects}
             heading={activeLabel}
             showViewAll={false}
