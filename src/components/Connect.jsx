@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react"
 import gsap from "gsap"
-import PhysicsPile from "./PhysicsPile"
+import { lazy, Suspense } from "react"
+const PhysicsPile = lazy(() => import("./PhysicsPile"))
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 
 gsap.registerPlugin(ScrollTrigger)
@@ -80,7 +81,7 @@ function Connect() {
         ))}
       </div>
 
-      <PhysicsPile />
+      <Suspense fallback={null}><PhysicsPile /></Suspense>
 
       <p className="relative mt-12 text-xs font-normal uppercase tracking-[0.3em] text-white/35">
         Remote — Worldwide

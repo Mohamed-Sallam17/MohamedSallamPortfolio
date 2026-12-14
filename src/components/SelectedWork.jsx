@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from "react"
-import { useNavigate } from "react-router-dom"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import projectData from "../projects-data/projectsData.json"
@@ -8,7 +7,6 @@ gsap.registerPlugin(ScrollTrigger)
 
 
 function SelectedWork({ projectsOverride, heading = "Selected Work", showViewAll = true }) {
-  const navigate = useNavigate()
   const sectionRef = useRef(null)
   const canvasRef = useRef(null)
   const frameRef = useRef(null)
@@ -163,9 +161,9 @@ function SelectedWork({ projectsOverride, heading = "Selected Work", showViewAll
               // Tear down every pin/animation before leaving, otherwise
               // GSAP's pin-spacer fights React and the page goes black.
               ScrollTrigger.getAll().forEach((trigger) => trigger.kill(true))
-              window.__lenis?.scrollTo(0, { immediate: true })
-              window.scrollTo(0, 0)
-              navigate("/projects")
+              // Full page load: SPA navigation from inside the pinned
+              // section crashes React and leaves a black empty page.
+              window.location.assign("/projects")
             }}
             className="whitespace-nowrap rounded-full border border-white/30 px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.16em] md:px-6 md:py-3 md:text-[11px] md:tracking-[0.22em] text-white transition hover:border-silver hover:text-silver-bright md:text-xs"
           >

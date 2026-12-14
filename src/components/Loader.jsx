@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react"
-import Matter from "matter-js"
 
 const NAME = "MOHAMEDSALLAM"
 
@@ -11,8 +10,7 @@ function Loader() {
   const [leaving, setLeaving] = useState(false)
   const canvasRef = useRef(null)
 
-  useEffect(() => {
-    if (!visible) return
+  const startPhysics = (Matter) => {
     const canvas = canvasRef.current
     if (!canvas) return
     const ctx = canvas.getContext("2d")
@@ -104,6 +102,17 @@ function Loader() {
       Matter.Engine.clear(engine)
       Matter.Composite.clear(engine.world, false)
     }
+  }
+
+  useEffect(() => {
+    if (!visible) return
+    let cancelled = false
+    let cleanup
+    import("matter-js").then(({ default: Matter }) => {
+      if (cancelled) return
+      cleanup = startPhysics(Matter)
+    })
+    return () => { cancelled = true; cleanup?.() }
   }, [visible])
 
   if (!visible) return null
