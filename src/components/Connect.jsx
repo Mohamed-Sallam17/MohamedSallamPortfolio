@@ -11,7 +11,7 @@ const channels = [
   ["Email", "m.sallam1920@gmail.com", "mailto:m.sallam1920@gmail.com"],
   ["GitHub", "Mohamed-Sallam17", "https://github.com/Mohamed-Sallam17"],
   ["LinkedIn", "Mohamed Sallam", "https://www.linkedin.com/in/mohamed-sallam-46b3b6237"],
-  ["CV", "Download PDF", "/Mohamed Sallam-Frontend Developer-CV.pdf"],
+  ["CV", "View PDF", "/Mohamed Sallam-Frontend Developer-CV.pdf"],
 ]
 
 function Connect() {
@@ -74,7 +74,29 @@ function Connect() {
               <span className="text-xs font-normal tracking-[0.25em] text-white/35">0{i + 1}</span>
               <span className="text-2xl font-normal uppercase tracking-tight text-white transition group-hover:text-silver-bright md:text-4xl">{label}</span>
             </span>
-            <span className="flex items-center gap-4 text-sm font-normal text-white/45 transition group-hover:text-white/80 md:text-base">
+            <span className="flex items-center gap-3 text-sm font-normal text-white/45 transition group-hover:text-white/80 md:gap-4 md:text-base">
+              {label === "CV" && (
+                <>
+                  <span className="hidden text-[11px] font-medium uppercase tracking-[0.22em] text-white/50 sm:inline">View</span>
+                  <button
+                    type="button"
+                    aria-label="Download CV"
+                    onClick={(e) => {
+                      e.preventDefault()
+                      e.stopPropagation()
+                      const a = document.createElement("a")
+                      a.href = href
+                      a.download = "Mohamed Sallam-Frontend Developer-CV.pdf"
+                      document.body.appendChild(a)
+                      a.click()
+                      a.remove()
+                    }}
+                    className="flex h-10 items-center gap-2 rounded-full border border-white/25 px-4 text-[11px] font-medium uppercase tracking-[0.18em] text-white transition hover:border-silver hover:bg-silver/10"
+                  >
+                    ↓ Download
+                  </button>
+                </>
+              )}
               <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white transition group-hover:border-silver group-hover:bg-silver/10">↗</span>
             </span>
           </a>
