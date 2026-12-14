@@ -7,7 +7,7 @@ import projectData from "../projects-data/projectsData.json"
 gsap.registerPlugin(ScrollTrigger)
 
 
-function SelectedWork() {
+function SelectedWork({ projectsOverride, heading = "Selected Work", showViewAll = true }) {
   const sectionRef = useRef(null)
   const canvasRef = useRef(null)
   const frameRef = useRef(null)
@@ -16,11 +16,12 @@ function SelectedWork() {
   const [progress, setProgress] = useState(0)
 
   const projects = useMemo(() => {
+    if (projectsOverride?.length) return projectsOverride
     const visible = projectData.filter((p) => !p.hidden && !p.disabled)
     const featured = visible.filter((p) => p.featured)
     const rest = visible.filter((p) => !p.featured)
     return [...featured, ...rest].slice(0, 5)
-  }, [])
+  }, [projectsOverride])
   const active = projects[index]
   // One scroll unit per project, plus one extra unit that only holds the
   // last project on screen and then fades the section out. Without that
@@ -151,18 +152,18 @@ function SelectedWork() {
         <div>
           <p className="flex items-center gap-4 text-xs font-medium uppercase tracking-[0.3em] text-white md:text-sm">
             <span aria-hidden="true" className="inline-block h-px w-10 bg-white/70" />
-            Selected Work
+            {heading}
           </p>
           <p className="mt-2 ps-14 text-xs font-normal tracking-[0.3em] text-white/50 md:text-sm">
             {String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
           </p>
         </div>
-        <Link
+        {showViewAll && <Link
           to="/projects"
           className="rounded-full border border-white/30 px-6 py-3 text-[11px] font-medium uppercase tracking-[0.22em] text-white transition hover:border-silver hover:text-silver-bright md:text-xs"
         >
           View All Projects
-        </Link>
+        </Link>}
       </div>
 
       <div className="grid flex-1 items-center gap-10 py-8 lg:grid-cols-[36%_64%]">
