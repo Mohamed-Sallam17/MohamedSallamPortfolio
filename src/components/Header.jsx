@@ -34,9 +34,6 @@ function Header() {
       <header className="fixed inset-x-0 top-0 z-50 flex items-start justify-between px-5 py-5 md:px-10 md:py-7">
         <Link to="/" className="flex items-center gap-3.5" aria-label="Mohamed Sallam — home">
           <img src="/assets/logo.svg" alt="" className="h-11 w-11 md:h-12 md:w-12" />
-          <span className="text-xl font-medium uppercase leading-[1.05] tracking-wide text-white md:text-2xl">
-            Mohamed<br />Sallam
-          </span>
         </Link>
 
         
@@ -54,7 +51,7 @@ function Header() {
       {open && (
         <div id="site-menu" className="menu-overlay fixed inset-0 z-[9999] flex flex-col backdrop-blur-2xl">
           <div className="flex items-start justify-between px-5 py-5 md:px-10">
-            <span className="text-xl font-medium uppercase leading-[1.05] text-white">Mohamed<br />Sallam</span>
+            <img src="/assets/logo.svg" alt="" className="h-11 w-11 md:h-12 md:w-12" />
             <button type="button" onClick={() => setOpen(false)} aria-label="Close menu"
               className="menu-pill group relative overflow-hidden rounded-full px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.2em]">
               <span aria-hidden="true" className="menu-pill-shine pointer-events-none absolute inset-0 -translate-x-full transition-transform duration-700 ease-out group-hover:translate-x-full" />
