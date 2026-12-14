@@ -29,7 +29,7 @@ function Loader() {
       .getPropertyValue("--silver-bright").trim() || "#EDF1F7"
 
     const engine = Matter.Engine.create()
-    engine.gravity.y = 1.15
+    engine.gravity.y = 1.5
     const floorY = h - Math.max(70, h * 0.12)
     const walls = [
       Matter.Bodies.rectangle(w / 2, floorY + 30, w * 2, 60, { isStatic: true }),
@@ -42,7 +42,7 @@ function Loader() {
     const letters = []
     NAME.split("").forEach((ch, i) => {
       const x = w / 2 + (i - (NAME.length - 1) / 2) * (size * 0.62) + (Math.random() - 0.5) * 30
-      const body = Matter.Bodies.rectangle(x, -80 - i * 90, size * 0.72, size * 0.95, {
+      const body = Matter.Bodies.rectangle(x, -70 - i * 42, size * 0.72, size * 0.95, {
         restitution: 0.42,
         friction: 0.6,
         frictionAir: 0.008,
@@ -56,7 +56,7 @@ function Loader() {
 
     let raf
     const started = performance.now()
-    const DURATION = 2600
+    const DURATION = 3400
     const draw = (now) => {
       Matter.Engine.update(engine, 1000 / 60)
       ctx.clearRect(0, 0, w, h)
