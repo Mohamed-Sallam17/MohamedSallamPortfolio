@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react"
 import gsap from "gsap"
+import PhysicsPile from "./PhysicsPile"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 
 gsap.registerPlugin(ScrollTrigger)
@@ -78,6 +79,8 @@ function Connect() {
           </a>
         ))}
       </div>
+
+      <PhysicsPile />
 
       <p className="relative mt-12 text-xs font-normal uppercase tracking-[0.3em] text-white/35">
         Remote — Worldwide
