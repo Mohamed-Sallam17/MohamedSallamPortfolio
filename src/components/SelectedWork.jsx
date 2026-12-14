@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react"
-import { Link } from "react-router-dom"
+import { useNavigate } from "react-router-dom"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import projectData from "../projects-data/projectsData.json"
@@ -8,6 +8,7 @@ gsap.registerPlugin(ScrollTrigger)
 
 
 function SelectedWork({ projectsOverride, heading = "Selected Work", showViewAll = true }) {
+  const navigate = useNavigate()
   const sectionRef = useRef(null)
   const canvasRef = useRef(null)
   const frameRef = useRef(null)
@@ -155,12 +156,22 @@ function SelectedWork({ projectsOverride, heading = "Selected Work", showViewAll
             {String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
           </p>
         </div>
-        {showViewAll && <Link
-          to="/projects"
-          className="whitespace-nowrap rounded-full border border-white/30 px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.16em] md:px-6 md:py-3 md:text-[11px] md:tracking-[0.22em] text-white transition hover:border-silver hover:text-silver-bright md:text-xs"
-        >
-          View All Projects
-        </Link>}
+        {showViewAll && (
+          <button
+            type="button"
+            onClick={() => {
+              // Tear down every pin/animation before leaving, otherwise
+              // GSAP's pin-spacer fights React and the page goes black.
+              ScrollTrigger.getAll().forEach((trigger) => trigger.kill(true))
+              window.__lenis?.scrollTo(0, { immediate: true })
+              window.scrollTo(0, 0)
+              navigate("/projects")
+            }}
+            className="whitespace-nowrap rounded-full border border-white/30 px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.16em] md:px-6 md:py-3 md:text-[11px] md:tracking-[0.22em] text-white transition hover:border-silver hover:text-silver-bright md:text-xs"
+          >
+            View All Projects
+          </button>
+        )}
       </div>
 
       <div className="grid flex-1 items-center gap-10 py-8 lg:grid-cols-[36%_64%]">
