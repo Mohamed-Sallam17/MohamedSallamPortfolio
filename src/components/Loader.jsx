@@ -1,51 +1,126 @@
 import { useEffect, useRef, useState } from "react"
-import gsap from "gsap"
+import Matter from "matter-js"
+
+const NAME = "MOHAMEDSALLAM"
 
 function Loader() {
   const [visible, setVisible] = useState(
-    () =>
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
-      !window.sessionStorage.getItem("portfolio-loader-seen")
+    () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches
   )
-  const rootRef = useRef(null)
+  const [progress, setProgress] = useState(0)
+  const [leaving, setLeaving] = useState(false)
+  const canvasRef = useRef(null)
 
   useEffect(() => {
     if (!visible) return
+    const canvas = canvasRef.current
+    if (!canvas) return
+    const ctx = canvas.getContext("2d")
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.6)
+    const w = window.innerWidth
+    const h = window.innerHeight
+    canvas.width = w * dpr
+    canvas.height = h * dpr
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 
-    window.sessionStorage.setItem("portfolio-loader-seen", "1")
-    const failsafe = window.setTimeout(() => setVisible(false), 2400)
+    const silver = getComputedStyle(document.documentElement)
+      .getPropertyValue("--silver").trim() || "#C7CEDA"
+    const silverBright = getComputedStyle(document.documentElement)
+      .getPropertyValue("--silver-bright").trim() || "#EDF1F7"
 
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        defaults: { ease: "power3.out" },
-        onComplete: () => setVisible(false),
+    const engine = Matter.Engine.create()
+    engine.gravity.y = 1.15
+    const floorY = h - Math.max(70, h * 0.12)
+    const walls = [
+      Matter.Bodies.rectangle(w / 2, floorY + 30, w * 2, 60, { isStatic: true }),
+      Matter.Bodies.rectangle(-30, h / 2, 60, h * 2, { isStatic: true }),
+      Matter.Bodies.rectangle(w + 30, h / 2, 60, h * 2, { isStatic: true }),
+    ]
+    Matter.Composite.add(engine.world, walls)
+
+    const size = Math.min(92, Math.max(44, w / 13))
+    const letters = []
+    NAME.split("").forEach((ch, i) => {
+      const x = w / 2 + (i - (NAME.length - 1) / 2) * (size * 0.62) + (Math.random() - 0.5) * 30
+      const body = Matter.Bodies.rectangle(x, -80 - i * 90, size * 0.72, size * 0.95, {
+        restitution: 0.42,
+        friction: 0.6,
+        frictionAir: 0.008,
+        angle: (Math.random() - 0.5) * 0.7,
+        chamfer: { radius: 10 },
       })
+      body.plugin.letter = ch
+      letters.push(body)
+    })
+    Matter.Composite.add(engine.world, letters)
 
-      tl.fromTo(".loader-logo", { opacity: 0, scale: 0.82, rotate: -4 }, { opacity: 1, scale: 1, rotate: 0, duration: 0.55 })
-        .fromTo(".loader-letter", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.035 }, "-=0.2")
-        .fromTo(".loader-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.75, ease: "power2.inOut" }, "-=0.25")
-        .to(rootRef.current, { yPercent: -100, duration: 0.65, ease: "power4.inOut", delay: 0.12 })
-    }, rootRef)
+    let raf
+    const started = performance.now()
+    const DURATION = 2600
+    const draw = (now) => {
+      Matter.Engine.update(engine, 1000 / 60)
+      ctx.clearRect(0, 0, w, h)
+      // floor line
+      ctx.strokeStyle = "rgba(199,206,218,0.25)"
+      ctx.lineWidth = 1
+      ctx.beginPath()
+      ctx.moveTo(w * 0.12, floorY)
+      ctx.lineTo(w * 0.88, floorY)
+      ctx.stroke()
+
+      ctx.textAlign = "center"
+      ctx.textBaseline = "middle"
+      ctx.font = `600 ${size}px Kanit, sans-serif`
+      for (const body of letters) {
+        ctx.save()
+        ctx.translate(body.position.x, body.position.y)
+        ctx.rotate(body.angle)
+        ctx.fillStyle = silverBright
+        ctx.shadowColor = silver
+        ctx.shadowBlur = 14
+        ctx.fillText(body.plugin.letter, 0, 2)
+        ctx.restore()
+      }
+
+      const pct = Math.min(100, Math.round(((now - started) / DURATION) * 100))
+      setProgress((prev) => (prev === pct ? prev : pct))
+      if (pct < 100) {
+        raf = requestAnimationFrame(draw)
+      } else {
+        setLeaving(true)
+        window.setTimeout(() => setVisible(false), 750)
+      }
+    }
+    raf = requestAnimationFrame(draw)
+    const failsafe = window.setTimeout(() => setVisible(false), 5200)
 
     return () => {
+      cancelAnimationFrame(raf)
       window.clearTimeout(failsafe)
-      ctx.revert()
+      Matter.Engine.clear(engine)
+      Matter.Composite.clear(engine.world, false)
     }
   }, [visible])
 
   if (!visible) return null
 
   return (
-    <div ref={rootRef} className="pointer-events-none fixed inset-0 z-[10000] flex flex-col items-center justify-center bg-black" aria-label="Loading portfolio">
-      <div className="pointer-events-none absolute h-80 w-80 rounded-full bg-silver-dim/20 blur-3xl" />
-      <img src="/assets/logo.svg" alt="Mohamed Sallam logo" className="loader-logo relative w-56 max-w-[72vw]" />
-      <p className="relative mt-7 text-sm uppercase tracking-[0.45em] text-(--text-muted)">
-        {"Portfolio".split("").map((letter, index) => (
-          <span key={index} className="loader-letter inline-block">{letter}</span>
-        ))}
-      </p>
-      <div className="relative mt-6 h-1 w-52 overflow-hidden rounded-full bg-white/10">
-        <div className="loader-bar h-full w-full origin-left rounded-full bg-gradient-to-r from-silver to-silver-dim" />
+    <div
+      className={`fixed inset-0 z-[10000] bg-black transition-all duration-700 ease-in-out ${leaving ? "-translate-y-full opacity-0" : ""}`}
+      aria-label="Loading portfolio"
+      role="status"
+    >
+      <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" aria-hidden="true" />
+      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-center">
+        <p className="text-6xl font-semibold tabular-nums tracking-tight text-white md:text-7xl">
+          {progress}<span className="text-silver">%</span>
+        </p>
+        <p className="mt-3 text-[11px] font-medium uppercase tracking-[0.45em] text-white/45">
+          Loading
+        </p>
+        <div className="mx-auto mt-6 h-px w-52 overflow-hidden bg-white/15">
+          <div className="h-full bg-silver transition-[width] duration-150" style={{ width: `${progress}%` }} />
+        </div>
       </div>
     </div>
   )
