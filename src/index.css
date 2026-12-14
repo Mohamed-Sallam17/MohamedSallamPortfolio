@@ -1,3 +1,13 @@
+@import "tailwindcss";
+
+@theme {
+  --color-silver: var(--silver);
+  --color-silver-bright: var(--silver-bright);
+  --color-silver-dim: var(--silver-dim);
+  --color-primary: var(--primary);
+  --color-surface: var(--surface);
+  --color-background: var(--background);
+}
 
 /* Glassy silver palette — single source for the whole site */
 :root {
