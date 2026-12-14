@@ -38,15 +38,19 @@ function Loader() {
     ]
     Matter.Composite.add(engine.world, walls)
 
-    const size = Math.min(92, Math.max(44, w / 13))
+    const size = Math.min(150, Math.max(72, w / 9))
     const letters = []
-    NAME.split("").forEach((ch, i) => {
-      const x = w / 2 + (i - (NAME.length - 1) / 2) * (size * 0.62) + (Math.random() - 0.5) * 30
-      const body = Matter.Bodies.rectangle(x, -70 - i * 42, size * 0.72, size * 0.95, {
+    // All letters start falling from the first second, scattered randomly
+    // across the width at different heights so they rain down in a pile.
+    const shuffled = NAME.split("").sort(() => Math.random() - 0.5)
+    shuffled.forEach((ch) => {
+      const x = size * 0.6 + Math.random() * (w - size * 1.2)
+      const y = -Math.random() * h * 0.55 - size * 0.4
+      const body = Matter.Bodies.rectangle(x, y, size * 0.72, size * 0.95, {
         restitution: 0.42,
         friction: 0.6,
         frictionAir: 0.008,
-        angle: (Math.random() - 0.5) * 0.7,
+        angle: (Math.random() - 0.5) * 1.1,
         chamfer: { radius: 10 },
       })
       body.plugin.letter = ch
@@ -56,7 +60,7 @@ function Loader() {
 
     let raf
     const started = performance.now()
-    const DURATION = 3400
+    const DURATION = 3800
     const draw = (now) => {
       Matter.Engine.update(engine, 1000 / 60)
       ctx.clearRect(0, 0, w, h)
