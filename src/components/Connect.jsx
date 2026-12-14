@@ -77,7 +77,6 @@ function Connect() {
             <span className="flex items-center gap-3 text-sm font-normal text-white/45 transition group-hover:text-white/80 md:gap-4 md:text-base">
               {label === "CV" && (
                 <>
-                  <span className="hidden text-[11px] font-medium uppercase tracking-[0.22em] text-white/50 sm:inline">View</span>
                   <button
                     type="button"
                     aria-label="Download CV"
