@@ -24,7 +24,7 @@ function WebsiteCard({ item }) {
           key={active}
           src={item.screenshots[active]}
           alt={`${item.title} full page screenshot`}
-          loading="lazy"
+          loading="lazy" decoding="async"
           className="w-full"
         />
       </div>
@@ -38,7 +38,7 @@ function WebsiteCard({ item }) {
               aria-label={`Screenshot ${i + 1} of ${item.title}`}
               className={`h-14 w-24 shrink-0 overflow-hidden rounded-lg border transition ${i === active ? "border-silver" : "border-white/15 opacity-60 hover:opacity-100"}`}
             >
-              <img src={src} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
+              <img src={src} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover object-top" />
             </button>
           ))}
         </div>

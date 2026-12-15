@@ -49,7 +49,7 @@ function Row({ items, reverse = false }) {
               <img
                 src={item.screenshots[0]}
                 alt={`${item.title} full page screenshot`}
-                loading="lazy"
+                loading="lazy" decoding="async"
                 className="w-full transition-transform duration-[6000ms] ease-linear group-hover:-translate-y-[55%]"
               />
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/85 to-transparent" />

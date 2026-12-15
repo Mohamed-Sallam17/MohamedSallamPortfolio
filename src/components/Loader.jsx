@@ -57,7 +57,7 @@ function Loader() {
 
     let raf
     const started = performance.now()
-    const DURATION = 3800
+    const DURATION = 2600
     const draw = (now) => {
       Matter.Engine.update(engine, 1000 / 60)
       ctx.clearRect(0, 0, w, h)
