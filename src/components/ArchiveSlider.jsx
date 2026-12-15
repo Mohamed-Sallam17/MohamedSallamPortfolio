@@ -113,7 +113,10 @@ function ArchiveSlider() {
           className="menu-pill group relative overflow-hidden rounded-full px-9 py-4 text-xs font-semibold uppercase tracking-[0.22em]"
         >
           <span aria-hidden="true" className="menu-pill-shine pointer-events-none absolute inset-0 -translate-x-full transition-transform duration-700 ease-out group-hover:translate-x-full" />
-          See All Websites ↗
+          <span className="inline-flex items-center gap-3">
+            See All Websites
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
+          </span>
         </a>
       </div>
     </section>

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 
-const links = [["Work", "/#projects"], ["About", "/#about"], ["Skills", "/#skills"], ["Connect", "/#connect"]]
+const links = [["Work", "/#projects"], ["Archive", "/websites"], ["About", "/#about"], ["Skills", "/#skills"], ["Connect", "/#connect"]]
 
 function Header() {
   const [open, setOpen] = useState(false)

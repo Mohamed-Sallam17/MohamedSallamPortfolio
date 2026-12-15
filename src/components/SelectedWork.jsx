@@ -8,7 +8,6 @@ gsap.registerPlugin(ScrollTrigger)
 
 function SelectedWork({ projectsOverride, heading = "Selected Work", showViewAll = true }) {
   const sectionRef = useRef(null)
-  const canvasRef = useRef(null)
   const frameRef = useRef(null)
   const progressRef = useRef(0)
   const [progress, setProgress] = useState(0)
@@ -65,80 +64,6 @@ function SelectedWork({ projectsOverride, heading = "Selected Work", showViewAll
     return () => { trigger.kill(true); ScrollTrigger.refresh() }
   }, [projects])
 
-  // External silver dots gather around the project frame, then disperse.
-  useEffect(() => {
-    const canvas = canvasRef.current
-    const frame = frameRef.current
-    if (!canvas || !frame) return
-    const ctx = canvas.getContext("2d")
-    const silver = getComputedStyle(document.documentElement).getPropertyValue("--silver").trim() || "#C7CEDA"
-    let raf
-    let w = 0
-    let h = 0
-    let dots = []
-
-    const build = () => {
-      const rect = frame.getBoundingClientRect()
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
-      w = rect.width + 240
-      h = rect.height + 240
-      canvas.width = w * dpr
-      canvas.height = h * dpr
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      const COUNT = 1100
-      dots = Array.from({ length: COUNT }, () => {
-        // target: halo ring around the frame rectangle
-        const side = Math.floor(Math.random() * 4)
-        const u = Math.random()
-        const pad = 120
-        const fw = w - pad * 2
-        const fh = h - pad * 2
-        const spread = (Math.random() - 0.5) * 130
-        let tx, ty
-        if (side === 0) { tx = pad + u * fw; ty = pad + spread }
-        else if (side === 1) { tx = pad + u * fw; ty = pad + fh + spread }
-        else if (side === 2) { tx = pad + spread; ty = pad + u * fh }
-        else { tx = pad + fw + spread; ty = pad + u * fh }
-        return {
-          tx, ty,
-          angle: Math.random() * Math.PI * 2,
-          dist: 160 + Math.random() * 480,
-          r: Math.random() * 1.6 + 0.5,
-          a: Math.random() * 0.6 + 0.25,
-          tw: Math.random() * Math.PI * 2,
-        }
-      })
-    }
-    build()
-    window.addEventListener("resize", build)
-
-    const draw = (time) => {
-      ctx.clearRect(0, 0, w, h)
-      const t = time * 0.001
-      const p = progressRef.current
-      const units = p * (projects.length + 1)
-      const i = Math.min(projects.length - 1, Math.floor(units))
-      const lp = Math.max(0, Math.min(1, units - i))
-      const isLastDot = i === projects.length - 1
-      const form = lp < 0.45 ? lp / 0.45 : !isLastDot && lp > 0.82 ? Math.max(0, 1 - (lp - 0.82) / 0.18) : 1
-      const eased = 1 - Math.pow(1 - form, 3)
-      const alpha = lp > 0.5 ? Math.max(0.25, 1 - (lp - 0.5) / 0.32) : 1
-      for (const d of dots) {
-        const spread = (1 - eased) * d.dist
-        const x = d.tx + Math.cos(d.angle) * spread + Math.sin(t * 0.8 + d.tw) * 3
-        const y = d.ty + Math.sin(d.angle) * spread + Math.cos(t * 0.7 + d.tw) * 3
-        ctx.globalAlpha = alpha * d.a * (0.4 + eased * 0.6)
-        ctx.fillStyle = silver
-        ctx.beginPath()
-        ctx.arc(x, y, d.r, 0, Math.PI * 2)
-        ctx.fill()
-      }
-      ctx.globalAlpha = 1
-      raf = requestAnimationFrame(draw)
-    }
-    raf = requestAnimationFrame(draw)
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", build) }
-  }, [projects])
 
   const segmentProgress = (i) => Math.max(0, Math.min(1, scrollUnits - i))
 
@@ -224,11 +149,11 @@ function SelectedWork({ projectsOverride, heading = "Selected Work", showViewAll
             className="absolute inset-0 h-full w-full rounded-xl object-cover object-top"
             style={{
               opacity: imageReveal,
-              clipPath: `inset(${(1 - imageReveal) * 6}% ${(1 - imageReveal) * 4}% round 12px)`,
-              transform: `scale(${1.04 - imageReveal * 0.04})`,
+              filter: `blur(${(1 - imageReveal) * 26}px) saturate(${0.4 + imageReveal * 0.6})`,
+              clipPath: `inset(${(1 - imageReveal) * 10}% ${(1 - imageReveal) * 6}% round 12px)`,
+              transform: `scale(${1.08 - imageReveal * 0.08}) translateY(${(1 - imageReveal) * 26}px)`,
             }}
           />
-          <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute -inset-[120px] h-[calc(100%+240px)] w-[calc(100%+240px)]" />
         </div>
       </div>
 

@@ -7,7 +7,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger"
 gsap.registerPlugin(ScrollTrigger)
 
 const channels = [
-  ["WhatsApp", "+20 100 683 0249", "https://wa.me/201006830249?text=Hello%20Mohamed%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20discuss%20a%20project%20with%20you."],
   ["Email", "m.sallam1920@gmail.com", "mailto:m.sallam1920@gmail.com"],
   ["GitHub", "Mohamed-Sallam17", "https://github.com/Mohamed-Sallam17"],
   ["LinkedIn", "Mohamed Sallam", "https://www.linkedin.com/in/mohamed-sallam-46b3b6237"],
@@ -90,7 +89,7 @@ function Connect() {
                       a.click()
                       a.remove()
                     }}
-                    className="flex h-10 items-center gap-2 rounded-full border border-white/25 px-4 text-[11px] font-medium uppercase tracking-[0.18em] text-white transition hover:border-silver hover:bg-silver/10 cursor-pointer"
+                    className="flex h-10 items-center gap-2 rounded-full border border-white/25 px-4 text-[11px] font-medium uppercase tracking-[0.18em] text-white transition hover:border-silver hover:bg-silver/10"
                   >
                     ↓ Download
                   </button>
