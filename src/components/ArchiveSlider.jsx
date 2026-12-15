@@ -47,7 +47,7 @@ function Row({ items, reverse = false }) {
             </div>
             <div className="relative h-[210px] overflow-hidden md:h-[270px]">
               <img
-                src={item.screenshot}
+                src={item.screenshots[0]}
                 alt={`${item.title} full page screenshot`}
                 loading="lazy"
                 className="w-full transition-transform duration-[6000ms] ease-linear group-hover:-translate-y-[55%]"
