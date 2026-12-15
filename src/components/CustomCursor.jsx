@@ -18,6 +18,9 @@ function CustomCursor() {
       const link = e.target.closest?.("a, button")
       dot.style.width = scroll ? "76px" : link ? "44px" : "14px"
       dot.style.height = scroll ? "76px" : link ? "44px" : "14px"
+      // Solid white circle with black label over frames; inverted dot elsewhere
+      dot.style.mixBlendMode = scroll ? "normal" : "difference"
+      dot.style.backgroundColor = "#ffffff"
       label.style.opacity = scroll ? "1" : "0"
     }
     const loop = () => {
