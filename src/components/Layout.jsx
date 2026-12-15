@@ -6,6 +6,7 @@ import { SplitText } from "gsap/SplitText"
 import Footer from "./Footer"
 import Header from "./Header"
 import ParticleField from "./ParticleField"
+import CustomCursor from "./CustomCursor"
 import Lenis from "lenis"
 
 gsap.registerPlugin(ScrollTrigger, SplitText)
@@ -131,6 +132,7 @@ function Layout() {
   return (
     <div className="relative flex min-h-screen flex-col bg-black">
       <ParticleField />
+      <CustomCursor />
       <Header />
       <main className="relative z-10 flex-grow">
         <Outlet />

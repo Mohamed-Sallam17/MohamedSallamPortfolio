@@ -15,17 +15,18 @@ function WebsiteCard({ item }) {
           {item.title} — as delivered
         </span>
       </div>
-      <div className="relative h-[420px] overflow-hidden md:h-[520px]">
+      <div
+        data-cursor="scroll"
+        data-lenis-prevent
+        className="archive-frame relative h-[420px] overflow-y-auto overscroll-contain md:h-[520px]"
+      >
         <img
           key={active}
           src={item.screenshots[active]}
           alt={`${item.title} full page screenshot`}
           loading="lazy"
-          className="w-full transition-transform duration-[9000ms] ease-linear group-hover:[transform:translateY(calc(-100%+520px))]"
+          className="w-full"
         />
-        <span className="pointer-events-none absolute bottom-4 right-4 rounded-full border border-white/25 bg-black/55 px-4 py-1.5 text-[10px] font-medium uppercase tracking-[0.2em] text-white/80 opacity-100 transition group-hover:opacity-0">
-          Hover to scroll
-        </span>
       </div>
       {item.screenshots.length > 1 && (
         <div className="flex gap-2 overflow-x-auto border-t border-white/10 px-4 py-3">
@@ -88,7 +89,7 @@ function WebsitesPage() {
         <span className="websites-word block text-right text-[15vw] lg:text-[10vw]">Websites</span>
       </h1>
       <p className="mt-8 max-w-xl text-lg font-normal leading-relaxed text-white/55">
-        Every website preserved exactly as delivered. Hover any frame to walk through the full page.
+        Every website preserved exactly as delivered. Scroll inside any frame to walk through the full page.
       </p>
 
       <div className="mt-16 grid gap-8 md:grid-cols-2">
