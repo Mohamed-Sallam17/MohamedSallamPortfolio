@@ -1,6 +1,7 @@
 import About from "./About"
 import Hero from "./Hero"
 import SelectedWork from "./SelectedWork"
+import ArchiveSlider from "./ArchiveSlider"
 import SkillsMarquee from "./SkillsMarquee"
 
 function Home() {
@@ -10,6 +11,7 @@ function Home() {
       <About />
       <SkillsMarquee />
       <SelectedWork />
+      <ArchiveSlider />
     </>
   )
 }
