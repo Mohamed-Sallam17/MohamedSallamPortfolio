@@ -42,7 +42,7 @@ function HeroDots() {
           y: Math.random() * h,
           vx: 0, vy: 0,
           r: Math.random() * 1.5 + 0.5,
-          a: Math.random() * 0.55 + 0.22,
+          a: 1,
           tw: Math.random() * Math.PI * 2,
         }
       })
@@ -91,7 +91,7 @@ function HeroDots() {
         d.x += d.vx
         d.y += d.vy
 
-        const alpha = d.a * (0.7 + 0.3 * Math.sin(t * 1.2 + d.tw))
+        const alpha = 1
         ctx.beginPath()
         ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2)
         ctx.fillStyle = `rgba(255,255,255,${alpha})`
