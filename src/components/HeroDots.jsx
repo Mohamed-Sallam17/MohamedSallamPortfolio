@@ -9,7 +9,6 @@ function HeroDots() {
     const canvas = canvasRef.current
     if (!canvas) return
     const ctx = canvas.getContext("2d")
-    const silverRgb = getComputedStyle(document.documentElement).getPropertyValue("--silver-rgb").trim() || "199 206 218"
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     let raf
     let w = 0
@@ -26,7 +25,7 @@ function HeroDots() {
       canvas.height = h * dpr
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 
-      const COUNT = Math.min(1800, Math.floor(w * 1.6))
+      const COUNT = Math.min(2800, Math.floor(w * 2.4))
       dots = Array.from({ length: COUNT }, (_, i) => {
         // Each dot owns a slot on the circle: angle + ring band.
         const angle = (i / COUNT) * Math.PI * 2 + (Math.random() - 0.5) * 0.05
@@ -43,7 +42,7 @@ function HeroDots() {
           y: Math.random() * h,
           vx: 0, vy: 0,
           r: Math.random() * 1.5 + 0.5,
-          a: Math.random() * 0.55 + 0.22,
+          a: 1,
           tw: Math.random() * Math.PI * 2,
         }
       })
@@ -92,10 +91,10 @@ function HeroDots() {
         d.x += d.vx
         d.y += d.vy
 
-        const alpha = d.a * (0.7 + 0.3 * Math.sin(t * 1.2 + d.tw))
+        const alpha = 1
         ctx.beginPath()
         ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2)
-        ctx.fillStyle = `rgb(${silverRgb} / ${alpha})`
+        ctx.fillStyle = `rgba(255,255,255,${alpha})`
         ctx.fill()
       }
       if (!reduced) raf = requestAnimationFrame(draw)

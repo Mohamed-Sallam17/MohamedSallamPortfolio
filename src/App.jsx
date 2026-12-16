@@ -6,6 +6,7 @@ import Loader from "./components/Loader";
 
 const ProjectsPage = lazy(() => import("./components/ProjectsPage"));
 const SingleProduct = lazy(() => import("./components/SingleProduct"));
+const WebsitesPage = lazy(() => import("./components/WebsitesPage"));
 
 function App() {
   return (
@@ -19,6 +20,14 @@ function App() {
             element={
               <Suspense fallback={null}>
                 <ProjectsPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="websites"
+            element={
+              <Suspense fallback={null}>
+                <WebsitesPage />
               </Suspense>
             }
           />

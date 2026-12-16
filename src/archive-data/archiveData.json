@@ -1,0 +1,74 @@
+[
+  {
+    "id": "proj-05",
+    "title": "Rawat Al Tasmem",
+    "platform": "Wordpress",
+    "live": "https://rawataltasmem.sa/",
+    "screenshots": [
+      "/assets/projects/rawaa/fullscreenshot.webp"
+    ]
+  },
+  {
+    "id": "proj-06",
+    "title": "Ahazko",
+    "platform": "Wordpress",
+    "live": "https://ahazko.com/",
+    "screenshots": [
+      "/assets/projects/ahazko/fullscreenshot.webp"
+    ]
+  },
+  {
+    "id": "proj-04",
+    "title": "Sdr",
+    "platform": "Wordpress",
+    "live": "https://kh-sdr.com/",
+    "screenshots": [
+      "/assets/projects/sdrKhaled/fullscreenshot.webp"
+    ]
+  },
+  {
+    "id": "proj-03",
+    "title": "Tiseen Marketing Agency",
+    "platform": "Wordpress",
+    "live": "https://tiseen.com/",
+    "screenshots": [
+      "/assets/projects/tiseen/fullscreenshot.webp"
+    ]
+  },
+  {
+    "id": "proj-10",
+    "title": "Ishraq Family Consultations",
+    "platform": "Wordpress",
+    "live": "https://ishraqconsult.com/",
+    "screenshots": [
+      "/assets/projects/ishraq/fullscreenshot.webp"
+    ]
+  },
+  {
+    "id": "proj-8",
+    "title": "Mahmosah",
+    "platform": "Salla",
+    "live": "https://mahmosah.com/",
+    "screenshots": [
+      "/assets/projects/mahmosah/fullscreenshot.webp"
+    ]
+  },
+  {
+    "id": "proj-07",
+    "title": "Flamingo Restaurant",
+    "platform": "Wordpress",
+    "live": "https://flamingo-sa.com/",
+    "screenshots": [
+      "/assets/projects/flamingo/fullscreenshot.webp"
+    ]
+  },
+  {
+    "id": "proj-09",
+    "title": "Happiness Gate Nursery",
+    "platform": "Wordpress",
+    "live": "https://happinessgate22.com/",
+    "screenshots": [
+      "/assets/projects/hapinessGate/fullscreenshot.webp"
+    ]
+  }
+]

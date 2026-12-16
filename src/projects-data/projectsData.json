@@ -32,7 +32,7 @@
     "category": "wordpress",
     "screenshot": "/assets/projects/imdad/fullscreenshot.webp",
     "profileImage": "/assets/projects/imdad/fullscreenshot.webp",
-    "image": "/assets/product-img.png",
+    "image": "/assets/product-img.webp",
     "imgAlt": "Imdaad Marketing Agency website",
     "description": "Modern WordPress website for a marketing agency.",
     "tags": [
@@ -51,18 +51,18 @@
         "بوابة دفع متكاملة"
       ],
       "screenshots": [
-        "/assets/projects/imdad/results.png",
-        "/assets/projects/imdad/creative.png",
-        "/assets/projects/imdad/know.png",
-        "/assets/projects/imdad/vision.png",
-        "/assets/projects/imdad/logos-sliders.png",
-        "/assets/projects/imdad/FAQ.png",
-        "/assets/projects/imdad/results.png",
-        "/assets/projects/imdad/services.png",
-        "/assets/projects/imdad/Screenshot_44.png",
-        "/assets/projects/imdad/Screenshot_45.png",
-        "/assets/projects/imdad/Testemonials.png",
-        "/assets/projects/imdad/footer.png"
+        "/assets/projects/imdad/results.webp",
+        "/assets/projects/imdad/creative.webp",
+        "/assets/projects/imdad/know.webp",
+        "/assets/projects/imdad/vision.webp",
+        "/assets/projects/imdad/logos-sliders.webp",
+        "/assets/projects/imdad/FAQ.webp",
+        "/assets/projects/imdad/results.webp",
+        "/assets/projects/imdad/services.webp",
+        "/assets/projects/imdad/Screenshot_44.webp",
+        "/assets/projects/imdad/Screenshot_45.webp",
+        "/assets/projects/imdad/Testemonials.webp",
+        "/assets/projects/imdad/footer.webp"
       ],
       "videoUrl": ""
     },
@@ -76,10 +76,10 @@
     "id": "proj-05",
     "title": "Rawat Al Tasmem — Engineering Contracting",
     "category": "wordpress",
-    "screenshot": "/assets/projects/rawaa/fullscreenshot.png",
-    "profileImage": "/assets/projects/rawaa/fullscreenshot.png",
+    "screenshot": "/assets/projects/rawaa/fullscreenshot.webp",
+    "profileImage": "/assets/projects/rawaa/fullscreenshot.webp",
     "description": "Professional WordPress website for engineering and construction services.",
-    "image": "/assets/product-img.png",
+    "image": "/assets/product-img.webp",
     "imgAlt": "Rawat Al Tasmem engineering contracting website",
     "tags": [
       "WordPress",
@@ -97,13 +97,13 @@
         "بوابة دفع متكاملة"
       ],
       "screenshots": [
-        "/assets/projects/rawaa/hero.png",
-        "/assets/projects/rawaa/about-us.png",
-        "/assets/projects/rawaa/practice.png",
-        "/assets/projects/rawaa/programes.png",
-        "/assets/projects/rawaa/weekly.png",
-        "/assets/projects/rawaa/testemonials.png",
-        "/assets/projects/rawaa/Address.png"
+        "/assets/projects/rawaa/hero.webp",
+        "/assets/projects/rawaa/about-us.webp",
+        "/assets/projects/rawaa/practice.webp",
+        "/assets/projects/rawaa/programes.webp",
+        "/assets/projects/rawaa/weekly.webp",
+        "/assets/projects/rawaa/testemonials.webp",
+        "/assets/projects/rawaa/Address.webp"
       ],
       "videoUrl": ""
     },
@@ -116,10 +116,10 @@
     "id": "proj-06",
     "title": "Ahazko — Construction & Logistics",
     "category": "wordpress",
-    "screenshot": "/assets/projects/ahazko/fullscreenshot.png",
-    "profileImage": "/assets/projects/ahazko/fullscreenshot.png",
+    "screenshot": "/assets/projects/ahazko/fullscreenshot.webp",
+    "profileImage": "/assets/projects/ahazko/fullscreenshot.webp",
     "description": "Integrated corporate services website for global markets.",
-    "image": "/assets/product-img.png",
+    "image": "/assets/product-img.webp",
     "imgAlt": "Ahazko construction and logistics website",
     "tags": [
       "WordPress",
@@ -135,13 +135,13 @@
         "بوابة دفع متكاملة"
       ],
       "screenshots": [
-        "/assets/projects/ahazko/hero.png",
-        "/assets/projects/ahazko/about-us.png",
-        "/assets/projects/ahazko/practice.png",
-        "/assets/projects/ahazko/programes.png",
-        "/assets/projects/ahazko/weekly.png",
-        "/assets/projects/ahazko/testemonials.png",
-        "/assets/projects/ahazko/Address.png"
+        "/assets/projects/ahazko/hero.webp",
+        "/assets/projects/ahazko/about-us.webp",
+        "/assets/projects/ahazko/practice.webp",
+        "/assets/projects/ahazko/programes.webp",
+        "/assets/projects/ahazko/weekly.webp",
+        "/assets/projects/ahazko/testemonials.webp",
+        "/assets/projects/ahazko/Address.webp"
       ],
       "videoUrl": ""
     },
@@ -154,10 +154,10 @@
     "id": "proj-04",
     "title": "Sdr — WooCommerce Store",
     "category": "wordpress",
-    "screenshot": "/assets/projects/sdrKhaled/fullscreenshot.png",
-    "profileImage": "/assets/projects/sdrKhaled/fullscreenshot.png",
+    "screenshot": "/assets/projects/sdrKhaled/fullscreenshot.webp",
+    "profileImage": "/assets/projects/sdrKhaled/fullscreenshot.webp",
     "description": "WooCommerce e-commerce store with a Saudi-inspired identity for sidr products.",
-    "image": "/assets/product-img.png",
+    "image": "/assets/product-img.webp",
     "imgAlt": "Sdr WooCommerce e-commerce store",
     "tags": [
       "WooCommerce",
@@ -176,13 +176,13 @@
         "بوابة دفع متكاملة"
       ],
       "screenshots": [
-        "/assets/projects/sdrKhaled/hero.png",
-        "/assets/projects/sdrKhaled/about-us.png",
-        "/assets/projects/sdrKhaled/practice.png",
-        "/assets/projects/sdrKhaled/programes.png",
-        "/assets/projects/sdrKhaled/weekly.png",
-        "/assets/projects/sdrKhaled/testemonials.png",
-        "/assets/projects/sdrKhaled/Address.png"
+        "/assets/projects/sdrKhaled/hero.webp",
+        "/assets/projects/sdrKhaled/about-us.webp",
+        "/assets/projects/sdrKhaled/practice.webp",
+        "/assets/projects/sdrKhaled/programes.webp",
+        "/assets/projects/sdrKhaled/weekly.webp",
+        "/assets/projects/sdrKhaled/testemonials.webp",
+        "/assets/projects/sdrKhaled/Address.webp"
       ],
       "videoUrl": ""
     },
@@ -197,7 +197,7 @@
     "category": "wordpress",
     "screenshot": "/assets/projects/tiseen/fullscreenshot.webp",
     "profileImage": "/assets/projects/tiseen/fullscreenshot.webp",
-    "image": "/assets/product-img.png",
+    "image": "/assets/product-img.webp",
     "imgAlt": "Tiseen Marketing Agency website",
     "description": "Professional WordPress website for a marketing agency.",
     "tags": [
@@ -216,7 +216,7 @@
         "بوابة دفع متكاملة"
       ],
       "screenshots": [
-        "/assets/alfanaa/hero.png"
+        "/assets/alfanaa/hero.webp"
       ],
       "videoUrl": ""
     },
@@ -231,7 +231,7 @@
     "category": "wordpress",
     "profileImage": "/assets/projects/ishraq/fullscreenshot.webp",
     "screenshot": "/assets/projects/ishraq/fullscreenshot.webp",
-    "image": "/assets/product-img.png",
+    "image": "/assets/product-img.webp",
     "imgAlt": "Ishraq Family Consultations platform",
     "description": "Professional consultancy platform for family guidance and counseling services.",
     "tags": [
@@ -248,11 +248,11 @@
         "بوابة دفع متكاملة"
       ],
       "screenshots": [
-        "/assets/projects/alfanaa/banner.png",
-        "/assets/projects/alfanaa/categories.png",
-        "/assets/projects/alfanaa/gallery.png",
-        "/assets/projects/alfanaa/newsletter.png",
-        "/assets/projects/alfanaa/Screenshot_36.png"
+        "/assets/projects/alfanaa/banner.webp",
+        "/assets/projects/alfanaa/categories.webp",
+        "/assets/projects/alfanaa/gallery.webp",
+        "/assets/projects/alfanaa/newsletter.webp",
+        "/assets/projects/alfanaa/Screenshot_36.webp"
       ],
       "videoUrl": ""
     },
@@ -265,10 +265,10 @@
     "id": "proj-8",
     "title": "Mahmosah — Salla Store",
     "category": "salla-zid",
-    "screenshot": "/assets/projects/mahmosah/fullscreenshot.png",
-    "profileImage": "/assets/projects/mahmosah/fullscreenshot.png",
+    "screenshot": "/assets/projects/mahmosah/fullscreenshot.webp",
+    "profileImage": "/assets/projects/mahmosah/fullscreenshot.webp",
     "description": "Salla e-commerce store for traditional roasted dairy and grain products, customised with CSS and JavaScript.",
-    "image": "/assets/product-img.png",
+    "image": "/assets/product-img.webp",
     "imgAlt": "Mahmosah Salla e-commerce store",
     "tags": [
       "Salla",
@@ -285,13 +285,13 @@
         "بوابة دفع متكاملة"
       ],
       "screenshots": [
-        "/assets/projects/mahmosah/hero.png",
-        "/assets/projects/mahmosah/about-us.png",
-        "/assets/projects/mahmosah/practice.png",
-        "/assets/projects/mahmosah/programes.png",
-        "/assets/projects/mahmosah/weekly.png",
-        "/assets/projects/mahmosah/testemonials.png",
-        "/assets/projects/mahmosah/Address.png"
+        "/assets/projects/mahmosah/hero.webp",
+        "/assets/projects/mahmosah/about-us.webp",
+        "/assets/projects/mahmosah/practice.webp",
+        "/assets/projects/mahmosah/programes.webp",
+        "/assets/projects/mahmosah/weekly.webp",
+        "/assets/projects/mahmosah/testemonials.webp",
+        "/assets/projects/mahmosah/Address.webp"
       ],
       "videoUrl": ""
     },
@@ -304,10 +304,10 @@
     "id": "proj-07",
     "title": "Flamingo Restaurant",
     "category": "wordpress",
-    "screenshot": "/assets/projects/flamingo/fullscreenshot.png",
-    "profileImage": "/assets/projects/flamingo/fullscreenshot.png",
+    "screenshot": "/assets/projects/flamingo/fullscreenshot.webp",
+    "profileImage": "/assets/projects/flamingo/fullscreenshot.webp",
     "description": "Modern website for a Saudi grilled food restaurant.",
-    "image": "/assets/product-img.png",
+    "image": "/assets/product-img.webp",
     "imgAlt": "Flamingo Saudi restaurant website",
     "tags": [
       "WordPress",
@@ -325,13 +325,13 @@
         "بوابة دفع متكاملة"
       ],
       "screenshots": [
-        "/assets/projects/flamingo/hero.png",
-        "/assets/projects/flamingo/about-us.png",
-        "/assets/projects/flamingo/practice.png",
-        "/assets/projects/flamingo/programes.png",
-        "/assets/projects/flamingo/weekly.png",
-        "/assets/projects/flamingo/testemonials.png",
-        "/assets/projects/flamingo/Address.png"
+        "/assets/projects/flamingo/hero.webp",
+        "/assets/projects/flamingo/about-us.webp",
+        "/assets/projects/flamingo/practice.webp",
+        "/assets/projects/flamingo/programes.webp",
+        "/assets/projects/flamingo/weekly.webp",
+        "/assets/projects/flamingo/testemonials.webp",
+        "/assets/projects/flamingo/Address.webp"
       ],
       "videoUrl": ""
     },
@@ -347,7 +347,7 @@
     "screenshot": "/assets/projects/hapinessGate/fullscreenshot.webp",
     "profileImage": "/assets/projects/hapinessGate/fullscreenshot.webp",
     "description": "Friendly and engaging website for a children's nursery.",
-    "image": "/assets/product-img.png",
+    "image": "/assets/product-img.webp",
     "imgAlt": "Happiness Gate children's nursery website",
     "tags": [
       "WordPress",
@@ -363,13 +363,13 @@
         "بوابة دفع متكاملة"
       ],
       "screenshots": [
-        "/assets/projects/hapinessGate/hero.png",
-        "/assets/projects/hapinessGate/about-us.png",
-        "/assets/projects/hapinessGate/practice.png",
-        "/assets/projects/hapinessGate/programes.png",
-        "/assets/projects/hapinessGate/weekly.png",
-        "/assets/projects/hapinessGate/testemonials.png",
-        "/assets/projects/hapinessGate/Address.png"
+        "/assets/projects/hapinessGate/hero.webp",
+        "/assets/projects/hapinessGate/about-us.webp",
+        "/assets/projects/hapinessGate/practice.webp",
+        "/assets/projects/hapinessGate/programes.webp",
+        "/assets/projects/hapinessGate/weekly.webp",
+        "/assets/projects/hapinessGate/testemonials.webp",
+        "/assets/projects/hapinessGate/Address.webp"
       ],
       "videoUrl": ""
     },
@@ -383,8 +383,8 @@
     "title": "Loksy E-Commerce App",
     "slug": "Loksy E-Commerce App",
     "category": "react-next",
-    "profileImage": "/assets/projects/loksy/mokup.png",
-    "image": "/assets/projects/loksy/mokup.png",
+    "profileImage": "/assets/projects/loksy/mokup.webp",
+    "image": "/assets/projects/loksy/mokup.webp",
     "imgAlt": "Loksy React e-commerce app",
     "description": "Modern ecommerce platform with Redux Toolkit, responsive UI and payment integration",
     "tags": [

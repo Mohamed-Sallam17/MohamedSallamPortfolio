@@ -40,10 +40,9 @@ function Loader() {
     const letters = []
     // All letters start falling from the first second, scattered randomly
     // across the width at different heights so they rain down in a pile.
-    const shuffled = NAME.split("").sort(() => Math.random() - 0.5)
-    shuffled.forEach((ch) => {
-      const x = size * 0.6 + Math.random() * (w - size * 1.2)
-      const y = -Math.random() * h * 0.55 - size * 0.4
+    NAME.split("").forEach((ch, i) => {
+      const x = w / 2 + (i - (NAME.length - 1) / 2) * (size * 0.66)
+      const y = -size - i * 34
       const body = Matter.Bodies.rectangle(x, y, size * 0.72, size * 0.95, {
         restitution: 0.42,
         friction: 0.6,
@@ -58,7 +57,7 @@ function Loader() {
 
     let raf
     const started = performance.now()
-    const DURATION = 3800
+    const DURATION = 2600
     const draw = (now) => {
       Matter.Engine.update(engine, 1000 / 60)
       ctx.clearRect(0, 0, w, h)

@@ -133,3 +133,11 @@ html.motion-off .skills-marquee { animation-play-state: paused; }
 .menu-link:nth-child(3) { animation-delay: 0.28s; }
 .menu-link:nth-child(4) { animation-delay: 0.36s; }
 @media (prefers-reduced-motion: reduce) { .menu-overlay, .menu-link { animation: none; } }
+
+/* Custom dot cursor (desktop only) */
+@media (pointer: fine) {
+  html.custom-cursor, html.custom-cursor a, html.custom-cursor button { cursor: none; }
+}
+/* Archive frames scroll with the wheel, scrollbar hidden */
+.archive-frame { scrollbar-width: none; }
+.archive-frame::-webkit-scrollbar { display: none; }
