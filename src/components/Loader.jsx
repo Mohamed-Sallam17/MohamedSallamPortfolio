@@ -125,7 +125,7 @@ function Loader() {
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" aria-hidden="true" />
       <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-center">
         <p className="text-6xl font-semibold tabular-nums tracking-tight text-white md:text-7xl">
-          {progress}<span className="text-silver">%</span>
+          {progress}<span>%</span>
         </p>
         <p className="mt-3 text-[11px] font-medium uppercase tracking-[0.45em] text-white/45">
           Loading

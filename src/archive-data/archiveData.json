@@ -95,5 +95,14 @@
     "screenshots": [
       "/assets/projects/hapinessGate/fullscreenshot.webp"
     ]
+  },
+  {
+    "id": "proj-16",
+    "title": "FuelUp For Supplements",
+    "platform": "Salla",
+    "live": "https://fuelupstore.com/",
+    "screenshots": [
+      "/assets/projects/fuel/fullscreenshot.webp"
+    ]
   }
 ]
