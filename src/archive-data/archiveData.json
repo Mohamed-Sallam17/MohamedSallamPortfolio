@@ -1,5 +1,30 @@
 [
   {
+    "id": "proj-wameed",
+    "title": "Wameed Marketing Agency",
+    "platform": "Wordpress",
+    "screenshots": [
+      "https://mohamed-sallam.me/assets/projects/wameed/fullscreenshot.webp"
+    ]
+  },
+  {
+    "id": "proj-02",
+    "title": "Imdaad Marketing Agency",
+    "platform": "Wordpress",
+    "screenshots": [
+      "/assets/projects/imdad/fullscreenshot.webp"
+    ]
+  },
+  {
+    "id": "proj-zuno",
+    "title": "Zuno",
+    "platform": "Zid",
+    "live": "https://zuno-sa.com/",
+    "screenshots": [
+      "/assets/projects/zuno/fullscreenshot.webp"
+    ]
+  },
+  {
     "id": "proj-05",
     "title": "Rawat Al Tasmem",
     "platform": "Wordpress",
@@ -70,51 +95,5 @@
     "screenshots": [
       "/assets/projects/hapinessGate/fullscreenshot.webp"
     ]
-  },
-    {
-    "id": "proj-10",
-    "title": "Highway Deals",
-    "platform": "Wordpress",
-    "live": "",
-    "screenshots": [
-      "/assets/projects/highway/fullscreenshot.webp"
-    ]
-  },
-    {
-    "id": "proj-11",
-    "title": "Al Raqi Transportation",
-    "platform": "Wordpress",
-    "live": "https://raqiroyal.com",
-    "screenshots": [
-      "/assets/projects/raqi/fullscreenshot.webp"
-    ]
-  },
-    {
-    "id": "proj-12",
-    "title": "Sola Flower Store",
-    "platform": "Salla",
-    "live": "https://sola-uniqueness.com/",
-    "screenshots": [
-      "/assets/projects/sola/fullscreenshot.webp"
-    ]
-  },
-    {
-    "id": "proj-13",
-    "title": "Hamsa Fashion Store",
-    "platform": "Wordpress",
-    "live": "https://hamsa-om.com/",
-    "screenshots": [
-      "/assets/projects/hamsa/fullscreenshot.webp"
-    ]
-  },
-    {
-    "id": "proj-14",
-    "title": "AWJ Perfumes",
-    "platform": "Wordpress",
-    "live": "https://awj-perfumes.com",
-    "screenshots": [
-      "/assets/projects/awj/fullscreenshot.webp"
-    ]
   }
-
 ]
