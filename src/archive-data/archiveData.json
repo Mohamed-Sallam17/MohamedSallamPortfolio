@@ -1,5 +1,21 @@
 [
   {
+    "id": "proj-wameed",
+    "title": "Wameed Marketing Agency",
+    "platform": "Wordpress",
+    "screenshots": [
+      "https://mohamed-sallam.me/assets/projects/wameed/fullscreenshot.webp"
+    ]
+  },
+  {
+    "id": "proj-02",
+    "title": "Imdaad Marketing Agency",
+    "platform": "Wordpress",
+    "screenshots": [
+      "/assets/projects/imdad/fullscreenshot.webp"
+    ]
+  },
+  {
     "id": "proj-05",
     "title": "Rawat Al Tasmem",
     "platform": "Wordpress",
