@@ -16,6 +16,15 @@
     ]
   },
   {
+    "id": "proj-zuno",
+    "title": "Zuno",
+    "platform": "Zid",
+    "live": "https://zuno-sa.com/",
+    "screenshots": [
+      "/assets/projects/zuno/fullscreenshot.webp"
+    ]
+  },
+  {
     "id": "proj-05",
     "title": "Rawat Al Tasmem",
     "platform": "Wordpress",
