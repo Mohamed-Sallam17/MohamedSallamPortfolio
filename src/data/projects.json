@@ -1,0 +1,607 @@
+{
+  "projects": [
+    {
+      "slug": "wameed-agency",
+      "title": "Wameed Agency",
+      "titleAr": "وميض",
+      "platform": "WordPress",
+      "type": "Marketing agency website",
+      "featured": true,
+      "featuredOrder": 1,
+      "order": 1,
+      "summary": "The website of the marketing agency I work with. Dark, glassy and full of motion.",
+      "features": [
+        "Custom WordPress theme",
+        "GSAP scroll animation",
+        "Services, work and coverage sections"
+      ],
+      "stack": [
+        "WordPress",
+        "React",
+        "GSAP"
+      ],
+      "colors": {
+        "background": "#6B3DF0",
+        "text": "#FFFFFF"
+      },
+      "images": {
+        "full": "/projects/wameed.webp",
+        "strip": "/projects/wameed-strip.webp",
+        "texture": "/projects/wameed-tex.webp",
+        "width": 1440,
+        "height": 6319
+      },
+      "link": {
+        "url": null,
+        "show": false
+      }
+    },
+    {
+      "slug": "imdaad",
+      "title": "Imdaad",
+      "titleAr": "إمداد",
+      "platform": "WordPress",
+      "type": "Marketing agency website",
+      "featured": true,
+      "featuredOrder": 2,
+      "order": 2,
+      "summary": "A marketing agency website drawn in green light.",
+      "features": [
+        "Expanding services accordion",
+        "Coverage map of the region",
+        "Newsletter and contact forms"
+      ],
+      "stack": [
+        "WordPress",
+        "Elementor",
+        "JavaScript"
+      ],
+      "colors": {
+        "background": "#0B6B2E",
+        "text": "#FFFFFF"
+      },
+      "images": {
+        "full": "/projects/imdaad.webp",
+        "strip": "/projects/imdaad-strip.webp",
+        "texture": "/projects/imdaad-tex.webp",
+        "width": 1332,
+        "height": 8000
+      },
+      "link": {
+        "url": null,
+        "show": false
+      }
+    },
+    {
+      "slug": "tiseen",
+      "title": "Tiseen",
+      "titleAr": "تسعين",
+      "platform": "WordPress",
+      "type": "Marketing agency website",
+      "featured": false,
+      "featuredOrder": null,
+      "order": 3,
+      "summary": "A marketing agency with a sharp, light and very bold identity.",
+      "features": [
+        "Services as a raised card set",
+        "Client reviews slider",
+        "WhatsApp project start"
+      ],
+      "stack": [
+        "WordPress",
+        "Elementor",
+        "JavaScript"
+      ],
+      "colors": {
+        "background": "#C6FF33",
+        "text": "#14110B"
+      },
+      "images": {
+        "full": "/projects/tiseen.webp",
+        "strip": "/projects/tiseen-strip.webp",
+        "texture": "/projects/tiseen-tex.webp",
+        "width": 1440,
+        "height": 4775
+      },
+      "link": {
+        "url": null,
+        "show": false
+      }
+    },
+    {
+      "slug": "rawat-al-tasmem",
+      "title": "Rawat Al Tasmem",
+      "titleAr": "",
+      "platform": "WordPress",
+      "type": "Engineering contracting website",
+      "featured": true,
+      "featuredOrder": 3,
+      "order": 4,
+      "summary": "A contracting company in Dammam, in Arabic and English, with its services, projects and certificates.",
+      "features": [
+        "Two languages",
+        "Services slider and partners wall",
+        "Company profile and certificates"
+      ],
+      "stack": [
+        "WordPress",
+        "Elementor"
+      ],
+      "colors": {
+        "background": "#A30D14",
+        "text": "#FFFFFF"
+      },
+      "images": {
+        "full": "/projects/rawat.webp",
+        "strip": "/projects/rawat-strip.webp",
+        "texture": "/projects/rawat-tex.webp",
+        "width": 1440,
+        "height": 5482
+      },
+      "link": {
+        "url": null,
+        "show": false
+      }
+    },
+    {
+      "slug": "high-way",
+      "title": "High Way",
+      "titleAr": "",
+      "platform": "WordPress",
+      "type": "Offers and coupons app landing page",
+      "featured": false,
+      "featuredOrder": null,
+      "order": 5,
+      "summary": "A landing page for an app that puts nearby offers on a map.",
+      "features": [
+        "Three-step explainer",
+        "Merchant pricing plans",
+        "App tour and FAQ"
+      ],
+      "stack": [
+        "WordPress",
+        "Elementor"
+      ],
+      "colors": {
+        "background": "#5B22D6",
+        "text": "#FFFFFF"
+      },
+      "images": {
+        "full": "/projects/highway.webp",
+        "strip": "/projects/highway-strip.webp",
+        "texture": "/projects/highway-tex.webp",
+        "width": 1440,
+        "height": 4861
+      },
+      "link": {
+        "url": null,
+        "show": false
+      }
+    },
+    {
+      "slug": "fuel-up",
+      "title": "Fuel Up",
+      "titleAr": "",
+      "platform": "Salla",
+      "type": "Online supplements store",
+      "featured": true,
+      "featuredOrder": 5,
+      "order": 6,
+      "summary": "A supplements store with a big catalogue, so the home page lets you shop by goal, category or brand.",
+      "features": [
+        "Shop by goal, category and brand",
+        "Product sliders for each category",
+        "Branch map and customer reviews"
+      ],
+      "stack": [
+        "Salla",
+        "Twig",
+        "JavaScript"
+      ],
+      "colors": {
+        "background": "#FFE81A",
+        "text": "#111111"
+      },
+      "images": {
+        "full": "/projects/fuelup.webp",
+        "strip": "/projects/fuelup-strip.webp",
+        "texture": "/projects/fuelup-tex.webp",
+        "width": 1050,
+        "height": 8000
+      },
+      "link": {
+        "url": null,
+        "show": false
+      }
+    },
+    {
+      "slug": "sdr-khaled",
+      "title": "Sdr Khaled",
+      "titleAr": "سدر خالد",
+      "platform": "WordPress",
+      "type": "Online sdr and henna store",
+      "featured": true,
+      "featuredOrder": 4,
+      "order": 7,
+      "summary": "A store for Yemeni sdr and henna. The page tells the story of the tree before it shows the price.",
+      "features": [
+        "WooCommerce product catalogue",
+        "Illustrated hero and brand story",
+        "Contact form and WhatsApp ordering"
+      ],
+      "stack": [
+        "WordPress",
+        "Elementor",
+        "WooCommerce"
+      ],
+      "colors": {
+        "background": "#23331F",
+        "text": "#FFFFFF"
+      },
+      "images": {
+        "full": "/projects/sdr.webp",
+        "strip": "/projects/sdr-strip.webp",
+        "texture": "/projects/sdr-tex.webp",
+        "width": 1440,
+        "height": 4762
+      },
+      "link": {
+        "url": null,
+        "show": false
+      }
+    },
+    {
+      "slug": "awj-perfumes",
+      "title": "Awj Perfumes",
+      "titleAr": "أوج للعطور",
+      "platform": "WordPress",
+      "type": "Online perfume store",
+      "featured": false,
+      "featuredOrder": null,
+      "order": 8,
+      "summary": "Four oriental perfumes, one long page. Every banner leads straight to the bottle.",
+      "features": [
+        "Offer banners and product grid",
+        "Brand story with key figures",
+        "FAQ and policy pages"
+      ],
+      "stack": [
+        "WordPress",
+        "WooCommerce"
+      ],
+      "colors": {
+        "background": "#F2DDBF",
+        "text": "#2E1503"
+      },
+      "images": {
+        "full": "/projects/awj.webp",
+        "strip": "/projects/awj-strip.webp",
+        "texture": "/projects/awj-tex.webp",
+        "width": 1440,
+        "height": 5456
+      },
+      "link": {
+        "url": null,
+        "show": false
+      }
+    },
+    {
+      "slug": "ahazko",
+      "title": "Ahazko",
+      "titleAr": "أهازكو",
+      "platform": "WordPress",
+      "type": "Construction and logistics website",
+      "featured": false,
+      "featuredOrder": null,
+      "order": 9,
+      "summary": "A commercial group working across Saudi Arabia, China and the UAE.",
+      "features": [
+        "Two languages",
+        "Offices switcher with map",
+        "Six service pages"
+      ],
+      "stack": [
+        "WordPress",
+        "Elementor"
+      ],
+      "colors": {
+        "background": "#1E88B0",
+        "text": "#FFFFFF"
+      },
+      "images": {
+        "full": "/projects/ahazko.webp",
+        "strip": "/projects/ahazko-strip.webp",
+        "texture": "/projects/ahazko-tex.webp",
+        "width": 1440,
+        "height": 6965
+      },
+      "link": {
+        "url": null,
+        "show": false
+      }
+    },
+    {
+      "slug": "ishraq",
+      "title": "Ishraq",
+      "titleAr": "إشراق",
+      "platform": "WordPress",
+      "type": "Family consultations website",
+      "featured": false,
+      "featuredOrder": null,
+      "order": 10,
+      "summary": "Family counselling, presented calmly and with care for privacy.",
+      "features": [
+        "Service booking",
+        "Home visit programme page",
+        "Articles section"
+      ],
+      "stack": [
+        "WordPress",
+        "Elementor"
+      ],
+      "colors": {
+        "background": "#B4957A",
+        "text": "#2A1C10"
+      },
+      "images": {
+        "full": "/projects/ishraq.webp",
+        "strip": "/projects/ishraq-strip.webp",
+        "texture": "/projects/ishraq-tex.webp",
+        "width": 1440,
+        "height": 3986
+      },
+      "link": {
+        "url": null,
+        "show": false
+      }
+    },
+    {
+      "slug": "al-raqi-transfers",
+      "title": "Al Raqi Transfers",
+      "titleAr": "التوصيل الراقي",
+      "platform": "WordPress",
+      "type": "Private transfer booking website",
+      "featured": false,
+      "featuredOrder": null,
+      "order": 11,
+      "summary": "Private transfers between Jeddah airport, Makkah and Madinah.",
+      "features": [
+        "Trip booking form in the hero",
+        "Fleet and routes catalogue",
+        "Four-step booking guide"
+      ],
+      "stack": [
+        "WordPress",
+        "WooCommerce"
+      ],
+      "colors": {
+        "background": "#E0A85A",
+        "text": "#17130A"
+      },
+      "images": {
+        "full": "/projects/raqi.webp",
+        "strip": "/projects/raqi-strip.webp",
+        "texture": "/projects/raqi-tex.webp",
+        "width": 1440,
+        "height": 7564
+      },
+      "link": {
+        "url": null,
+        "show": false
+      }
+    },
+    {
+      "slug": "flamingo",
+      "title": "Flamingo",
+      "titleAr": "فلامنجو",
+      "platform": "WordPress",
+      "type": "Restaurant website and menu",
+      "featured": false,
+      "featuredOrder": null,
+      "order": 12,
+      "summary": "A grill house serving since 1999, with its menu front and centre.",
+      "features": [
+        "Online menu with cart",
+        "Category shortcuts",
+        "Branches and phone numbers"
+      ],
+      "stack": [
+        "WordPress",
+        "WooCommerce"
+      ],
+      "colors": {
+        "background": "#FFB91D",
+        "text": "#17130A"
+      },
+      "images": {
+        "full": "/projects/flamingo.webp",
+        "strip": "/projects/flamingo-strip.webp",
+        "texture": "/projects/flamingo-tex.webp",
+        "width": 1440,
+        "height": 4569
+      },
+      "link": {
+        "url": null,
+        "show": false
+      }
+    },
+    {
+      "slug": "sola",
+      "title": "Sola",
+      "titleAr": "",
+      "platform": "Salla",
+      "type": "Online flowers and gifts store",
+      "featured": false,
+      "featuredOrder": null,
+      "order": 13,
+      "summary": "Flower boxes and gifts. Three collections, soft colours and a short way to checkout.",
+      "features": [
+        "Three signature collections",
+        "Moving offers strip",
+        "Reviews and FAQ"
+      ],
+      "stack": [
+        "Salla",
+        "Twig",
+        "CSS"
+      ],
+      "colors": {
+        "background": "#F0B9C6",
+        "text": "#4A1024"
+      },
+      "images": {
+        "full": "/projects/sola.webp",
+        "strip": "/projects/sola-strip.webp",
+        "texture": "/projects/sola-tex.webp",
+        "width": 1440,
+        "height": 4184
+      },
+      "link": {
+        "url": null,
+        "show": false
+      }
+    },
+    {
+      "slug": "zuno",
+      "title": "Zuno",
+      "titleAr": "",
+      "platform": "Zid",
+      "type": "Online hoodies and streetwear store",
+      "featured": false,
+      "featuredOrder": null,
+      "order": 14,
+      "summary": "Hoodies and streetwear, with matching sets and custom prints.",
+      "features": [
+        "Custom design request",
+        "Product carousel with options",
+        "Look-book gallery"
+      ],
+      "stack": [
+        "Zid",
+        "CSS",
+        "JavaScript"
+      ],
+      "colors": {
+        "background": "#C8A25A",
+        "text": "#17130A"
+      },
+      "images": {
+        "full": "/projects/zuno.webp",
+        "strip": "/projects/zuno-strip.webp",
+        "texture": "/projects/zuno-tex.webp",
+        "width": 1440,
+        "height": 4011
+      },
+      "link": {
+        "url": null,
+        "show": false
+      }
+    },
+    {
+      "slug": "mahmosah",
+      "title": "Mahmosah",
+      "titleAr": "محموسة",
+      "platform": "Salla",
+      "type": "Online dessert ingredients store",
+      "featured": false,
+      "featuredOrder": null,
+      "order": 15,
+      "summary": "Roasted milk and semolina for desserts, sold with recipes and bundles.",
+      "features": [
+        "Bundles and seasonal offers",
+        "Recipe gallery",
+        "Category cards"
+      ],
+      "stack": [
+        "Salla",
+        "Twig",
+        "CSS"
+      ],
+      "colors": {
+        "background": "#5A2413",
+        "text": "#FFFFFF"
+      },
+      "images": {
+        "full": "/projects/mahmosah.webp",
+        "strip": "/projects/mahmosah-strip.webp",
+        "texture": "/projects/mahmosah-tex.webp",
+        "width": 1440,
+        "height": 5462
+      },
+      "link": {
+        "url": null,
+        "show": false
+      }
+    },
+    {
+      "slug": "hamsa",
+      "title": "Hamsa",
+      "titleAr": "همسة",
+      "platform": "WordPress",
+      "type": "Online women’s fashion and beauty store",
+      "featured": false,
+      "featuredOrder": null,
+      "order": 16,
+      "summary": "Fabrics, make-up, skincare and incense for women in Oman.",
+      "features": [
+        "Five product categories",
+        "New arrivals and picks",
+        "Brand story section"
+      ],
+      "stack": [
+        "WordPress",
+        "WooCommerce"
+      ],
+      "colors": {
+        "background": "#561223",
+        "text": "#FFFFFF"
+      },
+      "images": {
+        "full": "/projects/hamsa.webp",
+        "strip": "/projects/hamsa-strip.webp",
+        "texture": "/projects/hamsa-tex.webp",
+        "width": 1440,
+        "height": 3903
+      },
+      "link": {
+        "url": null,
+        "show": false
+      }
+    },
+    {
+      "slug": "happiness-gate",
+      "title": "Happiness Gate",
+      "titleAr": "بوابة السعادة",
+      "platform": "WordPress",
+      "type": "Nursery and kids activities website",
+      "featured": false,
+      "featuredOrder": null,
+      "order": 17,
+      "summary": "A children’s learning and play centre in Jubail.",
+      "features": [
+        "Programmes and weekly activity",
+        "Activities gallery",
+        "Registration and location map"
+      ],
+      "stack": [
+        "WordPress",
+        "Elementor"
+      ],
+      "colors": {
+        "background": "#9BD0F2",
+        "text": "#4B1A5E"
+      },
+      "images": {
+        "full": "/projects/happinessgate.webp",
+        "strip": "/projects/happinessgate-strip.webp",
+        "texture": "/projects/happinessgate-tex.webp",
+        "width": 1440,
+        "height": 4271
+      },
+      "link": {
+        "url": null,
+        "show": false
+      }
+    }
+  ]
+}

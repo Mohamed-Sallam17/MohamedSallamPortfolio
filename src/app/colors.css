@@ -1,0 +1,12 @@
+/* ============================================================
+   SITE COLOURS. Change them here and the whole site follows:
+   text, buttons, borders, drawings, the mouse and the browser bar.
+   ============================================================ */
+:root {
+  --color-bg: #000000;        /* page background */
+  --color-accent: #f97300;    /* buttons, active words, details. The yellow was #ffbe0b */
+  --color-on-accent: #000000; /* text on top of the accent */
+  --color-text: #eeeeee;      /* headings and body text */
+  --color-surface: #222831;   /* dark panels in the sample store */
+  --color-line: #393e46;      /* greys, mixed for borders and tags */
+}
