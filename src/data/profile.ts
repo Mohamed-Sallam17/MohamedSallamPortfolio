@@ -36,3 +36,30 @@ export const steps = [
   { title: "Design", text: "The ideas become a UI you can look at, comment on and approve." },
   { title: "Build", text: "I develop the approved design on your platform, for phone and desktop." },
 ];
+
+/** The "Start a project" sentence. `label` is what the list shows, `text` is what the sentence and the message say. */
+export const brief = [
+  { id: "need", ask: "What do you need?", before: "I need", options: [
+    { label: "Online store", text: "an online store" },
+    { label: "Company website", text: "a company website" },
+    { label: "Theme customisation", text: "a customised theme" },
+    { label: "Fixes on my site", text: "fixes for my site" },
+  ] },
+  { id: "platform", ask: "Which platform?", before: "on", options: [
+    { label: "Salla", text: "Salla" },
+    { label: "Zid", text: "Zid" },
+    { label: "Shopify", text: "Shopify" },
+    { label: "WordPress", text: "WordPress" },
+    { label: "Not sure yet", text: "the right platform" },
+  ] },
+  { id: "have", ask: "What do you have ready?", before: ", I have", options: [
+    { label: "Ready design", text: "a ready design" },
+    { label: "Only a logo", text: "only a logo" },
+    { label: "Just an idea", text: "just an idea" },
+  ] },
+  { id: "when", ask: "When do you want to start?", before: ", and I want to start", options: [
+    { label: "This month", text: "this month" },
+    { label: "Next month", text: "next month" },
+    { label: "No rush", text: "when you are free" },
+  ] },
+];

@@ -29,7 +29,7 @@ html[data-skin=glass]{color-scheme:dark;--ground:#07080f;--text:#f3f4fa;--accent
 [data-skin=glass] .tag{background:linear-gradient(135deg,var(--chip1),var(--chip2))}[data-skin=glass] .filters i{background:var(--glass)}[data-skin=glass] .p-note{background:var(--glass);color:#fff}
 
 /* hero */
-[data-skin=glass] :is(.hero,.statement,.ring,.process,.experience,.toolbox,.contact,.work,.f-all){background:none;color:var(--text)}
+[data-skin=glass] :is(.hero,.statement,.ring,.process,.experience,.toolbox,.start,.contact,.work,.f-all){background:none;color:var(--text)}
 [data-skin=glass] .hero h1{color:transparent}
 [data-skin=glass] .hero h1 span{background:linear-gradient(172deg,rgb(255 255 255/.94) 8%,var(--type) 52%,rgb(255 255 255/.14) 95%);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:1.5px rgb(255 255 255/.34)}
 [data-skin=glass] .dots::before{content:"";position:absolute;left:50%;bottom:0;width:min(120vw,900px);aspect-ratio:1;transform:translate(-50%,18%);background:radial-gradient(closest-side,color-mix(in srgb,var(--halo) 70%,transparent),color-mix(in srgb,var(--halo) 28%,transparent) 48%,transparent)}

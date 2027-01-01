@@ -27,6 +27,8 @@ Personal details, experience and tools are in `src/data/profile.ts`.
 
 **To change a colour, edit `:root` in `src/app/colors.css`.** Everything else reads those six variables. The only exception is the tab icon, `src/app/icon.svg`.
 
+The "Start a project" sentence and its answers live in `brief` in `src/data/profile.ts`.
+
 `src/lib/theme.ts` holds five complete looks: `gold` (active, black and the accent from `colors.css`, now orange `#f97300`; the earlier yellow was `#ffbe0b`), `slate` (slate grey and yellow), `red` (black and red), `glass` (dark with blue, teal and amber) and `sun` (the original yellow and blue). Change `ACTIVE` in that file to switch, or set `NEXT_PUBLIC_SKIN`.
 
 ## Planned: /create-project
